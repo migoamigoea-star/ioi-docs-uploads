@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create New Support Ticket - IT Helpdesk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#acf4a4",
+                    "surface-container-highest": "#dae2fd",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "surface": "#faf8ff",
+                    "primary-container": "#1b5e20",
+                    "outline-variant": "#c0c9bb",
+                    "tertiary-fixed": "#dae3f0",
+                    "on-surface-variant": "#41493e",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "secondary-container": "#316bf3",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed": "#002203",
+                    "on-secondary-container": "#fefcff",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#131d25",
+                    "inverse-surface": "#283044",
+                    "inverse-on-surface": "#eef0ff",
+                    "tertiary": "#323c45",
+                    "secondary": "#0051d5",
+                    "surface-dim": "#d2d9f4",
+                    "surface-tint": "#2a6b2c",
+                    "surface-container-high": "#e2e7ff",
+                    "on-primary-container": "#90d689",
+                    "tertiary-container": "#49535d",
+                    "primary-fixed-dim": "#91d78a",
+                    "on-tertiary-container": "#bcc6d2",
+                    "surface-container": "#eaedff",
+                    "outline": "#717a6d",
+                    "background": "#faf8ff",
+                    "on-background": "#131b2e",
+                    "error": "#ba1a1a",
+                    "on-surface": "#131b2e",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#dae2fd",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#91d78a",
+                    "secondary-fixed": "#dbe1ff",
+                    "primary": "#00450d",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "surface-container-low": "#f2f3ff",
+                    "on-secondary-fixed": "#00174b",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "column_count": "12",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "margin": "24px",
+                    "sm": "8px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "display": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            color: #131b2e;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2563EB;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest dark:bg-surface-container-low shadow-sm border-b border-outline-variant dark:border-outline flex items-center justify-between px-lg h-16 w-full">
+<div class="flex items-center gap-md">
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed">IT Helpdesk</span>
+<nav class="hidden md:flex ml-xl gap-lg">
+<a class="font-body-md text-body-md text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-2 cursor-pointer active:opacity-80">Dashboard</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed cursor-pointer active:opacity-80">Reports</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed cursor-pointer active:opacity-80">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors rounded-full cursor-pointer">notifications</button>
+<button class="p-sm material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors rounded-full cursor-pointer">help</button>
+<div class="h-8 w-8 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of an IT administrator wearing a smart-casual shirt, set against a clean, neutral office background with soft bokeh lighting. The style is high-definition, professional photography, aligning with a corporate enterprise aesthetic. The lighting is bright and even, conveying trust and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu4OqGafwo6jR9L85fuitJtMzfAt8_X7-B2aH3Kf-J3bqXAc1BD4L0RQEpx0xNCd1r3uFqrLFkxlADRBI3f2vX_hNLmbS26z4SCaU73HXw3gpENYJpwghNwDOc4LeF7KPDZHpSMYbEviWeNXeqjhZUsiFfoysYk-nfkX1UkCbbBSydyA4TKvpYib9epx8hs7TVFn8Kud_o3b4qUBCOQCSn9YMzK4KxK2f_UjYWmdkjQgrX5rSYtk3CJlgTDUq2Hod1oTK0IbKFCApt"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar (Suppressed for focused 'New Ticket' task as per mandate, but present in JSON - showing minimal version for structure if needed or hiding to prioritize content canvas) -->
+<!-- Decisions: Suppression rule applies to focused transactional tasks like "New Ticket". Hiding sidebar to focus on form. -->
+<main class="flex-1 px-lg py-xl max-w-7xl mx-auto w-full">
+<!-- Breadcrumbs -->
+<nav class="mb-sm">
+<ol class="flex items-center text-label-md font-label-md text-on-surface-variant gap-xs">
+<li>Helpdesk</li>
+<li class="material-symbols-outlined text-[14px]">chevron_right</li>
+<li class="text-on-surface">New Ticket</li>
+</ol>
+</nav>
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+<h1 class="font-display text-display text-on-surface">Create New Support Ticket</h1>
+<div class="flex items-center gap-sm">
+<button class="px-md py-sm rounded border border-outline text-on-surface hover:bg-surface-container transition-colors font-label-bold text-label-bold">Cancel</button>
+<button class="px-md py-sm rounded border border-secondary text-secondary hover:bg-surface-container-low transition-colors font-label-bold text-label-bold">Save Draft</button>
+<button class="px-md py-sm rounded bg-primary text-on-primary hover:opacity-90 transition-all font-label-bold text-label-bold flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                        Submit Ticket
+                    </button>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column (Form) -->
+<div class="lg:col-span-8 flex flex-col gap-lg">
+<div class="bg-white border border-[#CBD5E1] rounded-lg p-md shadow-sm">
+<form class="flex flex-col gap-md">
+<!-- Subject -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Subject <span class="text-error">*</span></label>
+<input class="w-full px-sm py-md border border-outline-variant rounded bg-surface-bright text-body-md font-body-md" placeholder="Network Issue - Cannot Access Shared Drive" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Category -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Category <span class="text-error">*</span></label>
+<select class="w-full px-sm py-md border border-outline-variant rounded bg-surface-bright text-body-md font-body-md">
+<option value="">Select Category</option>
+<option>Network</option>
+<option>Software</option>
+<option>Hardware</option>
+<option>Email</option>
+<option>SAP</option>
+<option>Other</option>
+</select>
+</div>
+<!-- Priority -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Priority <span class="text-error">*</span></label>
+<select class="w-full px-sm py-md border border-outline-variant rounded bg-surface-bright text-body-md font-body-md">
+<option>Low</option>
+<option selected="">Medium</option>
+<option>High</option>
+<option class="text-error font-bold">Critical</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Department -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Department <span class="text-error">*</span></label>
+<select class="w-full px-sm py-md border border-outline-variant rounded bg-surface-bright text-body-md font-body-md">
+<option>Finance</option>
+<option>HR</option>
+<option selected="">IT</option>
+<option>Operations</option>
+<option>Sales</option>
+</select>
+</div>
+<!-- Requestor -->
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-bold font-label-bold text-on-surface">Requestor <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full pl-xl pr-sm py-md border border-outline-variant rounded bg-surface-bright text-body-md font-body-md" type="text" value="Alex Rivera"/>
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Description <span class="text-error">*</span></label>
+<textarea class="w-full px-sm py-md border border-outline-variant rounded bg-surface-bright text-body-md font-body-md resize-none" placeholder="Describe the issue in detail..." rows="6"></textarea>
+</div>
+<!-- Attachment Zone -->
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface">Attachments</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-xl flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-primary text-[48px] mb-sm group-hover:scale-110 transition-transform">cloud_upload</span>
+<p class="font-body-md text-body-md text-on-surface">Drag and drop files here or <span class="text-primary font-bold">browse</span></p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Support for PDF, JPG, PNG, DOCX (Max 25MB)</p>
+</div>
+</div>
+</form>
+</div>
+</div>
+<!-- Right Column (Context) -->
+<div class="lg:col-span-4 flex flex-col gap-lg">
+<!-- SLA Notice Card -->
+<div class="bg-white border border-[#CBD5E1] rounded-lg shadow-sm overflow-hidden">
+<div class="border-b border-outline-variant bg-surface-container-low px-md py-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">SLA Notice</h3>
+</div>
+<div class="p-md">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                Please be advised that tickets marked as <span class="font-bold text-error">Critical</span> carry a strict <span class="font-bold">2-hour Service Level Agreement (SLA)</span>. 
+                            </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-md">
+                                High priority tickets are addressed within 8 business hours. Ensure your contact information is up-to-date in your profile.
+                            </p>
+</div>
+</div>
+<!-- Contact Support Info -->
+<div class="bg-white border border-[#CBD5E1] rounded-lg shadow-sm overflow-hidden">
+<div class="border-b border-outline-variant bg-surface-container-low px-md py-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Contact Support</h3>
+</div>
+<div class="p-md flex flex-col gap-md">
+<div class="flex items-start gap-md">
+<div class="bg-primary-fixed p-sm rounded-full">
+<span class="material-symbols-outlined text-primary">phone</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Internal Hotline</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Ext. 5555</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="bg-secondary-fixed p-sm rounded-full">
+<span class="material-symbols-outlined text-secondary">mail</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">IT Helpdesk Email</p>
+<p class="font-body-md text-body-md text-on-surface-variant">servicedesk@enterprise.com</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="bg-surface-variant p-sm rounded-full">
+<span class="material-symbols-outlined text-on-surface">chat_bubble</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Live Support</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Available Mon-Fri, 8AM-6PM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Informational Image -->
+<div class="rounded-lg overflow-hidden border border-[#CBD5E1] h-48 relative">
+<div class="bg-cover bg-center w-full h-full" data-alt="A clean, high-tech server room with glowing green and blue LED lights on server racks. The image uses a shallow depth of field, focusing on the foreground cables and blinking indicators. The aesthetic is ultra-modern, professional, and corporate, featuring a palette of tech-greens and deep navy blues to symbolize reliability and data security." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCC3HI-p66zUloVOV2smB21IeyWNGU51zTaQjr8rFkaLCUgdRL70EWseY-swikOYFLtQrTw7aRJvTBkVbOTK8cXJpL02hiVJQeSUPZFbBzhFmiDTlyJgJ_ulvBZuCknTxB4C_ARZLacQX9HBmJSBqopOAJkSnFN8MWGE7hEcyIEtmaiaXi2VUVrs-o3J-aPOkFSj2dATJ-C_56Hl_WRjFJuAIlJyuk7EyAMJvqABOOdqZY1rMH7eNhIWaNCJI2LW710mmWx7kruWNKv')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-md">
+<p class="text-white font-label-bold text-label-bold">Operational Status: All Systems Go</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simple interactive feedback for submit button
+        const submitBtn = document.querySelector('button.bg-primary');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', () => {
+                submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span> Processing...';
+                submitBtn.classList.add('opacity-80');
+                setTimeout(() => {
+                    alert('Ticket creation logic would trigger here.');
+                    submitBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">send</span> Submit Ticket';
+                    submitBtn.classList.remove('opacity-80');
+                }, 1500);
+            });
+        }
+
+        // Priority change coloring
+        const prioritySelect = document.querySelectorAll('select')[1];
+        if (prioritySelect) {
+            prioritySelect.addEventListener('change', (e) => {
+                if (e.target.value === 'Critical') {
+                    e.target.classList.add('text-error', 'font-bold');
+                } else {
+                    e.target.classList.remove('text-error', 'font-bold');
+                }
+            });
+        }
+    </script>
+</body></html>

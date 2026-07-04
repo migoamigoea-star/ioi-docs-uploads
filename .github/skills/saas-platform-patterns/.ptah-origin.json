@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "saas-platform-patterns",
+  "pluginId": "ptah-nx-saas",
+  "version": null,
+  "sourceHash": "sha256:b21e1cd03510b5e2a4348ccf6ce06bc19c0326c76d9dcb4eef8edef1e3323b61",
+  "clonedAt": 1781957701847,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:b21e1cd03510b5e2a4348ccf6ce06bc19c0326c76d9dcb4eef8edef1e3323b61"
+}

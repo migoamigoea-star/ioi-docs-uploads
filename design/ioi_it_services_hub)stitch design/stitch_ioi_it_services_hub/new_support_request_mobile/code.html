@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New IT Support Request</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#49535d",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container": "#eaedff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "primary-container": "#1b5e20",
+                        "tertiary-fixed": "#dae3f0",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "on-tertiary-fixed": "#131d25",
+                        "surface-dim": "#d2d9f4",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed": "#002203",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "surface-tint": "#2a6b2c",
+                        "inverse-surface": "#283044",
+                        "inverse-primary": "#91d78a",
+                        "inverse-on-surface": "#eef0ff",
+                        "primary-fixed": "#acf4a4",
+                        "surface": "#faf8ff",
+                        "secondary": "#0051d5",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-surface": "#131b2e",
+                        "on-secondary-container": "#fefcff",
+                        "background": "#faf8ff",
+                        "on-tertiary-container": "#bcc6d2",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "on-background": "#131b2e",
+                        "surface-container-highest": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "primary": "#00450d",
+                        "tertiary": "#323c45",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "on-error-container": "#93000a",
+                        "outline": "#717a6d",
+                        "on-primary-container": "#90d689",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-surface-variant": "#41493e",
+                        "surface-bright": "#faf8ff",
+                        "outline-variant": "#c0c9bb",
+                        "primary-fixed-dim": "#91d78a",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e2e7ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "sm": "8px",
+                        "margin": "24px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "column_count": "12"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "label-md": ["Inter"],
+                        "code": ["Courier Prime"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-md": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+                        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "display": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "label-bold": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "code": ["13px", { lineHeight: "18px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .form-input-compact {
+            @apply w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body-md text-on-surface focus:border-secondary-container focus:outline-none focus:ring-1 focus:ring-secondary-container transition-colors;
+        }
+        .form-input-readonly {
+            @apply w-full rounded-DEFAULT border border-outline-variant bg-surface-container-low px-3 py-2 font-body-md text-on-surface-variant cursor-not-allowed;
+        }
+        .form-label {
+            @apply block mb-1 font-label-bold text-on-surface;
+        }
+        .asterisk {
+            @apply text-error ml-1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex flex-col font-body-md text-on-background selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top App Bar (Task-Focused / Transactional) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant shadow-sm flex items-center h-16 px-md w-full">
+<button class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors mr-2 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface flex-1">New IT Request</h1>
+<button class="text-secondary container hover:bg-surface-container p-2 rounded-lg transition-colors font-label-bold text-label-bold">
+            Draft
+        </button>
+</header>
+<!-- Main Scrollable Form Area -->
+<main class="flex-1 w-full pb-24 overflow-y-auto p-md space-y-md">
+<!-- Section 1: System Info -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-sm">
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="form-label">Case No</label>
+<input class="form-input-readonly" readonly="" type="text" value="REQ-2023-8492"/>
+</div>
+<div>
+<label class="form-label">Created Date</label>
+<input class="form-input-readonly" readonly="" type="text" value="Oct 24, 2023"/>
+</div>
+</div>
+</section>
+<!-- Section 2: User Details -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-sm space-y-sm">
+<h2 class="font-headline-sm text-on-surface border-b border-outline-variant pb-2 mb-3 font-semibold text-sm">Requester Information</h2>
+<div>
+<label class="form-label">Company <span class="asterisk">*</span></label>
+<select class="form-input-compact appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23717a6d%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_8px_center] pr-8">
+<option>Global Industries Corp</option>
+<option>TechFlow Systems</option>
+</select>
+</div>
+<div>
+<label class="form-label">Reported By</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant" style="font-variation-settings: 'FILL' 0; font-size: 20px;">person</span>
+<input class="form-input-readonly pl-9" readonly="" type="text" value="Jane Doe (Self)"/>
+</div>
+</div>
+<div>
+<label class="form-label">Requestor <span class="asterisk">*</span></label>
+<input class="form-input-compact" placeholder="Search employee..." type="text" value="Jane Doe"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="form-label">Dept</label>
+<input class="form-input-readonly" readonly="" type="text" value="Engineering"/>
+</div>
+<div>
+<label class="form-label">Ext</label>
+<input class="form-input-compact" placeholder="e.g. 1234" type="tel" value="4592"/>
+</div>
+</div>
+</section>
+<!-- Section 3: Issue Details -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-sm space-y-sm">
+<h2 class="font-headline-sm text-on-surface border-b border-outline-variant pb-2 mb-3 font-semibold text-sm">Issue Details</h2>
+<div>
+<label class="form-label">Request Type <span class="asterisk">*</span></label>
+<select class="form-input-compact appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23717a6d%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_8px_center] pr-8">
+<option disabled="" selected="" value="">Select category...</option>
+<option>Hardware Issue</option>
+<option>Software Access</option>
+<option>Network/Connectivity</option>
+<option>General Inquiry</option>
+</select>
+</div>
+<div>
+<label class="form-label">Hardware Identifier</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant" style="font-variation-settings: 'FILL' 0; font-size: 20px;">devices</span>
+<input class="form-input-compact pl-9" placeholder="e.g. LPT-9923" type="text"/>
+</div>
+</div>
+<div>
+<label class="form-label">Application</label>
+<select class="form-input-compact appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23717a6d%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_8px_center] pr-8">
+<option disabled="" selected="" value="">Select if applicable...</option>
+<option>SAP ERP</option>
+<option>Microsoft 365</option>
+<option>Salesforce</option>
+<option>Internal Tools</option>
+</select>
+</div>
+</section>
+<!-- Section 4: Routing & Comments -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-sm space-y-sm">
+<h2 class="font-headline-sm text-on-surface border-b border-outline-variant pb-2 mb-3 font-semibold text-sm">Routing</h2>
+<div>
+<label class="form-label">Send To <span class="asterisk">*</span></label>
+<select class="form-input-compact appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23717a6d%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_8px_center] pr-8">
+<option>L1 Helpdesk</option>
+<option>L2 Network Ops</option>
+<option>L2 SysAdmin</option>
+</select>
+</div>
+<div>
+<label class="form-label">CC</label>
+<input class="form-input-compact" placeholder="manager@company.com" type="email"/>
+</div>
+<div>
+<label class="form-label">IT Remarks <span class="asterisk">*</span></label>
+<textarea class="form-input-compact resize-none" placeholder="Provide detailed description of the issue..." rows="3"></textarea>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Action -->
+<div class="fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant p-md shadow-[0_-4px_12px_rgba(0,0,0,0.05)] z-40">
+<button class="w-full bg-primary-container text-on-primary font-headline-md text-headline-md py-3 rounded-lg shadow-sm hover:bg-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+            Submit Request
+        </button>
+</div>
+</body></html>

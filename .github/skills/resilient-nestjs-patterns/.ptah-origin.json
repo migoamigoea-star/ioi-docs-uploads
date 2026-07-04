@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "resilient-nestjs-patterns",
+  "pluginId": "ptah-nx-saas",
+  "version": null,
+  "sourceHash": "sha256:34c7adb9105a7b5a2eca40ec51db18ef673da940a96363a950cff7e00fec5588",
+  "clonedAt": 1781957700905,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:34c7adb9105a7b5a2eca40ec51db18ef673da940a96363a950cff7e00fec5588"
+}

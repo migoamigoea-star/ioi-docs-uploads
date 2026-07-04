@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "composition-patterns",
+  "pluginId": "ptah-react",
+  "version": null,
+  "sourceHash": "sha256:8332d6ff497b61f3fcbc5033ed42b5ff4cfc66878cebefcf3be656dd2031c4b3",
+  "clonedAt": 1781955151024,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:8332d6ff497b61f3fcbc5033ed42b5ff4cfc66878cebefcf3be656dd2031c4b3"
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resolve Ticket | IOI IT Services Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#dae2fd",
+                    "on-primary-fixed": "#002203",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "surface-tint": "#2a6b2c",
+                    "on-secondary-container": "#fefcff",
+                    "surface-bright": "#faf8ff",
+                    "tertiary-container": "#49535d",
+                    "on-primary-container": "#90d689",
+                    "error-container": "#ffdad6",
+                    "background": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "outline": "#717a6d",
+                    "tertiary": "#323c45",
+                    "primary": "#00450d",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-background": "#131b2e",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eaedff",
+                    "inverse-surface": "#283044",
+                    "surface-variant": "#dae2fd",
+                    "on-surface": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#316bf3",
+                    "on-tertiary-fixed": "#131d25",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-dim": "#d2d9f4",
+                    "surface-container-high": "#e2e7ff",
+                    "primary-fixed-dim": "#91d78a",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#00174b",
+                    "surface": "#faf8ff",
+                    "primary-container": "#1b5e20",
+                    "on-tertiary-container": "#bcc6d2",
+                    "inverse-primary": "#91d78a",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "tertiary-fixed": "#dae3f0",
+                    "secondary": "#0051d5",
+                    "on-surface-variant": "#41493e",
+                    "primary-fixed": "#acf4a4",
+                    "outline-variant": "#c0c9bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin": "24px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "column_count": "12"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #faf8ff;
+            color: #131b2e;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layer {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<button class="p-base hover:bg-surface-container-low transition-colors rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-on-surface" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Resolve Ticket</h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help">help</span>
+</div>
+</header>
+<!-- Main Content Canvas (Mobile-Focused) -->
+<main class="pt-20 pb-24 px-gutter max-w-lg mx-auto">
+<!-- Ticket Context Card -->
+<section class="tonal-layer rounded-xl p-md mb-lg">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Ticket #IOI-9842</p>
+<h2 class="font-headline-md text-headline-md mt-xs text-on-surface">Network Connectivity Failure - Floor 4</h2>
+</div>
+</div>
+<div class="flex flex-wrap gap-sm mt-md">
+<span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-highest text-secondary font-label-bold text-label-bold">
+<span class="material-symbols-outlined text-[14px] mr-xs" data-icon="sync" style="font-variation-settings: 'wght' 600;">sync</span>
+                    In Progress
+                </span>
+<span class="inline-flex items-center px-sm py-xs rounded bg-error-container text-on-error-container font-label-bold text-label-bold">
+<span class="material-symbols-outlined text-[14px] mr-xs" data-icon="priority_high" style="font-variation-settings: 'wght' 600;">priority_high</span>
+                    Critical
+                </span>
+</div>
+</section>
+<!-- Resolution Form -->
+<form class="flex flex-col gap-lg">
+<!-- Resolution Field -->
+<div class="space-y-sm">
+<label class="font-label-bold text-label-bold text-on-surface" for="resolution">Resolution <span class="text-error">*</span></label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-body-md focus:ring-2 focus:ring-secondary focus:border-transparent transition-shadow outline-none" id="resolution" name="resolution" placeholder="Describe how the issue was resolved..." rows="4"></textarea>
+</div>
+<!-- Resolution Date Field -->
+<div class="space-y-sm">
+<label class="font-label-bold text-label-bold text-on-surface" for="res-date">Resolution Date <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-body-md focus:ring-2 focus:ring-secondary focus:border-transparent outline-none appearance-none" id="res-date" name="res-date" type="date"/>
+</div>
+</div>
+<!-- Additional Comments Field -->
+<div class="space-y-sm">
+<label class="font-label-bold text-label-bold text-on-surface" for="comments">Comments</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-md text-body-md focus:ring-2 focus:ring-secondary focus:border-transparent outline-none" id="comments" name="comments" placeholder="Any additional internal notes..." rows="3"></textarea>
+</div>
+<!-- Asset/Evidence Section (Visual Aesthetic Touch) -->
+<div class="space-y-sm">
+<p class="font-label-bold text-label-bold text-on-surface">Resolution Evidence</p>
+<div class="grid grid-cols-2 gap-sm">
+<div class="h-24 bg-surface-container-high rounded-xl border-2 border-dashed border-outline-variant flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-label-md mt-xs">Add Photo</span>
+</div>
+<div class="h-24 bg-cover bg-center rounded-xl relative group overflow-hidden" data-alt="A professional close-up photo of neatly organized networking cables in a data center rack, illuminated by cool blue and white lights to indicate a high-tech corporate environment. The cables are clean and labeled, showing a successful maintenance task. The style is modern and sharp, matching a corporate IT service hub aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAfjE3svIFDalFLjpZj1fBAsqpky9sS2vYfBnLf8bOW14sw5XoUohK1wmh_u1rUYbfvJ_Fv8rysPkunVNt3MvJTW9QDTSibmz0Hstm6MnGot7fBGSp1xLRxovHJN8BBYhkajxxIplyHsTLigJ7FvYO_lECbzkz4rvUuCzgjWxcphN46zrHxwGBwj6_KdWEc-GyxGaeErrM9i3xACxSnwwyWTZkUyXfeg1Wo1OFB4C__d3i0HM8b1OUsEWvwjZvEFAJgYpq-qItqEb2Y')">
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white" data-icon="delete">delete</span>
+</div>
+</div>
+</div>
+</div>
+</form>
+</main>
+<!-- Bottom Navigation / Action Bar -->
+<!-- Applying Shared Components Style for Shell: fixed bottom-0 left-0 w-full -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant p-md px-gutter z-50 flex gap-md items-center shadow-lg">
+<button class="flex-1 py-md bg-surface-container-high text-on-surface-variant font-label-bold text-label-bold rounded-lg border border-outline-variant hover:bg-surface-container-highest transition-all active:scale-95" type="button">
+            Cancel
+        </button>
+<button class="flex-[2] py-md bg-primary-container text-white font-label-bold text-label-bold rounded-lg hover:bg-primary transition-all active:scale-95 shadow-md flex items-center justify-center gap-xs" type="submit">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+            Resolve Ticket
+        </button>
+</footer>
+<!-- Side Navigation (Suppressed for focused task, but kept available in desktop view if needed via logic) -->
+<!-- Following instructions: "Suppressed if the page intent is Task-Focused" -->
+<script>
+        // Simple Interaction logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('res-date');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+
+            // Submit visual feedback
+            const submitBtn = document.querySelector('button[type="submit"]');
+            submitBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]" data-icon="progress_activity">progress_activity</span> Processing...';
+                setTimeout(() => {
+                    submitBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" data-icon="done_all">done_all</span> Resolved!';
+                    submitBtn.classList.remove('bg-primary-container');
+                    submitBtn.classList.add('bg-green-700');
+                }, 1200);
+            });
+        });
+    </script>
+</body></html>

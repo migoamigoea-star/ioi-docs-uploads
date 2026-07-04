@@ -1,0 +1,229 @@
+{
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "metadata": {
+        "flowName": "IOI - EAF Email Notifications",
+        "dominoReplacement": "@MailSend(depthead;CC;...), @MailSend(HApp;Requestor;...), @MailSend(IsMgr;SendTo;...) for EAF",
+        "emailTypes": [
+            "E1-Submitted",
+            "E2-Approved",
+            "E3-Rejected",
+            "E7-Completed"
+        ],
+        "triggerList": "MainDB_IT"
+    },
+    "parameters": {
+        "$connections": {
+            "value": {
+                "sharepointonline": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "sharepointonline",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "office365": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "office365",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_office365"
+                }
+            }
+        }
+    },
+    "triggers": {
+        "When_an_item_is_created_or_modified": {
+            "type": "OpenApiConnection",
+            "inputs": {
+                "host": {
+                    "connectionName": "sharepointonline",
+                    "operationId": "GetOnUpdatedItems"
+                },
+                "parameters": {
+                    "dataset": "https://ioioi.sharepoint.com/sites/ioi-portal-it",
+                    "table": "MainDB_IT"
+                },
+                "triggerConditions": [
+                    "@equals(triggerBody()?['FormCode'], 'EAF')"
+                ]
+            }
+        }
+    },
+    "actions": {
+        "Initialize_variables": {
+            "type": "InitializeVariable",
+            "inputs": {
+                "variables": [
+                    {
+                        "name": "FormCode",
+                        "type": "string",
+                        "value": "@triggerBody()?['FormCode']"
+                    },
+                    {
+                        "name": "CurrentStatus",
+                        "type": "string",
+                        "value": "@triggerBody()?['CurrentStatus']"
+                    },
+                    {
+                        "name": "ItemID",
+                        "type": "integer",
+                        "value": "@triggerBody()?['ID']"
+                    },
+                    {
+                        "name": "Title",
+                        "type": "string",
+                        "value": "@triggerBody()?['Title']"
+                    },
+                    {
+                        "name": "TicketId",
+                        "type": "string",
+                        "value": "@triggerBody()?['TicketId']"
+                    },
+                    {
+                        "name": "DeptHeadEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['DeptHeadEmail']"
+                    },
+                    {
+                        "name": "RequestorEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['Email']"
+                    },
+                    {
+                        "name": "RequestorName",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['DisplayName']"
+                    },
+                    {
+                        "name": "IsPCN",
+                        "type": "string",
+                        "value": "@triggerBody()?['isPCN']"
+                    },
+                    {
+                        "name": "DeepLink",
+                        "type": "string",
+                        "value": "@concat('https://apps.powerapps.com/play/e/Default-c6f6218b-5ff2-48b5-9114-f89da23caadb/a/26fddd33-46a8-43ae-a1f2-e90fa3b003bf?formCode=', triggerBody()?['FormCode'], '&itemId=', string(triggerBody()?['ID']), '&action=view')"
+                    }
+                ]
+            },
+            "runAfter": {}
+        },
+        "Switch_on_Status": {
+            "type": "Switch",
+            "expression": "@variables('CurrentStatus')",
+            "cases": {
+                "Submitted": {
+                    "case": "Submitted",
+                    "actions": {
+                        "Send_E1_Submitted_notification": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('DeptHeadEmail')",
+                                    "CC": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] Action Required: EAF - @{variables('Title')}",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td><h1 style=\"color:#003366;\">IOI Enterprise Platform</h1><p style=\"color:#2d3748;\">Hello,</p><p style=\"color:#5C5C5C;\">A new EAF request requires your approval.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Ticket ID</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('TicketId')}</td></tr><tr><td style=\"padding:4px 0;color:#5C5C5C;\">Submitted by</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('RequestorName')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{variables('DeepLink')}&action=approve\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Review &amp; Approve</a></p><p style=\"color:#718096;font-size:12px;\">This is an automated notification from the IOI Enterprise Platform.</p></td></tr></table></body></html>",
+                                    "Importance": "High",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "HOD_Approved": {
+                    "case": "HOD_Approved",
+                    "actions": {
+                        "Condition_Check_isPCN": {
+                            "type": "If",
+                            "expression": {
+                                "and": [
+                                    {
+                                        "equals": [
+                                            "@variables('IsPCN')",
+                                            "1"
+                                        ]
+                                    }
+                                ]
+                            },
+                            "actions": {
+                                "Send_to_COO": {
+                                    "type": "ApiConnection",
+                                    "inputs": {
+                                        "host": {
+                                            "connectionName": "office365"
+                                        },
+                                        "operationId": "SendEmail",
+                                        "parameters": {
+                                            "To": "@triggerBody()?['COOEmail']",
+                                            "CC": "@variables('RequestorEmail')",
+                                            "Subject": "[IOI] EAF - @{variables('Title')} - Approved by HOD",
+                                            "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td><h1 style=\"color:#003366;\">IOI Enterprise Platform</h1><p style=\"color:#2d3748;\">Hello,</p><p style=\"color:#5C5C5C;\">EAF request has been approved by HOD and now requires COO approval.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Ticket ID</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('TicketId')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{variables('DeepLink')}&action=approve\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Review &amp; Approve</a></p></td></tr></table></body></html>",
+                                            "Importance": "High",
+                                            "IsHtml": true
+                                        }
+                                    },
+                                    "runAfter": {}
+                                }
+                            },
+                            "else": {
+                                "actions": {
+                                    "Send_to_Director": {
+                                        "type": "ApiConnection",
+                                        "inputs": {
+                                            "host": {
+                                                "connectionName": "office365"
+                                            },
+                                            "operationId": "SendEmail",
+                                            "parameters": {
+                                                "To": "@triggerBody()?['DirectorEmail']",
+                                                "CC": "@variables('RequestorEmail')",
+                                                "Subject": "[IOI] EAF - @{variables('Title')} - Approved by HOD",
+                                                "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td><h1 style=\"color:#003366;\">IOI Enterprise Platform</h1><p style=\"color:#2d3748;\">Hello,</p><p style=\"color:#5C5C5C;\">EAF request has been approved by HOD and now requires Director approval.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Ticket ID</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('TicketId')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{variables('DeepLink')}&action=approve\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Review &amp; Approve</a></p></td></tr></table></body></html>",
+                                                "Importance": "High",
+                                                "IsHtml": true
+                                            }
+                                        },
+                                        "runAfter": {}
+                                    }
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "HOD_Rejected": {
+                    "case": "HOD_Rejected",
+                    "actions": {
+                        "Send_E3_Rejected_notification": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] EAF - @{variables('Title')} - Rejected",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td><h1 style=\"color:#003366;\">IOI Enterprise Platform</h1><p style=\"color:#2d3748;\">Dear @{variables('RequestorName')},</p><p style=\"color:#5C5C5C;\">Your EAF request has been rejected by the Department Head.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{variables('DeepLink')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "Importance": "Normal",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                }
+            },
+            "default": {
+                "actions": {}
+            },
+            "runAfter": {
+                "Initialize_variables": [
+                    "Succeeded"
+                ]
+            }
+        }
+    }
+}

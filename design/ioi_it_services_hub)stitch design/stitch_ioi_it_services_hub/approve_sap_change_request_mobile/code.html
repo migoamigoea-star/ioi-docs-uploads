@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Approve SAP Request - SCR-2026-06-002</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#faf8ff",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-variant": "#dae2fd",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#2a6b2c",
+                        "secondary-container": "#316bf3",
+                        "tertiary-container": "#49535d",
+                        "outline": "#717a6d",
+                        "on-primary-container": "#90d689",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#dae3f0",
+                        "on-surface-variant": "#41493e",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e2e7ff",
+                        "inverse-surface": "#283044",
+                        "secondary": "#0051d5",
+                        "primary-fixed-dim": "#91d78a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#002203",
+                        "on-tertiary-fixed": "#131d25",
+                        "on-surface": "#131b2e",
+                        "on-background": "#131b2e",
+                        "primary": "#00450d",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#acf4a4",
+                        "outline-variant": "#c0c9bb",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "on-tertiary-container": "#bcc6d2",
+                        "inverse-primary": "#91d78a",
+                        "primary-container": "#1b5e20",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary": "#323c45",
+                        "background": "#faf8ff",
+                        "surface-container": "#eaedff",
+                        "secondary-fixed": "#dbe1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "md": "16px",
+                        "column_count": "12",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "display": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .bento-card {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .sticky-actions {
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top Navigation Anchor -->
+<header class="bg-surface sticky top-0 z-50 w-full h-16 flex items-center justify-between px-lg border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold">Approve SAP Request</h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 rounded-full hover:bg-surface-container-low">notifications</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional corporate headshot of a senior IT executive in a high-density office setting, clean lighting, minimalist professional aesthetic, light mode, wearing a subtle gray suit. The image reflects corporate efficiency and precision with a soft-focus background of an enterprise data center." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0K2tmrxjEYGnf6YEGzTVjvC_SVBh73MN7-6HeypbEXo803WXFg-sF65oBi91pyqvTIbO_eBFDemWypilcFaKDdXhD1ZnBfEakSZXa2GGWBFfOeJE7x08Beg_-PDdxyEYcYv7RISnu6suODNh4VBhufRYcTstPRrrKq2faCLdmfyr0s864OlF2T_JvxUGk8_cYEWdBuWLLv56SVUVQUovh8lZ_ISmJZvZmYDLW4KO-o1dd3MU5C5Y6HM4ar5YkLuN_J4FoueEmjMRe"/>
+</div>
+</div>
+</header>
+<main class="p-margin max-w-2xl mx-auto">
+<!-- Request ID Header -->
+<div class="mb-lg">
+<span class="font-label-bold text-label-bold text-on-surface-variant tracking-wider">SAP CHANGE REQUEST</span>
+<div class="flex items-center justify-between">
+<h2 class="font-display text-display text-primary mt-xs">SCR-2026-06-002</h2>
+<div class="bg-primary-fixed text-on-primary-fixed px-sm py-xs rounded-lg font-label-bold text-label-bold">
+                    ACTIVE
+                </div>
+</div>
+</div>
+<!-- Quick Info Bento Grid (Mobile Optimized) -->
+<div class="grid grid-cols-2 gap-sm mb-lg">
+<div class="bento-card p-md rounded-xl flex flex-col gap-xs">
+<span class="material-symbols-outlined text-primary text-body-lg">precision_manufacturing</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Component</p>
+<p class="font-headline-md text-headline-md text-on-surface">Weighbridge</p>
+</div>
+<div class="bento-card p-md rounded-xl flex flex-col gap-xs">
+<span class="material-symbols-outlined text-secondary text-body-lg">hub</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Type</p>
+<p class="font-headline-md text-headline-md text-on-surface">Integration</p>
+</div>
+<div class="bento-card p-md rounded-xl flex flex-col gap-xs">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-body-lg">pending_actions</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Status</p>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></div>
+<p class="font-headline-md text-headline-md text-on-surface">Pending</p>
+</div>
+</div>
+<div class="bento-card p-md rounded-xl flex flex-col gap-xs">
+<span class="material-symbols-outlined text-error text-body-lg">priority_high</span>
+<p class="font-label-md text-label-md text-on-surface-variant">Priority</p>
+<p class="font-headline-md text-headline-md text-error">High</p>
+</div>
+<div class="bento-card col-span-2 p-md rounded-xl flex items-center justify-between">
+<div class="flex flex-col gap-xs">
+<p class="font-label-md text-label-md text-on-surface-variant">Department</p>
+<p class="font-headline-md text-headline-md text-on-surface">Production (Mill Operations)</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">corporate_fare</span>
+</div>
+</div>
+<!-- Content Sections -->
+<section class="space-y-lg">
+<div class="bento-card rounded-xl overflow-hidden">
+<div class="bg-surface-container px-md py-sm border-b border-outline-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">description</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Description</h3>
+</div>
+<div class="p-md">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Implement real-time API sync between the SAP S/4HANA weighing module and the third-party Weighbridge automation system. This change aims to eliminate manual entry of palm oil intake weights, reducing data entry lag by approximately 45 minutes per shipment.
+                    </p>
+</div>
+</div>
+<div class="bento-card rounded-xl overflow-hidden">
+<div class="bg-surface-container px-md py-sm border-b border-outline-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Impact Analysis</h3>
+</div>
+<div class="p-md space-y-md">
+<div class="flex gap-md">
+<div class="w-1 bg-secondary rounded-full"></div>
+<div>
+<p class="font-label-bold text-label-bold text-secondary mb-xs">SYSTEM DOWNTIME</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Estimated 2 hours during scheduled maintenance window (Sunday 02:00 AM).</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="w-1 bg-primary rounded-full"></div>
+<div>
+<p class="font-label-bold text-label-bold text-primary mb-xs">USER ADOPTION</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Requires 30-min training for 4 Weighbridge operators on new sync status dashboard.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-bold text-label-bold text-on-surface-variant block ml-xs" for="comments">Approval Comments*</label>
+<textarea class="w-full rounded-xl border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 font-body-md text-body-md p-md placeholder:text-outline-variant" id="comments" placeholder="Add notes for the technical team or reasons for rejection..." rows="4"></textarea>
+</div>
+</section>
+<!-- Attachment Preview (Bonus UX) -->
+<div class="mt-lg">
+<h3 class="font-label-bold text-label-bold text-on-surface-variant mb-sm">ATTACHMENTS (2)</h3>
+<div class="flex gap-sm overflow-x-auto hide-scrollbar pb-sm">
+<div class="flex-shrink-0 w-48 bento-card rounded-xl p-sm flex items-center gap-sm cursor-pointer active:scale-95 transition-transform">
+<div class="w-10 h-10 bg-error-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-error">picture_as_pdf</span>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md text-on-surface truncate">Tech_Spec_V2.pdf</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2.4 MB</p>
+</div>
+</div>
+<div class="flex-shrink-0 w-48 bento-card rounded-xl p-sm flex items-center gap-sm cursor-pointer active:scale-95 transition-transform">
+<div class="w-10 h-10 bg-secondary-fixed rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">image</span>
+</div>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md text-on-surface truncate">Mapping_Diagram.png</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1.1 MB</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Actions -->
+<div class="fixed bottom-0 left-0 right-0 p-margin bg-surface border-t border-outline-variant sticky-actions flex gap-md z-50">
+<button class="flex-1 h-14 rounded-xl border-2 border-error text-error font-headline-md text-headline-md flex items-center justify-center gap-sm hover:bg-error-container active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">close</span>
+            Reject
+        </button>
+<button class="flex-[2] h-14 rounded-xl bg-primary-container text-on-primary-container font-headline-md text-headline-md flex items-center justify-center gap-sm hover:brightness-110 active:scale-[0.98] transition-all shadow-md">
+<span class="material-symbols-outlined">check_circle</span>
+            Approve Request
+        </button>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const text = this.innerText.trim();
+                if(text.includes('Approve')) {
+                    this.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Processing...`;
+                    setTimeout(() => {
+                        this.innerHTML = `<span class="material-symbols-outlined">done_all</span> Approved!`;
+                        this.classList.replace('bg-primary-container', 'bg-green-600');
+                    }, 1200);
+                }
+            });
+        });
+
+        // Add focus effect to the comment area
+        const textarea = document.getElementById('comments');
+        textarea.addEventListener('focus', () => {
+            textarea.closest('div').classList.add('scale-[1.01]');
+            textarea.closest('div').style.transition = 'transform 0.2s ease';
+        });
+        textarea.addEventListener('blur', () => {
+            textarea.closest('div').classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Approve Resolution - IOI IT Services Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "on-background": "#131b2e",
+                    "outline": "#717a6d",
+                    "on-primary-container": "#90d689",
+                    "surface-tint": "#2a6b2c",
+                    "inverse-primary": "#91d78a",
+                    "primary-fixed": "#acf4a4",
+                    "tertiary-fixed": "#dae3f0",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#49535d",
+                    "surface-variant": "#dae2fd",
+                    "inverse-surface": "#283044",
+                    "on-surface-variant": "#41493e",
+                    "surface-container-high": "#e2e7ff",
+                    "surface": "#faf8ff",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#91d78a",
+                    "background": "#faf8ff",
+                    "primary": "#00450d",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#002203",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-tertiary-fixed": "#131d25",
+                    "on-secondary-fixed": "#00174b",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#eef0ff",
+                    "tertiary": "#323c45",
+                    "primary-container": "#1b5e20",
+                    "on-secondary-container": "#fefcff",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#316bf3",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "surface-dim": "#d2d9f4",
+                    "on-primary": "#ffffff",
+                    "secondary": "#0051d5",
+                    "on-surface": "#131b2e",
+                    "surface-container-low": "#f2f3ff",
+                    "outline-variant": "#c0c9bb",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-tertiary-container": "#bcc6d2",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-secondary-fixed-variant": "#003ea8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin": "24px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "gutter": "24px",
+                    "column_count": "12",
+                    "xs": "4px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .ios-scroller::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Mobile Screen Wrapper -->
+<div class="flex flex-col h-screen max-w-md mx-auto bg-surface overflow-hidden shadow-2xl relative">
+<!-- Header (TopAppBar Logic) -->
+<header class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center px-md bg-surface border-b border-outline-variant">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full text-on-surface-variant active:opacity-80">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="ml-2 font-headline-md text-headline-md font-bold text-primary">Approve Resolution</h1>
+<div class="ml-auto">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 overflow-y-auto pt-20 pb-40 ios-scroller px-md">
+<!-- Ticket Summary Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md mb-lg shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="font-label-bold text-label-bold text-on-surface-variant tracking-wider">TKT-2026-06-001</p>
+<h2 class="font-headline-lg text-headline-lg text-on-background mt-1">Network Issue</h2>
+</div>
+<div class="flex flex-col gap-1 items-end">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-secondary-container text-on-secondary-container">
+                             Resolved
+                         </span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-outline-variant">
+<span class="flex items-center gap-1 px-2 py-1 bg-error-container text-on-error-container rounded-lg text-[12px] font-medium">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+                        Critical
+                    </span>
+<span class="flex items-center gap-1 px-2 py-1 bg-[#dcfce7] text-[#166534] rounded-lg text-[12px] font-medium">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        SLA Met
+                    </span>
+</div>
+</section>
+<!-- Resolution Detail -->
+<section class="mb-lg">
+<h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-2">Resolution Details</h3>
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                        Fixed network permission issue. User can now access the internal repository without experiencing 403 Forbidden errors. The root cause was identified as a stale LDAP group mapping.
+                    </p>
+<div class="mt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-sm">
+                            JS
+                        </div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">John Stevens</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Senior Network Architect • 14:30 PM</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Input Field: Approval Comments -->
+<section class="mb-lg">
+<h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-2">Service Rating</h3>
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-3">How would you rate the quality of this resolution?</p>
+<div class="flex gap-3 justify-between px-2">
+<button class="p-2 text-primary active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="p-2 text-primary active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="p-2 text-primary active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="p-2 text-primary active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button class="p-2 text-outline-variant active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 0;">star</span>
+</button>
+</div>
+</div>
+</section><section class="mb-lg">
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant uppercase" for="comments">Approval Comments*</label>
+<span class="text-[11px] text-on-surface-variant">Required for rejection</span>
+</div>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-lg p-md font-body-md text-body-md transition-all outline-none" id="comments" placeholder="Enter your feedback or additional instructions here..." rows="4"></textarea>
+</section>
+<!-- Metadata / Context Info -->
+<section class="bg-surface-container p-md rounded-lg flex flex-col gap-3">
+<div class="flex justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Department</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Cloud Infrastructure</span>
+</div>
+<div class="flex justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Approval Deadline</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Today, 5:00 PM</span>
+</div>
+</section>
+</main>
+<!-- Sticky Footer -->
+<footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface border-t border-outline-variant p-md flex flex-col gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<button class="w-full h-14 bg-primary-container text-on-primary-container font-headline-md text-headline-md font-bold rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all" onclick="this.classList.add('opacity-80')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+                Approve
+            </button>
+<div class="flex gap-3">
+<button class="flex-1 h-12 border border-error text-error font-label-bold text-label-bold rounded-lg flex items-center justify-center gap-2 hover:bg-error-container transition-colors active:bg-error-container">
+<span class="material-symbols-outlined text-sm">close</span>
+                    Reject
+                </button>
+<button class="flex-1 h-12 bg-surface-container-high text-on-surface-variant font-label-bold text-label-bold rounded-lg flex items-center justify-center gap-2 hover:bg-surface-container-highest transition-colors active:scale-[0.98]">
+                    Cancel
+                </button>
+</div>
+</footer>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.getElementById('comments');
+            const approveBtn = document.querySelector('button.bg-primary-container');
+            
+            // Subtle feedback on interaction
+            textarea.addEventListener('focus', () => {
+                textarea.parentElement.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Demo success state
+            approveBtn.addEventListener('click', () => {
+                approveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Processing...';
+                setTimeout(() => {
+                    approveBtn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Approved';
+                    approveBtn.style.backgroundColor = '#166534';
+                    approveBtn.style.color = '#ffffff';
+                }, 1500);
+            });
+        });
+    </script>
+</body></html>

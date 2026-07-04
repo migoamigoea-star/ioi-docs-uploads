@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contractor Registration | HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e1e2e8",
+                        "on-surface": "#191c20",
+                        "primary": "#00386b",
+                        "surface-container-high": "#e7e8ee",
+                        "background": "#f9f9ff",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#a5c8ff",
+                        "on-tertiary-fixed": "#291800",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#225fa4",
+                        "on-tertiary-container": "#ffb02f",
+                        "surface-variant": "#e1e2e8",
+                        "surface-bright": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9ff",
+                        "tertiary-fixed": "#ffddb4",
+                        "primary-container": "#004f93",
+                        "outline-variant": "#c2c6d2",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#6d4600",
+                        "tertiary-fixed-dim": "#ffb952",
+                        "secondary-fixed-dim": "#5adf82",
+                        "tertiary": "#4e3100",
+                        "inverse-surface": "#2e3035",
+                        "surface-container": "#ededf4",
+                        "on-secondary-container": "#007236",
+                        "on-background": "#191c20",
+                        "secondary-container": "#75f999",
+                        "on-secondary-fixed-variant": "#005225",
+                        "secondary-fixed": "#78fc9c",
+                        "on-primary-fixed-variant": "#004785",
+                        "on-secondary": "#ffffff",
+                        "outline": "#727782",
+                        "on-primary-container": "#9ac2ff",
+                        "surface-dim": "#d9dae0",
+                        "secondary": "#006d33",
+                        "on-surface-variant": "#424751",
+                        "on-secondary-fixed": "#00210b",
+                        "surface-container-low": "#f3f3fa",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary-fixed": "#001c3a",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f0f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "max-width": "1440px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Work Sans"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Work Sans"],
+                        "headline-sm": ["Work Sans"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Work Sans"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tab-active {
+            border-bottom: 2px solid #00386b;
+            color: #00386b;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">HR Suite</span>
+</div>
+<div class="hidden md:flex items-center bg-surface-container rounded-full px-md py-xs w-96">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full" placeholder="Search contractors or projects..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-sm rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</button>
+<div class="flex items-center gap-sm ml-sm cursor-pointer hover:bg-surface-container rounded-lg p-xs transition-colors">
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional headshot of a middle-aged HR executive with a warm smile, wearing a sharp navy blue blazer against a clean, out-of-focus modern office background. The lighting is soft and professional, echoing the corporate service framework's clean and trustworthy aesthetic with a palette of blues and whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeHDh87X8o9g_B3CWAn9W7vXC9zAR2iEw5VL09ArP-qy1Vms-TqDtjJBcFNNdQomLOMInw0_xtxrkr-a6LkznetYSsVhrdZBv2ghMj3Ulk5LUfVixSi_5JmG49MAgPvzEK9eVLLATJWm5llIX70u_4wG_39-YEOB7if57JC-EGadGvxwHlNWPbHptzgBqPvaw6XuTFyqE9lk9mq3WEZlw73UUVvyzkc8JW8yy4Sf3nhHGXq4khtYtkqU73TfStjP46LN-RjKhP3Ryb"/>
+<div class="hidden lg:block">
+<p class="text-label-md font-bold text-primary leading-tight">Sarah Chen</p>
+<p class="text-label-sm text-on-surface-variant leading-tight">HR Admin</p>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low border-r border-outline-variant/30">
+<div class="px-md mb-md">
+<button class="w-full flex items-center justify-center gap-sm bg-primary-container text-white py-sm rounded-lg font-label-md shadow-md hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined">person_add</span>
+                New Requisition
+            </button>
+</div>
+<nav class="flex-1 overflow-y-auto space-y-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-primary bg-white border-l-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span class="text-label-md">Manpower Req</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">exit_to_app</span>
+<span class="text-label-md">Exits</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="text-label-md">Uniforms</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-label-md">Training</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span class="text-label-md">Resource Booking</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-md px-md space-y-1">
+<a class="flex items-center gap-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all px-xs rounded" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md py-sm text-error hover:bg-error-container/20 transition-all px-xs rounded" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-[1200px] mx-auto p-gutter">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<nav class="flex text-label-sm text-on-surface-variant mb-xs">
+<span>Manpower Requisition</span>
+<span class="mx-xs">/</span>
+<span class="text-primary font-semibold">Contractor Registration</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Contractor Registration</h1>
+<p class="text-body-sm text-on-surface-variant">Onboard new service providers and manage worker compliance.</p>
+</div>
+<div class="flex gap-sm">
+<span class="inline-flex items-center px-md py-sm rounded bg-surface-container-high text-on-surface-variant font-label-md">
+<span class="w-2 h-2 rounded-full bg-outline-variant mr-sm"></span>
+                        Status: Draft
+                    </span>
+<button class="bg-primary text-white px-lg py-sm rounded-lg font-label-md flex items-center gap-sm shadow-md hover:shadow-lg active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">send</span>
+                        Submit Registration
+                    </button>
+</div>
+</div>
+<!-- Central Multi-Tab Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-outline-variant/20 overflow-hidden">
+<!-- Tab Navigation -->
+<div class="flex border-b border-outline-variant overflow-x-auto scrollbar-hide bg-surface-container-low">
+<button class="px-lg py-md font-label-md text-primary tab-active whitespace-nowrap transition-all flex items-center gap-sm" id="tab-btn-1" onclick="switchTab(1)">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+                        Project Details
+                    </button>
+<button class="px-lg py-md font-label-md text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap transition-all flex items-center gap-sm" id="tab-btn-2" onclick="switchTab(2)">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+                        Company &amp; PIC
+                    </button>
+<button class="px-lg py-md font-label-md text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap transition-all flex items-center gap-sm" id="tab-btn-3" onclick="switchTab(3)">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+                        Workers Information
+                    </button>
+<button class="px-lg py-md font-label-md text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap transition-all flex items-center gap-sm" id="tab-btn-4" onclick="switchTab(4)">
+<span class="material-symbols-outlined text-[20px]">rule_folder</span>
+                        Checklist
+                    </button>
+<button class="px-lg py-md font-label-md text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap transition-all flex items-center gap-sm" id="tab-btn-5" onclick="switchTab(5)">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+                        Approval
+                    </button>
+</div>
+<!-- Tab Panels Container -->
+<div class="p-lg">
+<!-- Tab 1: Project Details -->
+<div class="space-y-lg animate-in fade-in duration-300" id="tab-panel-1">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Project Name</label>
+<input class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary" placeholder="e.g., Phase 2 Infrastructure Upgrade" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Project Type</label>
+<select class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary">
+<option>Civil Engineering</option>
+<option>Mechanical &amp; Electrical</option>
+<option>Facility Management</option>
+<option>General Contracting</option>
+</select>
+</div>
+<div class="space-y-sm">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Commencement Date</label>
+<input class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary" type="date"/>
+</div>
+<div class="space-y-sm">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Expected Completion Date</label>
+<input class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary" type="date"/>
+</div>
+<div class="space-y-sm md:col-span-2">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Location / Site Address</label>
+<textarea class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary" placeholder="Enter full site location details..." rows="3"></textarea>
+</div>
+<div class="space-y-sm md:col-span-2">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">CC Recipients (Notifications)</label>
+<input class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary" placeholder="Separate emails with commas..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Tab 2: Company & PIC -->
+<div class="hidden space-y-lg animate-in fade-in duration-300" id="tab-panel-2">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Company Name</label>
+<input class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary" placeholder="Legal registered name" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">CIDB Registration No.</label>
+<input class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary" placeholder="e.g., 0120230101-WP12345" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Person In Charge (PIC) Name</label>
+<input class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary" placeholder="Authorized representative" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Contact No.</label>
+<input class="w-full border-outline-variant rounded focus:ring-primary focus:border-primary" placeholder="+60 12-XXX XXXX" type="tel"/>
+</div>
+<div class="space-y-sm md:col-span-2">
+<label class="text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Company Profile / Registration Certificate</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-lg flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[48px] mb-sm text-primary">upload_file</span>
+<p class="font-label-md">Click to upload or drag and drop</p>
+<p class="text-label-sm opacity-70">PDF, JPG or PNG (max. 10MB)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab 3: Workers Information -->
+<div class="hidden space-y-lg animate-in fade-in duration-300" id="tab-panel-3">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-headline-sm text-primary">Managed Workers (0/20)</h3>
+<button class="flex items-center gap-sm text-primary font-label-md border border-primary px-md py-sm rounded hover:bg-primary-container hover:text-white transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+                                Add Worker
+                            </button>
+</div>
+<!-- Empty State or Gallery -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+<!-- Example Worker Card -->
+<div class="border border-outline-variant rounded-xl p-md bg-white hover:shadow-md transition-all border-l-4 border-l-primary">
+<div class="flex items-start gap-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[32px]">person</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-primary">Ahmad Ridzuan</h4>
+<button class="text-error"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+<p class="text-label-sm text-on-surface-variant">NRIC: 920404-14-5555</p>
+<p class="text-label-sm text-on-surface-variant">Nationality: Malaysian</p>
+</div>
+</div>
+<div class="mt-md grid grid-cols-2 gap-sm">
+<div class="bg-surface-container-low p-sm rounded flex items-center justify-between">
+<span class="text-label-sm font-semibold">CIDB Green Card</span>
+<span class="text-label-sm px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full">Active</span>
+</div>
+<div class="bg-surface-container-low p-sm rounded flex items-center justify-between">
+<span class="text-label-sm font-semibold">Vaccinated</span>
+<span class="text-label-sm px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full">Yes</span>
+</div>
+</div>
+<div class="mt-md flex gap-sm overflow-x-auto pb-xs">
+<div class="flex items-center gap-xs px-sm py-xs bg-surface-container border border-outline-variant rounded text-label-sm whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">attachment</span> passport_scan.pdf
+                                    </div>
+<div class="flex items-center gap-xs px-sm py-xs bg-surface-container border border-outline-variant rounded text-label-sm whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">attachment</span> cidb_card.jpg
+                                    </div>
+</div>
+</div>
+<!-- Placeholder for dynamic addition -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-md flex flex-col items-center justify-center min-h-[160px] text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-[40px] mb-xs">person_add</span>
+<p class="font-label-md">Add Worker Entry</p>
+</div>
+</div>
+</div>
+<!-- Tab 4: Checklist -->
+<div class="hidden space-y-md animate-in fade-in duration-300" id="tab-panel-4">
+<div class="bg-surface-container-low p-lg rounded-xl">
+<h3 class="font-headline-sm text-on-surface mb-lg">Mandatory Document Checklist</h3>
+<div class="space-y-md">
+<label class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-lg cursor-pointer hover:border-primary transition-colors">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-bold text-on-surface">Company Undertaking Letter</p>
+<p class="text-label-sm text-on-surface-variant">Authorized letter confirming compliance with safety regulations.</p>
+</div>
+</label>
+<label class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-lg cursor-pointer hover:border-primary transition-colors">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-bold text-on-surface">Comprehensive Medical Report</p>
+<p class="text-label-sm text-on-surface-variant">Health screening for all site workers within the last 3 months.</p>
+</div>
+</label>
+<label class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-lg cursor-pointer hover:border-primary transition-colors">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-bold text-on-surface">CIDB Project Notification</p>
+<p class="text-label-sm text-on-surface-variant">Proof of notification to CIDB for the current project scope.</p>
+</div>
+</label>
+<label class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-lg cursor-pointer hover:border-primary transition-colors">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-bold text-on-surface">Appointment of OSH Coordinator</p>
+<p class="text-label-sm text-on-surface-variant">Letter of appointment for dedicated Safety &amp; Health personnel.</p>
+</div>
+</label>
+<label class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-lg cursor-pointer hover:border-primary transition-colors">
+<input class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-bold text-on-surface">Project-Specific SOPs</p>
+<p class="text-label-sm text-on-surface-variant">Safe operating procedures tailored for this site's risks.</p>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Tab 5: Approval Status -->
+<div class="hidden space-y-lg animate-in fade-in duration-300" id="tab-panel-5">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Status Card -->
+<div class="p-lg bg-surface-container rounded-xl border border-outline-variant">
+<h3 class="text-label-sm font-bold uppercase tracking-widest text-on-surface-variant mb-md">Current Stage</h3>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container text-white flex items-center justify-center">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<div>
+<p class="font-bold text-headline-sm">Awaiting Submission</p>
+<p class="text-body-sm text-on-surface-variant">Next step: HR Initial Screening</p>
+</div>
+</div>
+<div class="mt-lg space-y-md">
+<div class="flex items-center justify-between">
+<span class="text-body-md">HR Verification</span>
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant text-label-sm rounded-full">Not Started</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-md">SHE Department Approval</span>
+<span class="px-md py-xs bg-surface-container-highest text-on-surface-variant text-label-sm rounded-full">Not Started</span>
+</div>
+</div>
+</div>
+<!-- Workflow Log -->
+<div class="space-y-md">
+<h3 class="text-label-sm font-bold uppercase tracking-widest text-on-surface-variant">Workflow Log</h3>
+<div class="relative pl-lg border-l-2 border-outline-variant/30 space-y-lg ml-md">
+<div class="relative">
+<div class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-white"></div>
+<p class="font-bold text-primary">Registration Initiated</p>
+<p class="text-label-sm text-on-surface-variant">Today, 09:15 AM • Sarah Chen</p>
+<p class="text-body-sm mt-xs">Draft created for Project: Phase 2 Infrastructure Upgrade.</p>
+</div>
+<div class="relative opacity-50">
+<div class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-white"></div>
+<p class="font-bold">HR Verification</p>
+<p class="text-label-sm">Pending submission...</p>
+</div>
+<div class="relative opacity-50">
+<div class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-white"></div>
+<p class="font-bold">SHE Approval</p>
+<p class="text-label-sm">System lock: Prerequisite pending</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="px-lg py-md bg-surface-container border-t border-outline-variant flex justify-between items-center">
+<button class="text-on-surface-variant hover:text-primary font-label-md transition-colors px-md py-sm">Save as Draft</button>
+<div class="flex gap-sm">
+<button class="hidden px-lg py-sm rounded border border-outline-variant hover:bg-white transition-all font-label-md" id="prev-btn" onclick="prevTab()">Previous</button>
+<button class="bg-primary text-white px-lg py-sm rounded shadow-md hover:opacity-90 active:scale-95 transition-all font-label-md" id="next-btn" onclick="nextTab()">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        let currentTab = 1;
+        const totalTabs = 5;
+
+        function switchTab(tabIndex) {
+            // Hide all panels
+            for (let i = 1; i <= totalTabs; i++) {
+                document.getElementById(`tab-panel-${i}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${i}`);
+                btn.classList.remove('tab-active', 'text-primary');
+                btn.classList.add('text-on-surface-variant');
+            }
+
+            // Show active panel
+            document.getElementById(`tab-panel-${tabIndex}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabIndex}`);
+            activeBtn.classList.add('tab-active', 'text-primary');
+            activeBtn.classList.remove('text-on-surface-variant');
+
+            currentTab = tabIndex;
+            updateFooter();
+        }
+
+        function updateFooter() {
+            const nextBtn = document.getElementById('next-btn');
+            const prevBtn = document.getElementById('prev-btn');
+
+            if (currentTab === 1) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if (currentTab === totalTabs) {
+                nextBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">send</span> Submit Registration';
+            } else {
+                nextBtn.innerHTML = 'Next';
+            }
+        }
+
+        function nextTab() {
+            if (currentTab < totalTabs) {
+                switchTab(currentTab + 1);
+            } else {
+                alert('Form ready for submission!');
+            }
+        }
+
+        function prevTab() {
+            if (currentTab > 1) {
+                switchTab(currentTab - 1);
+            }
+        }
+
+        // Initialize state
+        updateFooter();
+    </script>
+</body></html>

@@ -1,0 +1,265 @@
+{
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "metadata": {
+        "flowName": "IOI - NIR Email Notifications",
+        "dominoReplacement": "@MailSend(ISGHOD;CC:ISADMIN;...), @MailSend(PIC;DocAuthor;...), @MailSend(HWG;Maillist;...), @MailSend(DocAuthor;Maillist;...) for NIR",
+        "emailTypes": [
+            "E1-Submitted",
+            "E2-Approved",
+            "E3-Rejected",
+            "E7-Completed"
+        ],
+        "triggerList": "MainDB_IT",
+        "triggerCondition": "@equals(triggerBody()?['FormCode'], 'NIR')"
+    },
+    "parameters": {
+        "$connections": {
+            "value": {
+                "sharepointonline": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "sharepointonline",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "office365": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "office365",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_office365"
+                }
+            }
+        }
+    },
+    "triggers": {
+        "When_an_item_is_created_or_modified": {
+            "type": "OpenApiConnection",
+            "inputs": {
+                "host": {
+                    "connectionName": "sharepointonline",
+                    "operationId": "GetOnUpdatedItems"
+                },
+                "parameters": {
+                    "dataset": "https://ioioi.sharepoint.com/sites/ioi-portal-it",
+                    "table": "MainDB_IT"
+                },
+                "triggerConditions": [
+                    "@equals(triggerBody()?['FormCode'], 'NIR')"
+                ]
+            }
+        }
+    },
+    "actions": {
+        "Initialize_variables": {
+            "type": "InitializeVariable",
+            "inputs": {
+                "variables": [
+                    {
+                        "name": "FormCode",
+                        "type": "string",
+                        "value": "@triggerBody()?['FormCode']"
+                    },
+                    {
+                        "name": "CurrentStatus",
+                        "type": "string",
+                        "value": "@triggerBody()?['CurrentStatus']"
+                    },
+                    {
+                        "name": "ItemID",
+                        "type": "integer",
+                        "value": "@triggerBody()?['ID']"
+                    },
+                    {
+                        "name": "Title",
+                        "type": "string",
+                        "value": "@triggerBody()?['Title']"
+                    },
+                    {
+                        "name": "RequestorEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['Email']"
+                    },
+                    {
+                        "name": "RequestorName",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['DisplayName']"
+                    },
+                    {
+                        "name": "ISGHODEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['ISGHOD']?['Email']"
+                    },
+                    {
+                        "name": "PICEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['PIC']?['Email']"
+                    },
+                    {
+                        "name": "HWGEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['HWGEmail']"
+                    },
+                    {
+                        "name": "MaillistEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['MaillistEmail']"
+                    },
+                    {
+                        "name": "EmailType",
+                        "type": "string",
+                        "value": "@triggerBody()?['EmailType']"
+                    },
+                    {
+                        "name": "DeepLink",
+                        "type": "string",
+                        "value": "@{concat('https://apps.powerapps.com/play/e/3ab52b84-ef8c-ef0d-8117-ae5b0ae39504/a/26fddd33-46a8-43ae-a1f2-e90fa3b003bf?formCode=NIR&itemId=', variables('ItemID'), '&action=')}"
+                    }
+                ]
+            },
+            "runAfter": {}
+        },
+        "Switch_on_Status": {
+            "type": "Switch",
+            "expression": "@variables('CurrentStatus')",
+            "cases": {
+                "Submitted": {
+                    "case": "Submitted",
+                    "actions": {
+                        "Send_E1_Submitted": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('ISGHODEmail')",
+                                    "CC": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] NIR - New Lotus Notes ID Request",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#003366,#2c5282);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>@{variables('RequestorName')} has submitted a new Lotus Notes ID request for your approval.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Review &amp; Approve</a></p></td></tr></table></body></html>",
+                                    "Importance": "High",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "HOD_Approved": {
+                    "case": "HOD_Approved",
+                    "actions": {
+                        "Send_E2_Approved": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('PICEmail')",
+                                    "CC": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] NIR - Approved by HOD",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#166534,#38a169);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>The Notes ID request has been approved by HOD. Please proceed with the configuration.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Proceed with Configuration</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "HOD_Rejected": {
+                    "case": "HOD_Rejected",
+                    "actions": {
+                        "Send_E3_Rejected": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] NIR - Rejected by HOD",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#9B2F23,#E53E3E);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>Your Lotus Notes ID request has been rejected by the HOD.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "IT_Created": {
+                    "case": "IT_Created",
+                    "actions": {
+                        "Send_E7_Created": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('HWGEmail')",
+                                    "CC": "@variables('MaillistEmail')",
+                                    "Subject": "[IOI] NIR - Successfully Created",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#166534,#38a169);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>The Lotus Notes ID has been successfully created. Please proceed with the configuration.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Proceed with Configuration</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "Configured": {
+                    "case": "Configured",
+                    "actions": {
+                        "Send_E7_Configured": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "CC": "@variables('MaillistEmail')",
+                                    "Subject": "[IOI] NIR - Successfully Configured",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#166534,#38a169);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>Your Lotus Notes ID has been successfully configured and is now ready for use.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "Denied": {
+                    "case": "Denied",
+                    "actions": {
+                        "Send_E3_Denied": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] NIR - Denied",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#9B2F23,#E53E3E);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>Your Lotus Notes ID request has been denied.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "default": {
+                "actions": {}
+            },
+            "runAfter": {
+                "Initialize_variables": [
+                    "Succeeded"
+                ]
+            }
+        }
+    }
+}

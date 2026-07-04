@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Asset Entry - IOI Corp IT Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf8ff;
+        }
+        /* Custom scrollbar for enterprise density */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0c9bb;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #717a6d;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "outline": "#717a6d",
+                        "surface-dim": "#d2d9f4",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-background": "#131b2e",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-container-highest": "#dae2fd",
+                        "surface-container-high": "#e2e7ff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#2a6b2c",
+                        "on-tertiary-fixed": "#131d25",
+                        "on-surface-variant": "#41493e",
+                        "on-error": "#ffffff",
+                        "primary": "#00450d",
+                        "tertiary-fixed": "#dae3f0",
+                        "surface": "#faf8ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-secondary-container": "#fefcff",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#316bf3",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "on-primary-fixed": "#002203",
+                        "tertiary": "#323c45",
+                        "primary-fixed": "#acf4a4",
+                        "on-tertiary-container": "#bcc6d2",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "surface-container": "#eaedff",
+                        "inverse-primary": "#91d78a",
+                        "tertiary-container": "#49535d",
+                        "surface-bright": "#faf8ff",
+                        "on-secondary-fixed": "#00174b",
+                        "outline-variant": "#c0c9bb",
+                        "background": "#faf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#91d78a",
+                        "inverse-surface": "#283044",
+                        "secondary-fixed": "#dbe1ff",
+                        "primary-container": "#1b5e20",
+                        "secondary": "#0051d5",
+                        "on-surface": "#131b2e",
+                        "on-primary-container": "#90d689"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "margin": "24px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "column_count": "12",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "code": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface flex justify-between items-center w-full px-lg h-16 sticky top-0 z-50 border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-headline-lg font-bold" data-icon="hub">hub</span>
+<h1 class="text-headline-lg font-headline-lg font-bold text-primary">IOI Corp IT Hub</h1>
+</div>
+<div class="flex-1 max-w-xl mx-xl">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search assets, requests, or users..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant" data-icon="help_outline">help_outline</button>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant" data-icon="settings">settings</button>
+<div class="h-8 w-8 rounded-full overflow-hidden ml-sm border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Professional corporate headshot of an IT administrator, neutral gray background, soft studio lighting, sharp focus, modern enterprise aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTDDvwK82oAPfIAr9AFSOrxuV87inQPv4I1PKfR-Amx4oIhisCM8bzGQ7ilgcvEhxVYQ7lLMIdvYbt9TuSDlKK2D6XG7x2gWkCoUhkk2WGXIXpKGziXsX0S3lOq0SIWHzX7nKzJe1-KDlRObzdFF0Wm3vOqll2IFWfL9JOOaUBuP8AcmAyfpqCWuVntG8Znk-x_STENjIRd8VbnfyGB6OlHIbt6GAUr8w6LeNOW91J7t4_C9BaHMzTuYiqjNrEtIrmQld59C_FZxU2"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-0 h-full w-60 z-40 pt-16 bg-surface-container-lowest border-r border-outline-variant">
+<div class="px-md py-lg">
+<div class="flex items-center gap-sm mb-lg">
+<div class="bg-primary-fixed p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div>
+<p class="text-label-bold font-label-bold text-primary">IT Services</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Enterprise Portal</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all group rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="text-label-bold font-label-bold">Service Requests</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all group rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="text-label-bold font-label-bold">IT Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all group rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="published_with_changes">published_with_changes</span>
+<span class="text-label-bold font-label-bold">SAP Change Requests</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all group rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="lock_reset">lock_reset</span>
+<span class="text-label-bold font-label-bold">Password Resets</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all group rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="vpn_lock">vpn_lock</span>
+<span class="text-label-bold font-label-bold">External Access</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm bg-surface-container border-l-4 border-primary text-primary font-bold group rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-bold font-label-bold">Hardware Inventory</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-md border-t border-outline-variant">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all group rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-bold font-label-bold">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-60 pt-4 p-lg">
+<div class="max-w-6xl mx-auto">
+<!-- Breadcrumbs & Header -->
+<div class="mb-lg">
+<nav class="flex text-body-sm text-on-surface-variant mb-sm">
+<span class="hover:underline cursor-pointer">Hardware Inventory</span>
+<span class="mx-2">/</span>
+<span class="text-primary font-medium">New Asset Entry</span>
+</nav>
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-display font-display text-on-surface">New Asset Entry</h2>
+<p class="text-body-md text-on-surface-variant">Register a new piece of hardware to the corporate inventory system.</p>
+</div>
+<div class="flex gap-md">
+<button class="px-lg py-2 border border-outline-variant rounded hover:bg-surface-container-low text-label-bold font-label-bold transition-all">Discard Draft</button>
+<button class="px-lg py-2 bg-primary-container text-on-primary-container rounded hover:opacity-90 flex items-center gap-sm text-label-bold font-label-bold transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="save">save</span>
+                            Save Asset
+                        </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-lg">
+<!-- Left Column: Form Sections -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<!-- Section: Asset Identification -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary" data-icon="badge">badge</span>
+<h3 class="text-headline-md font-headline-md uppercase tracking-wider text-on-surface-variant opacity-80">Asset Identification</h3>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Asset Tag <span class="text-error">*</span></label>
+<input class="bg-surface-container text-on-surface-variant border-outline-variant rounded p-2 text-body-md cursor-not-allowed font-code" readonly="" type="text" value="IOI-HW-2023-00451"/>
+<p class="text-[11px] text-on-surface-variant">Auto-generated based on current year and sequence.</p>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Serial Number <span class="text-error">*</span></label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="e.g. SN-98234-XYZ" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Brand / Model <span class="text-error">*</span></label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="e.g. Dell Latitude 5430" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Asset Type <span class="text-error">*</span></label>
+<select class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all">
+<option>Laptop</option>
+<option>Desktop</option>
+<option>Monitor</option>
+<option>Mobile Phone</option>
+<option>Server Rack</option>
+<option>Peripheral</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Section: Technical Specs -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary" data-icon="memory">memory</span>
+<h3 class="text-headline-md font-headline-md uppercase tracking-wider text-on-surface-variant opacity-80">Technical Specifications</h3>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Processor</label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="e.g. Intel Core i7-12700H" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">RAM (GB)</label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="16" type="number"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Storage</label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="e.g. 512GB NVMe SSD" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">OS Version</label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="e.g. Windows 11 Pro 22H2" type="text"/>
+</div>
+</div>
+</section>
+<!-- Section: Acquisition Details -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary" data-icon="receipt_long">receipt_long</span>
+<h3 class="text-headline-md font-headline-md uppercase tracking-wider text-on-surface-variant opacity-80">Acquisition Details</h3>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Purchase Date</label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" type="date"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Warranty Expiry</label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" type="date"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Vendor</label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="e.g. Dell Enterprise Solutions" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Cost (USD)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">$</span>
+<input class="w-full border-outline-variant rounded pl-7 p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="0.00" type="number"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Actions -->
+<div class="flex justify-end gap-md pt-lg border-t border-outline-variant">
+<button class="px-xl py-3 border border-outline-variant rounded hover:bg-surface-container-low text-label-bold font-label-bold transition-all">Cancel Entry</button>
+<button class="px-xl py-3 bg-primary-container text-on-primary-container rounded hover:shadow-lg flex items-center gap-md text-label-bold font-label-bold transition-all">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                            Confirm &amp; Save Asset
+                        </button>
+</div>
+</div>
+<!-- Right Column: Contextual Sections -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Section: Assignment -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+<h3 class="text-headline-md font-headline-md uppercase tracking-wider text-on-surface-variant opacity-80">Assignment</h3>
+</div>
+<div class="space-y-lg">
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Initial Assignee</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full border-outline-variant rounded pl-10 p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="Search employee name or ID..." type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Department</label>
+<select class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all">
+<option>Information Technology</option>
+<option>Human Resources</option>
+<option>Finance</option>
+<option>Operations</option>
+<option>Legal</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-bold font-label-bold text-on-surface-variant">Location (Building/Floor)</label>
+<input class="border-outline-variant rounded p-2 text-body-md focus:ring-2 focus:ring-secondary transition-all" placeholder="e.g. IOI Tower, Floor 14" type="text"/>
+</div>
+</div>
+</section>
+<!-- Section: Attachments -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary" data-icon="attach_file">attach_file</span>
+<h3 class="text-headline-md font-headline-md uppercase tracking-wider text-on-surface-variant opacity-80">Documentation</h3>
+</div>
+<div class="space-y-md">
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-lg text-center hover:bg-surface-container-low transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-display text-on-surface-variant group-hover:text-primary transition-colors mb-sm" data-icon="cloud_upload">cloud_upload</span>
+<p class="text-label-bold font-label-bold text-on-surface">Upload Invoice or Photos</p>
+<p class="text-body-sm text-on-surface-variant">PDF, JPG, PNG (Max 10MB)</p>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-sm bg-surface-container rounded border border-outline-variant">
+<div class="flex items-center gap-sm overflow-hidden">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+<span class="text-body-sm truncate font-medium">invoice_DELL_8892.pdf</span>
+</div>
+<button class="material-symbols-outlined text-error hover:bg-error-container p-1 rounded" data-icon="delete">delete</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Asset Lifecycle Tooltip -->
+<div class="bg-surface-container-high border border-outline-variant rounded-lg p-md">
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-secondary" data-icon="info">info</span>
+<div>
+<p class="text-label-bold font-label-bold text-on-surface">Inventory Policy</p>
+<p class="text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+                                    All new hardware assets must be tagged and logged within 24 hours of acquisition. Serial numbers must match the vendor manifest exactly for warranty compliance.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interactions for the form
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('header input');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

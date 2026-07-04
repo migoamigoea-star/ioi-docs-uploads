@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Approvals Review Board</title>
+    <style>
+      :root {
+        --bg: #dde3ea;
+        --shell: #0f2d4e;
+        --panel: #ffffff;
+        --border: #cfd8dc;
+        --text: #1a2733;
+        --muted: #546e7a;
+        --accent: #1e88e5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      header {
+        background: var(--shell);
+        color: #fff;
+        padding: 16px 24px;
+      }
+
+      header h1 {
+        margin: 0 0 6px;
+        font-size: 20px;
+      }
+
+      header p {
+        margin: 0;
+        color: #c7d6e7;
+        font-size: 13px;
+      }
+
+      main {
+        padding: 24px;
+        display: grid;
+        gap: 20px;
+      }
+
+      .summary,
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+
+      .summary {
+        padding: 18px 20px;
+      }
+
+      .summary h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+
+      .summary p,
+      .summary li {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .summary ul {
+        margin: 10px 0 0;
+        padding-left: 18px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+      }
+
+      .card .meta {
+        padding: 14px 16px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e3f2fd;
+        color: #0f5fa8;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: #eef3f8;
+      }
+
+      footer {
+        padding: 0 24px 24px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>IT Approvals Review Board</h1>
+      <p>
+        Consolidated visual handoff for the production target
+        <strong>`006_IT_Approvals.pa.yaml`</strong>
+      </p>
+    </header>
+    <main>
+      <section class="summary">
+        <h2>Selected design direction</h2>
+        <p>
+          The production screen is an approval inbox with a selected-record side
+          rail. The redesign keeps that operational role intact and applies the
+          closest approved Stitch approval shell for the stronger workflow stage
+          presentation and attachment-focused right rail.
+        </p>
+        <ul>
+          <li>
+            Live semantic reference:
+            <code>015_IT_Approver_Dashboard_full.png</code> for the real IT
+            approval and review intent.
+          </li>
+          <li>
+            Live route evidence:
+            <code>020_IT_Approvals_full.png</code> exists but only captured the
+            loading state, so it was not sufficient as the primary visual layout
+            reference.
+          </li>
+          <li>
+            Primary Stitch shell:
+            <code>ITSSR_JohorApproval_Widescreen</code> for the full two-column
+            approval composition and stage emphasis.
+          </li>
+          <li>
+            Supporting Stitch treatment:
+            <code>ITSSR_JohorApproval_AttachmentViewer</code> for the stronger
+            right-rail preview and utility action treatment.
+          </li>
+        </ul>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="meta">
+            <div class="eyebrow">Semantic Source</div>
+            <h3>Live IT approver dashboard</h3>
+            <p>
+              Existing production intent for assigned approvals, review
+              decisions, and workflow-stage visibility.
+            </p>
+          </div>
+          <img
+            src="../powerapps-screenshots/visual-inventory-live-20260613-1917/Forms/Information_Technology/015_IT_Approver_Dashboard_full.png"
+            alt="Live IT approver dashboard screenshot"
+          />
+        </article>
+
+        <article class="card">
+          <div class="meta">
+            <div class="eyebrow">Primary Stitch</div>
+            <h3>Approval workflow widescreen shell</h3>
+            <p>
+              Primary shell for the production redesign: side rail, hero
+              structure, stage presentation, and stronger workflow-review card
+              hierarchy.
+            </p>
+          </div>
+          <img
+            src="screenshot_ITSSR_JohorApproval_Widescreen.png"
+            alt="ITSSR Johor approval widescreen screenshot"
+          />
+        </article>
+
+        <article class="card">
+          <div class="meta">
+            <div class="eyebrow">Supporting Stitch</div>
+            <h3>Attachment and support rail treatment</h3>
+            <p>
+              Supporting reference for the selected-approval side rail and
+              preview-card emphasis used in the updated production screen.
+            </p>
+          </div>
+          <img
+            src="screenshot_ITSSR_JohorApproval_AttachmentViewer.png"
+            alt="ITSSR Johor approval attachment viewer screenshot"
+          />
+        </article>
+      </section>
+    </main>
+    <footer>
+      Related downloadable HTML sources in this folder:
+      <a href="html_ITSSR_JohorApproval_Widescreen.html"
+        >ITSSR_JohorApproval_Widescreen</a
+      >
+      and
+      <a href="html_ITSSR_JohorApproval_AttachmentViewer.html"
+        >ITSSR_JohorApproval_AttachmentViewer</a
+      >.
+    </footer>
+  </body>
+</html>

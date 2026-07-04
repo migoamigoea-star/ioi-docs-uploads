@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "ui-ux-designer",
+  "pluginId": "ptah-core",
+  "version": null,
+  "sourceHash": "sha256:167b3773dc239af6623ab150e0830031859d7c54c853d25c5920c22df28cb59b",
+  "clonedAt": 1781955149955,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:167b3773dc239af6623ab150e0830031859d7c54c853d25c5920c22df28cb59b"
+}

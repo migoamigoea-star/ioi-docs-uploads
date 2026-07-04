@@ -1,0 +1,645 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>HR Workbench - Contract Requisitions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#040606",
+                        "surface-bright": "#faf9fc",
+                        "inverse-surface": "#2f3033",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-secondary-fixed-variant": "#444749",
+                        "on-primary-container": "#6f88ad",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1a1c1e",
+                        "background": "#faf9fc",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#858687",
+                        "on-secondary-container": "#606365",
+                        "on-surface-variant": "#43474e",
+                        "surface-dim": "#dbd9dd",
+                        "surface-variant": "#e3e2e5",
+                        "outline-variant": "#c4c6cf",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e9e7eb",
+                        "tertiary-container": "#1d1f1f",
+                        "inverse-primary": "#afc8f0",
+                        "secondary-container": "#dee0e2",
+                        "secondary-fixed": "#e1e2e4",
+                        "secondary": "#5c5f60",
+                        "outline": "#74777f",
+                        "surface-tint": "#476083",
+                        "primary-container": "#001f3f",
+                        "on-primary-fixed": "#001c3a",
+                        "surface-container-highest": "#e3e2e5",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1a1c1e",
+                        "on-error": "#ffffff",
+                        "primary": "#000613",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f2f0f3",
+                        "primary-fixed": "#d4e3ff",
+                        "primary-fixed-dim": "#afc8f0",
+                        "surface": "#faf9fc",
+                        "surface-container": "#efedf0",
+                        "surface-container-low": "#f4f3f6",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#2f486a",
+                        "secondary-fixed-dim": "#c5c6c8",
+                        "on-secondary-fixed": "#191c1e",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "tertiary-fixed-dim": "#c6c6c7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "grid-gutter": "16px",
+                        "compact-padding": "8px",
+                        "stack-gap": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-tabular": ["13px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F3F4F6; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom scrollbar for better dense UI appearance */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c4c6cf; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #74777f; }
+        
+        /* Utility for strictly hiding elements on mobile */
+        @media (max-width: 767px) {
+            .mobile-hide { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-tertiary border-r border-outline-variant dark:border-outline w-[72px] h-screen flex-col fixed left-0 top-0 flex items-center py-4 z-50">
+<div class="mb-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">HR</span>
+</div>
+<div class="flex flex-col gap-4 w-full px-2">
+<button class="w-full flex justify-center py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-tertiary-container transition-colors duration-200 rounded-lg group" title="Dashboard">
+<span class="material-symbols-outlined">dashboard</span>
+</button>
+<button class="w-full flex justify-center py-3 text-primary dark:text-primary-fixed bg-secondary-container dark:bg-primary-container rounded-lg transition-colors duration-200 group" title="Requisitions">
+<span class="material-symbols-outlined fill">description</span>
+</button>
+<button class="w-full flex justify-center py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-tertiary-container transition-colors duration-200 rounded-lg group" title="Workers">
+<span class="material-symbols-outlined">group</span>
+</button>
+<button class="w-full flex justify-center py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-tertiary-container transition-colors duration-200 rounded-lg group" title="Contracts">
+<span class="material-symbols-outlined">assignment</span>
+</button>
+<button class="w-full flex justify-center py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-tertiary-container transition-colors duration-200 rounded-lg group" title="Approvals">
+<span class="material-symbols-outlined">how_to_reg</span>
+</button>
+<button class="w-full flex justify-center py-3 text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-tertiary-container transition-colors duration-200 rounded-lg group" title="Reports">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+</div>
+<div class="mt-auto pb-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant overflow-hidden">
+<img alt="HR Manager Profile" class="w-full h-full object-cover" data-alt="A professional corporate headshot of an HR Manager, female, smiling subtly, wearing a navy blazer, well-lit studio lighting, neutral grey background, high resolution, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1Ay0QUZbGLKGEglT5RgmVlBAcJV3HHOv6s78SWeJvsBrr65Ei6xSliOYLNeko2QnO8vX_jDFhxCWTn1KtGTjsFzLJ16TI2Sh3OIfqslgXQMW-oG53xt9lu7w5cjHIIKMRLIuXBDkHQ8FYIVXcGfkqxD19nEv-gedfNcn6yKABTavbgk8ZsNtUklOGHEaaNo00QrasCr9ASwvPaMyPgcaXXE_PdjIOn7NwqKXTd-858qcpI1VNMCIg57bkrzHRQ5tk0ziLhLYrBPY">
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas Wrapper -->
+<div class="ml-[72px] w-[calc(100%-72px)] h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-tertiary border-b border-outline-variant dark:border-outline flex flex-col w-full shrink-0">
+<div class="h-14 flex justify-between items-center px-grid-gutter w-full">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">HR / CWR / </span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Contract Worker Requisition</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center gap-2 mr-4">
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">save</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">send</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">add</span></button>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-8 px-4 rounded border border-outline-variant text-on-surface font-body-sm text-body-sm bg-surface-container-lowest hover:bg-surface-container-high transition-colors">Deny</button>
+<button class="h-8 px-4 rounded bg-primary-container text-on-primary-container font-body-sm text-body-sm hover:bg-opacity-90 transition-colors">Approve</button>
+</div>
+</div>
+</div>
+<div class="flex gap-6 px-grid-gutter border-t border-outline-variant bg-surface-container-lowest">
+<button class="font-body-md text-body-md text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed py-2 -mb-[1px] font-medium">Form</button>
+<button class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed transition-colors py-2">Form2</button>
+<div class="flex items-center gap-2 py-2 cursor-pointer group">
+<span class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container group-hover:text-primary dark:group-hover:text-primary-fixed transition-colors">Current</span>
+<div class="flex gap-1">
+<span class="bg-surface-variant text-on-surface-variant px-1.5 py-0.5 rounded text-[10px] uppercase font-bold">Draft</span>
+<span class="bg-surface-variant text-on-surface-variant px-1.5 py-0.5 rounded text-[10px] uppercase font-bold">Submitted</span>
+<span class="bg-surface-variant text-on-surface-variant px-1.5 py-0.5 rounded text-[10px] uppercase font-bold">Ack</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Command Bar & Context -->
+<div class="bg-surface-container-lowest border-b border-outline-variant px-grid-gutter py-3 shrink-0 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface m-0">Contract Worker Requisition</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Permanent, shutdown and current worker changes</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-inverse-primary/20 text-on-primary-fixed-variant px-3 py-1 rounded-full font-label-md text-label-md uppercase border border-inverse-primary">Request</span>
+<span class="font-data-tabular text-data-tabular text-on-surface-variant border border-outline-variant px-3 py-1 rounded bg-surface-container-low">INO: ---</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 items-center">
+<button class="h-[28px] px-3 rounded border border-outline-variant text-on-surface font-body-sm text-body-sm bg-surface-container-lowest hover:bg-surface-container-high flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span> New
+                </button>
+<button class="h-[28px] px-3 rounded border border-outline-variant text-on-surface font-body-sm text-body-sm bg-surface-container-lowest hover:bg-surface-container-high flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">save</span> Save Draft
+                </button>
+<button class="h-[28px] px-4 rounded bg-primary-container text-on-primary-container font-body-sm text-body-sm font-medium hover:bg-opacity-90 flex items-center gap-1 transition-colors ml-2 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">send</span> Submit to HOD
+                </button>
+<div class="w-[1px] h-4 bg-outline-variant mx-1"></div>
+<button class="h-[28px] px-3 rounded border border-outline-variant text-on-surface font-body-sm text-body-sm bg-surface-container-lowest hover:bg-surface-container-high transition-colors">HOD Approve</button>
+<button class="h-[28px] px-3 rounded border border-outline-variant text-on-surface font-body-sm text-body-sm bg-surface-container-lowest hover:bg-surface-container-high transition-colors">Div Approve</button>
+<button class="h-[28px] px-3 rounded border border-outline-variant text-on-surface font-body-sm text-body-sm bg-surface-container-lowest hover:bg-surface-container-high transition-colors">HR HOD Approve</button>
+<button class="h-[28px] px-3 rounded border border-outline-variant text-on-surface font-body-sm text-body-sm bg-surface-container-lowest hover:bg-surface-container-high transition-colors">Close/Ack</button>
+<button class="h-[28px] px-3 rounded border border-error text-error font-body-sm text-body-sm bg-error-container/20 hover:bg-error-container/40 transition-colors ml-auto">Deny</button>
+<button class="w-[28px] h-[28px] rounded border border-outline-variant text-on-surface bg-surface-container-lowest hover:bg-surface-container-high flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden flex flex-col p-container-padding gap-stack-gap">
+<!-- KPI Strip -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 shrink-0">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-col justify-between shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Drafts/Request</span>
+<span class="font-headline-lg text-headline-lg text-on-surface mt-1">5</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-col justify-between shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Pending HOD</span>
+<span class="font-headline-lg text-headline-lg text-on-surface mt-1">12</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-col justify-between shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Pending HR/HOD</span>
+<span class="font-headline-lg text-headline-lg text-on-surface mt-1">3</span>
+</div>
+<div class="bg-[#FFF8E1] border border-[#FFE082] rounded-lg p-3 flex flex-col justify-between relative overflow-hidden shadow-sm">
+<div class="absolute right-[-10px] top-[10px] opacity-10">
+<span class="material-symbols-outlined text-[64px] text-[#FF8F00]">warning</span>
+</div>
+<span class="font-label-md text-label-md text-[#F57F17] uppercase relative z-10">Due Reminders</span>
+<span class="font-headline-lg text-headline-lg text-[#F57F17] mt-1 relative z-10">8</span>
+</div>
+</div>
+<!-- Workflow Stepper -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 shrink-0 flex items-center overflow-x-auto shadow-sm">
+<div class="flex items-center min-w-max">
+<!-- Step 1 Active -->
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-data-tabular text-data-tabular">1</div>
+<span class="ml-2 font-body-sm text-body-sm font-medium text-on-surface">Request</span>
+<div class="w-12 h-[1px] bg-outline-variant mx-3"></div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full border border-outline-variant text-on-surface-variant flex items-center justify-center font-data-tabular text-data-tabular">2</div>
+<span class="ml-2 font-body-sm text-body-sm text-on-surface-variant">HOD Review</span>
+<div class="w-12 h-[1px] bg-outline-variant mx-3"></div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full border border-outline-variant text-on-surface-variant flex items-center justify-center font-data-tabular text-data-tabular">3</div>
+<span class="ml-2 font-body-sm text-body-sm text-on-surface-variant">Division Head</span>
+<div class="w-12 h-[1px] bg-outline-variant mx-3"></div>
+</div>
+<!-- Step 4 -->
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full border border-outline-variant text-on-surface-variant flex items-center justify-center font-data-tabular text-data-tabular">4</div>
+<span class="ml-2 font-body-sm text-body-sm text-on-surface-variant">HR HOD</span>
+<div class="w-12 h-[1px] bg-outline-variant mx-3"></div>
+</div>
+<!-- Step 5 -->
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full border border-outline-variant text-on-surface-variant flex items-center justify-center font-data-tabular text-data-tabular">5</div>
+<span class="ml-2 font-body-sm text-body-sm text-on-surface-variant">HR/Maintenance</span>
+<div class="w-12 h-[1px] bg-outline-variant mx-3"></div>
+</div>
+<!-- Step 6 -->
+<div class="flex items-center">
+<div class="w-6 h-6 rounded-full border border-outline-variant text-on-surface-variant flex items-center justify-center font-data-tabular text-data-tabular">6</div>
+<span class="ml-2 font-body-sm text-body-sm text-on-surface-variant">Closed/Acknowledged</span>
+</div>
+</div>
+</div>
+<!-- Main Split Layout -->
+<div class="flex flex-col lg:flex-row gap-stack-gap flex-1 min-h-0">
+<!-- Left Column (Main Form - 68%) -->
+<div class="w-full lg:w-[68%] flex flex-col gap-stack-gap">
+<!-- Section 1: Header Details -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-container-padding flex flex-col gap-4 shadow-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">General Information</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+<!-- Field Row 1 -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Category <span class="text-error">*</span></label>
+<select class="h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option>Requisition</option>
+<option>Reduction</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Type <span class="text-error">*</span></label>
+<select class="h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option>Permanent</option>
+<option>Shutdown</option>
+<option>Temporary</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">PermCategory <span class="text-error">*</span></label>
+<select class="h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option>Direct Hire</option>
+<option>Agency</option>
+</select>
+</div>
+<!-- Field Row 2 -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">SendTo HOD <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full h-9 px-3 pr-8 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Smith, John (OPS)">
+<span class="material-symbols-outlined absolute right-2 top-2 text-[20px] text-on-surface-variant">search</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">DivHead <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full h-9 px-3 pr-8 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Doe, Jane (SVP Ops)">
+<span class="material-symbols-outlined absolute right-2 top-2 text-[20px] text-on-surface-variant">search</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Status</label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant cursor-not-allowed" disabled="" type="text" value="Draft">
+</div>
+<!-- Field Row 3 -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Requestor Name <span class="text-error">*</span></label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Current User">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Designation <span class="text-error">*</span></label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="HR Specialist">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Site</label>
+<select class="h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option>ACM 1</option>
+<option>ACM 2</option>
+<option>HQ</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Section 2: Worker Requirements -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg flex flex-col flex-1 shadow-sm">
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant px-4 pt-2 gap-4">
+<button class="px-2 py-2 font-body-sm text-body-sm text-primary border-b-2 border-primary font-medium">Permanent</button>
+<button class="px-2 py-2 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface">Shutdown</button>
+<button class="px-2 py-2 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface">Reduction</button>
+<button class="px-2 py-2 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface">Current Worker</button>
+</div>
+<div class="p-container-padding flex flex-col gap-6">
+<!-- Form Fields -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">NoWorkers <span class="text-error">*</span></label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="number" value="0">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Workstation <span class="text-error">*</span></label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Job Description (JD) <span class="text-error">*</span></label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Working Hour</label>
+<select class="h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option>Standard 8H</option>
+<option>Shift 12H</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Current NoWorkers <span class="text-error">*</span></label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="number" value="42">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">Period (Months) <span class="text-error">*</span></label>
+<input class="w-full h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="number" value="12">
+</div>
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Justification <span class="text-error">*</span></label>
+<textarea class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container resize-none" rows="2"></textarea>
+</div>
+</div>
+<!-- Matrix Table -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Period &amp; Headcount Matrix</label>
+<button class="text-primary font-body-sm text-body-sm flex items-center gap-1 hover:underline"><span class="material-symbols-outlined text-[16px]">add</span> Add Row</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<div class="bg-surface-container-low px-3 py-2 border-b border-outline-variant font-label-md text-label-md text-on-surface-variant font-bold">Permanent/Requisition</div>
+<div class="p-2 grid grid-cols-3 gap-2 items-center border-b border-outline-variant">
+<div class="font-label-md text-label-md text-on-surface-variant uppercase">From</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase">To</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase">Total Days</div>
+</div>
+<div class="p-2 grid grid-cols-3 gap-2 items-center border-b border-outline-variant">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-lowest" type="date">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-lowest" type="date">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-low cursor-not-allowed" disabled="" type="text" value="30">
+</div>
+<div class="p-2 grid grid-cols-3 gap-2 items-center border-b border-outline-variant">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-lowest" type="date">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-lowest" type="date">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-low cursor-not-allowed" disabled="" type="text" value="0">
+</div>
+</div>
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<div class="bg-surface-container-low px-3 py-2 border-b border-outline-variant font-label-md text-label-md text-on-surface-variant font-bold">Shutdown</div>
+<div class="p-2 grid grid-cols-3 gap-2 items-center border-b border-outline-variant">
+<div class="font-label-md text-label-md text-on-surface-variant uppercase">From</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase">To</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase">Total Days</div>
+</div>
+<div class="p-2 grid grid-cols-3 gap-2 items-center border-b border-outline-variant">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-lowest" type="date">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-lowest" type="date">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-low cursor-not-allowed" disabled="" type="text" value="0">
+</div>
+<div class="p-2 grid grid-cols-3 gap-2 items-center border-b border-outline-variant">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-lowest" type="date">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-lowest" type="date">
+<input class="w-full h-8 px-2 text-xs border border-outline-variant rounded bg-surface-container-low cursor-not-allowed" disabled="" type="text" value="0">
+</div>
+</div>
+</div>
+<div class="mt-2 text-right">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Computed Total Days: <strong class="text-on-surface">30</strong></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Approval & Reminders - 32%) -->
+<div class="w-full lg:w-[32%] flex flex-col gap-stack-gap">
+<!-- Reminders Panel -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-3 shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface m-0 border-b border-outline-variant pb-2">Reminders</h3>
+<div class="bg-[#FFF8E1] border border-[#FFE082] rounded p-2 flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-[#F57F17] uppercase">Next Reminder</span>
+<span class="font-data-tabular text-data-tabular text-[#F57F17]">2023-11-15</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Pending HOD Acknowledgement</span>
+</div>
+</div>
+<!-- Approval Panels Stack -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-4 shadow-sm gap-y-6">
+<h3 class="font-headline-md text-headline-md text-on-surface m-0 border-b border-outline-variant pb-2">Approval Chain</h3>
+<!-- Panel: HOD -->
+<div class="border border-outline-variant rounded p-3 bg-surface-container-low">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm font-bold">HOD Review</span>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold">Pending</span>
+</div>
+<div class="grid grid-cols-2 gap-y-2 gap-x-4 font-body-sm text-body-sm mb-2">
+<span class="text-on-surface-variant">Assigned To:</span>
+<span class="text-right">Smith, John</span>
+<span class="text-on-surface-variant">Timestamp:</span>
+<span class="text-right">--</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">HODRemark</label>
+<input class="w-full h-8 px-2 rounded border border-outline-variant bg-surface-container-lowest text-xs" type="text">
+</div>
+</div>
+<!-- Panel: Div Head -->
+<div class="border border-outline-variant rounded p-3 opacity-60">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm font-bold">Division Head</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold">Awaiting</span>
+</div>
+<div class="grid grid-cols-2 gap-y-2 gap-x-4 font-body-sm text-body-sm mb-2">
+<span class="text-on-surface-variant">Assigned To:</span>
+<span class="text-right">Doe, Jane</span>
+<span class="text-on-surface-variant">Timestamp:</span>
+<span class="text-right">--</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">HODRemark2</label>
+<input class="w-full h-8 px-2 rounded border border-outline-variant bg-surface-container-lowest text-xs" disabled="" type="text">
+</div>
+</div>
+<!-- Panel: HR HOD -->
+<div class="border border-outline-variant rounded p-3 opacity-60">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm font-bold">HR HOD</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold">Awaiting</span>
+</div>
+<div class="grid grid-cols-2 gap-y-2 gap-x-4 font-body-sm text-body-sm mb-2">
+<span class="text-on-surface-variant">Assigned To:</span>
+<span class="text-right">HR Approvers</span>
+<span class="text-on-surface-variant">Timestamp:</span>
+<span class="text-right">--</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">HODRemark3</label>
+<input class="w-full h-8 px-2 rounded border border-outline-variant bg-surface-container-lowest text-xs" disabled="" type="text">
+</div>
+</div>
+<!-- Panel: HR/Maintenance -->
+<div class="border border-outline-variant rounded p-3 opacity-60">
+<div class="flex justify-between items-start mb-2">
+<span class="font-body-sm text-body-sm font-bold">HR / Maintenance</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold">Awaiting</span>
+</div>
+<div class="grid grid-cols-2 gap-y-2 gap-x-4 font-body-sm text-body-sm mb-2">
+<span class="text-on-surface-variant">Assigned To:</span>
+<span class="text-right">HR Team</span>
+<span class="text-on-surface-variant">Timestamp:</span>
+<span class="text-right">--</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant">HRRemark</label>
+<input class="w-full h-8 px-2 rounded border border-outline-variant bg-surface-container-lowest text-xs" disabled="" type="text">
+</div>
+</div>
+</div>
+<!-- Evidence Lanes -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-3 shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface m-0 border-b border-outline-variant pb-2">Evidence &amp; Attachments</h3>
+<div class="flex flex-col gap-2 border border-outline-variant rounded p-3 bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold">HeadCount Evidence</span>
+<span class="bg-surface-variant text-on-surface-variant px-1.5 py-0.5 rounded text-[10px]">0 Files</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">ATT</span>
+<button class="text-primary hover:underline text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">upload</span> Upload</button>
+</div>
+</div>
+<div class="flex flex-col gap-2 border border-outline-variant rounded p-3 bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold">Agreement Docs</span>
+<span class="bg-surface-variant text-on-surface-variant px-1.5 py-0.5 rounded text-[10px]">0 Files</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Att1</span>
+<button class="text-primary hover:underline text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">upload</span> Upload</button>
+</div>
+</div>
+<div class="flex flex-col gap-2 border border-outline-variant rounded p-3 bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold">Job Description</span>
+<span class="bg-surface-variant text-on-surface-variant px-1.5 py-0.5 rounded text-[10px]">0 Files</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Att2</span>
+<button class="text-primary hover:underline text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">upload</span> Upload</button>
+</div>
+</div>
+<div class="flex flex-col gap-2 border border-outline-variant rounded p-3 bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold">CWR Periods</span>
+<span class="bg-surface-variant text-on-surface-variant px-1.5 py-0.5 rounded text-[10px]">0 Files</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Att3</span>
+<button class="text-primary hover:underline text-xs flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">upload</span> Upload</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Source Parity Strip -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg shrink-0 mt-2 flex flex-col shadow-sm">
+<div class="px-4 py-2 bg-surface-container-low border-b border-outline-variant rounded-t-lg flex justify-between items-center">
+<span class="font-label-md text-label-md font-bold text-on-surface-variant uppercase">Source Parity Metadata</span>
+</div>
+<div class="p-3 grid grid-cols-2 md:grid-cols-4 gap-4 gap-x-6">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Database</span>
+<span class="font-data-tabular text-data-tabular text-on-surface">MainDB_HR_Ext_CWR</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">IssueNo</span>
+<span class="font-data-tabular text-data-tabular text-on-surface">Pending Submit</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">INO</span>
+<span class="font-data-tabular text-data-tabular text-on-surface">---</span>
+</div>
+<div class="flex flex-col min-w-max">
+<span class="font-label-md text-label-md text-on-surface-variant">Created On</span>
+<span class="font-data-tabular text-data-tabular text-on-surface">2023-10-25 09:41</span>
+</div>
+</div>
+</div>
+<!-- Lower Band: Activity & History -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg shrink-0 mt-2 mb-4 flex flex-col shadow-sm">
+<div class="flex border-b border-outline-variant px-4 pt-2 gap-4">
+<button class="px-2 py-2 font-body-sm text-body-sm text-primary border-b-2 border-primary font-medium">History Log</button>
+<button class="px-2 py-2 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface">Attachments</button>
+<button class="px-2 py-2 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface">Reminders</button>
+</div>
+<div class="p-0 overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="py-2 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Issue No</th>
+<th class="py-2 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Category</th>
+<th class="py-2 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Type</th>
+<th class="py-2 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Site</th>
+<th class="py-2 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Workers</th>
+<th class="py-2 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Status</th>
+<th class="py-2 px-4 font-label-md text-label-md text-on-surface-variant uppercase">Owner</th>
+</tr>
+</thead>
+<tbody class="font-data-tabular text-data-tabular">
+<tr class="border-b border-outline-variant hover:bg-surface-container-low">
+<td class="py-2 px-4 text-primary">CWR-24-081</td>
+<td class="py-2 px-4">Requisition</td>
+<td class="py-2 px-4">Permanent</td>
+<td class="py-2 px-4">ACM 1</td>
+<td class="py-2 px-4">5</td>
+<td class="py-2 px-4"><span class="bg-surface-variant px-2 py-1 rounded text-[11px] uppercase tracking-wide whitespace-nowrap">Submitted</span></td>
+<td class="py-2 px-4">Jane Smith</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low">
+<td class="py-2 px-4 text-primary">CWR-24-079</td>
+<td class="py-2 px-4">Reduction</td>
+<td class="py-2 px-4">Shutdown</td>
+<td class="py-2 px-4">ACM 2</td>
+<td class="py-2 px-4">12</td>
+<td class="py-2 px-4"><span class="bg-error-container text-on-error-container px-2 py-1 rounded text-[11px] uppercase tracking-wide whitespace-nowrap">Denied</span></td>
+<td class="py-2 px-4">Mark Jones</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+
+</body></html>

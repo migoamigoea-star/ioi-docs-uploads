@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Asset Detail - IOI IT Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-surface": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#faf8ff",
+                        "surface-variant": "#dae2fd",
+                        "surface-tint": "#2a6b2c",
+                        "tertiary": "#323c45",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-container": "#eaedff",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-primary": "#ffffff",
+                        "primary": "#00450d",
+                        "on-background": "#131b2e",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "surface-dim": "#d2d9f4",
+                        "primary-fixed-dim": "#91d78a",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-primary-container": "#90d689",
+                        "on-tertiary-container": "#bcc6d2",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-secondary-fixed": "#00174b",
+                        "outline-variant": "#c0c9bb",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#dae3f0",
+                        "inverse-surface": "#283044",
+                        "primary-container": "#1b5e20",
+                        "secondary": "#0051d5",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#acf4a4",
+                        "outline": "#717a6d",
+                        "on-primary-fixed": "#002203",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#49535d",
+                        "on-surface-variant": "#41493e",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "secondary-container": "#316bf3",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "surface": "#faf8ff",
+                        "on-tertiary-fixed": "#131d25",
+                        "inverse-primary": "#91d78a",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+        .bento-inner-shadow {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface pb-32">
+<!-- Top App Bar -->
+<header class="bg-surface-container-lowest dark:bg-surface-dim sticky top-0 z-40 flex justify-between items-center w-full px-lg h-16 shadow-sm border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button aria-label="Go back" class="p-2 -ml-2 rounded-full hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed-dim">Asset Detail</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-margin py-md space-y-md">
+<!-- Hero Card (Bento Style) -->
+<section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-lg flex flex-col items-center text-center bg-surface-container-low/50">
+<div class="w-24 h-24 bg-primary-container rounded-full flex items-center justify-center mb-md shadow-sm">
+<span class="material-symbols-outlined text-primary-fixed text-5xl" style="font-variation-settings: 'FILL' 1;">laptop_mac</span>
+</div>
+<div class="space-y-1">
+<span class="font-code text-primary uppercase tracking-wider font-bold">IOI-HW-00241</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Dell Latitude 5420</h2>
+</div>
+<div class="mt-md px-4 py-1.5 bg-[#E8F5E9] text-[#1B5E20] rounded-full flex items-center gap-2 border border-[#C8E6C9]">
+<span class="w-2 h-2 rounded-full bg-[#1B5E20] animate-pulse"></span>
+<span class="font-label-bold text-label-bold">ACTIVE</span>
+</div>
+</div>
+</section>
+<!-- Primary Details Card -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-md py-3 border-b border-outline-variant bg-surface-container-low/30">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">info</span> Primary Details
+                </h3>
+</div>
+<div class="p-md space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase">Brand / Model</p>
+<p class="font-body-md text-body-md font-medium">Dell Latitude 5420 Enterprise</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md border-t border-slate-100 pt-4">
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase">Serial No</p>
+<p class="font-body-md text-body-md font-medium">CN-0GH56X-716</p>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase">Assigned To</p>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-[10px] text-white font-bold">AI</div>
+<p class="font-body-md text-body-md font-medium">Anwar Ibrahim</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Specs Summary Card -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-md py-3 border-b border-outline-variant bg-surface-container-low/30">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">memory</span> Specs Summary
+                </h3>
+</div>
+<div class="p-md grid grid-cols-3 gap-2">
+<div class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-lowest border border-outline-variant bento-inner-shadow text-center">
+<span class="material-symbols-outlined text-primary mb-1">dresser</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">CPU</span>
+<span class="font-body-sm text-body-sm font-bold">Intel i7</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-lowest border border-outline-variant bento-inner-shadow text-center">
+<span class="material-symbols-outlined text-primary mb-1">memory_alt</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">RAM</span>
+<span class="font-body-sm text-body-sm font-bold">16 GB</span>
+</div>
+<div class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-lowest border border-outline-variant bento-inner-shadow text-center">
+<span class="material-symbols-outlined text-primary mb-1">storage</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Disk</span>
+<span class="font-body-sm text-body-sm font-bold">512 GB</span>
+</div>
+</div>
+</section>
+<!-- Lifecycle Card -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-md py-3 border-b border-outline-variant bg-surface-container-low/30">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">event_repeat</span> Lifecycle
+                </h3>
+</div>
+<div class="p-md space-y-4">
+<div class="flex items-center gap-4">
+<div class="p-2 rounded-lg bg-surface-container-low text-primary">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Purchase Date</p>
+<p class="font-body-md text-body-md font-medium">October 12, 2021</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="p-2 rounded-lg bg-surface-container-low text-primary">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Warranty End</p>
+<p class="font-body-md text-body-md font-medium">October 12, 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-4 border-t border-slate-100 pt-4">
+<div class="p-2 rounded-lg bg-surface-container-low text-primary">
+<span class="material-symbols-outlined">rule</span>
+</div>
+<div class="flex-1">
+<p class="text-on-surface-variant font-label-md text-label-md">Last Audit</p>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-body-md font-medium">June 15, 2026</p>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold">PLANNED</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent History Card -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-md py-3 border-b border-outline-variant bg-surface-container-low/30">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">history</span> Recent History
+                </h3>
+</div>
+<div class="p-md">
+<div class="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant">
+<div class="relative">
+<span class="absolute -left-6 top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-white"></span>
+<p class="font-body-md text-body-md font-medium">Assigned to Anwar Ibrahim</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Oct 15, 2023 · Deployment</p>
+</div>
+<div class="relative">
+<span class="absolute -left-6 top-1 w-3 h-3 rounded-full bg-outline ring-4 ring-white"></span>
+<p class="font-body-md text-body-md font-medium">Maintenance: OS Reinstall</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Aug 02, 2023 · IT Hub Lab</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Floating Action Button -->
+<div class="fixed bottom-24 left-0 right-0 px-margin z-40 pointer-events-none">
+<button class="pointer-events-auto w-full bg-primary-container text-white h-14 rounded-xl font-headline-md text-headline-md shadow-lg active:scale-95 transition-transform duration-100 flex items-center justify-center gap-2 hover:bg-primary">
+<span class="material-symbols-outlined">edit</span>
+            Update Status
+        </button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant shadow-lg z-50">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-fixed dark:bg-secondary-container text-on-secondary-fixed rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">laptop_mac</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-md text-label-md">Scan</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</button>
+</nav>
+<!-- Map/Location Visualization (Subtle Pattern) -->
+<div class="fixed inset-0 -z-10 bg-slate-50 opacity-50">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-3xl -ml-32 -mb-32"></div>
+</div>
+<script>
+        // Simple ripple effect for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                let ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                let x = e.clientX - e.target.offsetLeft;
+                let y = e.clientY - e.target.offsetTop;
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+<style>
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</body></html>

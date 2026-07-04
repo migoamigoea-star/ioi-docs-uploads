@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SHE Verification Screen - IOI Enterprise Suite</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Hanken Grotesk for Typography -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-secondary": "#00315b", "border-subtle": "#CFD8DC", "annotation-yellow": "#FFF9C4", "on-secondary-fixed": "#001c38", "tertiary-fixed-dim": "#75d5e2", "primary-fixed-dim": "#aec8f1", surface: "#00161e", "surface-container": "#05232d", "surface-container-low": "#021f29", "on-surface": "#cbe7f5", primary: "#aec8f1", "on-primary": "#143152", "primary-container": "#0f2d4e", "on-primary-fixed": "#001c39", "it-blue": "#1565C0", danger: "#C62828", "tertiary-container": "#003237", "secondary-container": "#3394f1", "inverse-primary": "#466083", "surface-container-lowest": "#001017", "surface-dim": "#00161e", warning: "#E65100", "outline-variant": "#43474e", fog: "#F4F6F8", "on-tertiary-fixed": "#001f23", "inverse-surface": "#cbe7f5", "on-primary-container": "#7b95bc", "on-error-container": "#ffdad6", "on-primary-fixed-variant": "#2d486a", "secondary-fixed-dim": "#a2c9ff", "on-tertiary-fixed-variant": "#004f56", "primary-fixed": "#d3e3ff", "inverse-on-surface": "#19343e", success: "#2E7D32", "tertiary-fixed": "#92f1fe", "on-error": "#690005", "surface-tint": "#aec8f1", "surface-container-highest": "#1e3843", error: "#ffb4ab", "secondary-fixed": "#d3e4ff", secondary: "#a2c9ff", outline: "#8d9199", slate: "#37474F", "on-tertiary": "#00363c", "surface-container-high": "#122d38", "she-teal": "#00838F", mist: "#ECEFF1", "on-tertiary-container": "#3ba1ad", "on-secondary-container": "#002b50", "on-surface-variant": "#c4c6cf", "surface-variant": "#1e3843", tertiary: "#75d5e2", "surface-bright": "#233d47", "on-secondary-fixed-variant": "#004881", "on-background": "#cbe7f5", ice: "#E3F2FD", "error-container": "#93000a", background: "#00161e"}, borderRadius: {DEFAULT: "0.5rem", lg: "1rem", xl: "1.5rem", full: "9999px"}, spacing: {"field-column-gap": "10px", "grid-gutter": "28px", "container-padding-y": "28px", "section-gap": "24px", "field-row-gap": "12px", base: "4px", "container-padding-x": "32px"}, fontFamily: {"headline-md": ["Hanken Grotesk"], "headline-lg": ["Hanken Grotesk"], "label-sm": ["Hanken Grotesk"], "label-md": ["Hanken Grotesk"], micro: ["Hanken Grotesk"], "headline-sm": ["Hanken Grotesk"], "code-id": ["jetbrainsMono"], "body-sm": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], headline: ["Open Sans"], display: ["Open Sans"], body: ["Open Sans"], label: ["Open Sans"]}, fontSize: {"headline-md": ["16px", {lineHeight: "24px", fontWeight: "600"}], "headline-lg": ["18px", {lineHeight: "24px", fontWeight: "700"}], "label-sm": ["10px", {lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700"}], "label-md": ["11px", {lineHeight: "16px", fontWeight: "600"}], micro: ["9px", {lineHeight: "12px", fontWeight: "700"}], "headline-sm": ["14px", {lineHeight: "20px", fontWeight: "700"}], "code-id": ["11px", {lineHeight: "16px", fontWeight: "700"}], "body-sm": ["12px", {lineHeight: "18px", fontWeight: "600"}], "body-md": ["13px", {lineHeight: "20px", fontWeight: "400"}]}}}};</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    body {
+      background-color: #DDE3EA;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CFD8DC;
+      border-radius: 10px;
+    }
+    .pane-shadow {
+      box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md text-on-surface">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-primary dark:bg-primary-container text-on-primary font-headline-sm text-headline-sm shadow-md flex justify-between items-center h-[44px] px-container-padding-x w-full fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg text-headline-lg font-bold text-on-primary">IOI Enterprise Suite</span>
+</div>
+<div class="flex items-center gap-6 h-full">
+<div class="hidden md:flex items-center gap-6 h-full">
+<a class="text-on-primary border-b-2 border-secondary-container h-full flex items-center px-2 cursor-pointer active:opacity-80">SHE Portal</a>
+<a class="text-on-primary-container hover:bg-primary-container transition-colors h-full flex items-center px-2 cursor-pointer active:opacity-80">ITSSR</a>
+<a class="text-on-primary-container hover:bg-primary-container transition-colors h-full flex items-center px-2 cursor-pointer active:opacity-80">Operations</a>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined cursor-pointer hover:bg-primary-container p-1 rounded transition-colors">location_on</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-primary-container p-1 rounded transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-primary-container p-1 rounded transition-colors">settings</span>
+<div class="w-7 h-7 rounded-full bg-she-teal flex items-center justify-center font-bold text-white text-[10px] border border-white/20">VR</div>
+</div>
+</div>
+</header>
+<!-- Main Container (App Shell) -->
+<div class="flex pt-[44px] min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-[44px] bottom-0 flex flex-col py-4 w-64 border-r border-border-subtle bg-slate dark:bg-tertiary text-mist font-label-md text-label-md">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-she-teal rounded-lg flex items-center justify-center text-on-primary font-bold">IOI</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-primary leading-tight">IOI Oleochemical</h2>
+<p class="text-[9px] uppercase tracking-wider text-on-primary-container">Operations Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="nav-item group px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all text-mist hover:text-white flex items-center gap-3">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</div>
+<div class="nav-item group px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all text-mist hover:text-white flex items-center gap-3">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span>Service Requests</span>
+</div>
+<div class="nav-item group px-4 py-2 cursor-pointer transition-all bg-ice text-secondary font-bold rounded-l-full ml-2 flex items-center gap-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+<span>Safety Approvals</span>
+</div>
+<div class="nav-item group px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all text-mist hover:text-white flex items-center gap-3">
+<span class="material-symbols-outlined">factory</span>
+<span>Asset Management</span>
+</div>
+<div class="nav-item group px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all text-mist hover:text-white flex items-center gap-3">
+<span class="material-symbols-outlined">analytics</span>
+<span>Reports</span>
+</div>
+</nav>
+<div class="mt-auto pt-4 border-t border-white/5">
+<div class="px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all text-mist hover:text-white flex items-center gap-3">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</div>
+<div class="px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all text-mist hover:text-white flex items-center gap-3">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<!-- Content Canvas -->
+<main class="ml-64 flex-1 p-grid-gutter max-w-[1400px]">
+<div class="bg-surface-container-lowest pane-shadow rounded-xl overflow-hidden border border-border-subtle flex flex-col h-[calc(100vh-100px)]">
+<!-- ICAR Summary Header -->
+<div class="bg-gradient-to-br from-tertiary-container to-she-teal p-container-padding-x py-6 text-white flex justify-between items-start">
+<div class="space-y-3">
+<div class="flex items-center gap-4">
+<h1 class="font-code-id text-[24px] tracking-widest text-tertiary-fixed">2026-06-0012</h1>
+<span class="px-3 py-1 bg-warning/20 border border-warning/30 text-warning font-headline-sm rounded-full text-xs">
+<span class="material-symbols-outlined text-[14px] mr-1">priority_high</span>Awaiting verification
+              </span>
+</div>
+<p class="font-body-sm text-surface-container-highest flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">history</span>
+              Evidence submitted 20 Jun 2026 • 2 business days in verification cycle
+            </p>
+<div class="flex gap-2">
+<span class="bg-white/15 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-surface-container-low">Safety</span>
+<span class="bg-white/15 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-surface-container-low">High Priority</span>
+</div>
+</div>
+<div class="text-right space-y-4">
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-tertiary-fixed-dim font-bold uppercase tracking-widest">Recipient</span>
+<span class="font-headline-sm text-headline-sm text-on-primary">Maintenance Dept</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-tertiary-fixed-dim font-bold uppercase tracking-widest">Reply No.</span>
+<span class="font-headline-sm text-headline-sm text-on-primary">1st cycle</span>
+</div>
+</div>
+</div>
+<!-- Evidence Attachment Bar -->
+<div class="bg-[#E0F7FA] border-b border-[#B2EBF2] px-container-padding-x py-3 flex items-center justify-between">
+<div class="flex items-center gap-3 text-she-teal font-headline-sm">
+<span class="material-symbols-outlined">attach_file</span>
+<span>Evidence submitted: corrective_action_evidence.pdf • before_after_photos.zip</span>
+</div>
+<button class="text-she-teal flex items-center gap-1 hover:underline font-label-md">
+            View All <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+</div>
+<!-- Form Section: Scrollable Area -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-container-padding-x py-container-padding-y">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-grid-gutter">
+<!-- Verification Decision Column -->
+<div class="space-y-section-gap">
+<div class="border border-border-subtle rounded-lg overflow-hidden">
+<div class="bg-primary px-4 py-2 flex items-center justify-between">
+<h3 class="text-white font-headline-sm uppercase tracking-widest text-[11px]">Verification Decision</h3>
+<span class="bg-secondary-container text-white px-2 py-0.5 rounded-full text-[9px] font-bold">SHE VERIFICATOR ONLY</span>
+</div>
+<div class="p-6 bg-white space-y-field-row-gap">
+<div class="flex flex-col gap-1">
+<label class="text-slate font-label-md flex items-center gap-1">
+                      Implementation Status <span class="text-error">*</span>
+</label>
+<div class="relative">
+<select class="w-full h-10 pl-4 pr-10 border border-border-subtle rounded-lg bg-fog text-on-surface font-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 appearance-none cursor-pointer">
+<option value="completed">Completed</option>
+<option value="partial">Partially Implemented</option>
+<option value="rejected">Unsatisfactory / Reject</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-slate">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-slate font-label-md">Verification Notes</label>
+<textarea class="w-full p-4 border border-border-subtle rounded-lg bg-white text-on-surface font-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="Add detailed verification comments here..." rows="6">All 3 corrective actions confirmed implemented. PPE compliance re-checked on 20 Jun. SHE toolbox conducted with 12 operators to reinforce safety protocols.</textarea>
+</div>
+</div>
+</div>
+<!-- History/Audit Log -->
+<div class="bg-surface-container-low p-4 rounded-lg border border-surface-variant">
+<h4 class="text-primary font-headline-sm text-xs mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history</span> Workflow Timeline
+                </h4>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+<div class="w-[1px] h-full bg-border-subtle mt-1"></div>
+</div>
+<div>
+<p class="text-[11px] font-bold text-on-surface">Evidence Submitted</p>
+<p class="text-[10px] text-slate">20 Jun 2026 • 02:45 PM • by Ahmad Kamal (Maint)</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+<div class="w-[1px] h-full bg-border-subtle mt-1"></div>
+</div>
+<div>
+<p class="text-[11px] font-bold text-on-surface">Recipient Reply Cycle 1</p>
+<p class="text-[10px] text-slate">19 Jun 2026 • 09:15 AM • by Ahmad Kamal (Maint)</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+</div>
+<div>
+<p class="text-[11px] font-bold text-on-surface">ICAR Issued</p>
+<p class="text-[10px] text-slate">18 Jun 2026 • 10:00 AM • by Rosli Hamdan (SHE)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Finding & Details Display Column -->
+<div class="space-y-grid-gutter">
+<div class="bg-white border border-border-subtle rounded-lg p-6">
+<h3 class="text-primary font-headline-sm border-b border-mist pb-2 mb-4 uppercase tracking-wider text-[11px]">Original Finding Description</h3>
+<p class="text-body-md text-on-surface leading-relaxed italic">
+                  "During SHE inspection on 20 Jun 2026 at Tank Farm Area B, PPE non-compliance observed — 3 operators working without safety glasses and chemical-resistant gloves. Risk of eye and skin exposure to oleic acid vapors..."
+                </p>
+<div class="mt-6 grid grid-cols-2 gap-4">
+<div class="bg-fog p-3 rounded-lg border border-mist">
+<span class="text-[9px] font-bold text-slate uppercase block mb-1">Initiator</span>
+<span class="text-xs font-semibold">Rosli Hamdan</span>
+</div>
+<div class="bg-fog p-3 rounded-lg border border-mist">
+<span class="text-[9px] font-bold text-slate uppercase block mb-1">Division</span>
+<span class="text-xs font-semibold">Acidchem Prai</span>
+</div>
+<div class="bg-fog p-3 rounded-lg border border-mist">
+<span class="text-[9px] font-bold text-slate uppercase block mb-1">Original Due Date</span>
+<span class="text-xs font-semibold">05 Jul 2026</span>
+</div>
+<div class="bg-fog p-3 rounded-lg border border-mist">
+<span class="text-[9px] font-bold text-slate uppercase block mb-1">Status</span>
+<span class="text-xs font-semibold text-warning">Verifying</span>
+</div>
+</div>
+</div>
+<!-- Interactive Media Preview -->
+<div class="relative group h-64 rounded-lg overflow-hidden border border-border-subtle">
+<div class="bg-cover bg-center w-full h-full" data-alt="A professional documentary style photograph showing a chemical storage tank farm area in an industrial complex. The scene is bright with daylight, showing clean white tanks and safety signs. A supervisor in a high-visibility vest and full safety gear is inspecting a checklist on a digital tablet. The background shows a modern refinery layout under a clear blue sky, emphasizing corporate safety standards and technical precision." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCiNM0Euw1DHu6Vve0wyvGQMNpyuCw1jBdz_4EaEamHMHmVbkSjD9av4T2-3G9GSMcYC-adx9Nb96iDty8PPhU9ZGpMVa-i7eWnbUVP5Y3DFoOGVWfgiKnbvuB9P8VDjPJRB_vJl73IocHT7tKBCadEIwVlJN-3my2ZdrTMmgTWA3U5BwnlaZ6EYpOU3bfPzRQbt9F0Kfl5M7kYOpMjZwKY_QmSMIqs-deVV1C2RM9LItc288xr8QXACliGkXXg38-LbbOUgFULAZY')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+<span class="text-white font-headline-sm text-sm">Site Inspection Photo</span>
+<p class="text-white/80 text-[11px]">Tank Farm Area B • 20 Jun 2026 • Evidence Upload</p>
+</div>
+<div class="absolute top-4 right-4 bg-white/20 backdrop-blur-md p-2 rounded-full border border-white/30 cursor-pointer hover:bg-white/40 transition-all">
+<span class="material-symbols-outlined text-white">fullscreen</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bar Footer -->
+<div class="bg-white border-t border-border-subtle px-container-padding-x py-4 flex items-center">
+<div class="flex items-center gap-3">
+<div class="flex items-center px-4 py-2 bg-ice border border-secondary-container text-secondary rounded-full">
+<span class="material-symbols-outlined text-[18px] mr-2">info</span>
+<span class="font-headline-sm text-xs uppercase tracking-wider">Status: Evidence Submitted</span>
+</div>
+<div class="h-4 w-[1px] bg-border-subtle mx-2"></div>
+<p class="text-[10px] text-slate font-medium">Verify implementation quality before final acceptance.</p>
+</div>
+<div class="ml-auto flex items-center gap-4">
+<button class="px-6 py-2 bg-mist text-slate font-headline-sm rounded-lg hover:bg-border-subtle transition-all active:scale-95">
+              Cancel
+            </button>
+<button class="px-6 py-2 bg-danger text-white font-headline-sm rounded-lg hover:bg-danger/90 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">close</span>
+              Withdraw ICAR
+            </button>
+<button class="px-8 py-2 bg-she-teal text-white font-headline-sm rounded-lg hover:bg-she-teal/90 shadow-lg shadow-she-teal/20 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              Mark Implemented →
+            </button>
+</div>
+</div>
+</div>
+<!-- Legend (From Style Guidance) -->
+<div class="mt-8 flex items-center gap-6 px-4 py-3 bg-white/50 border border-border-subtle rounded-lg text-[11px] text-slate">
+<span class="font-bold text-primary uppercase tracking-widest text-[10px]">Legend:</span>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-success"></div>
+<span>Completed</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-secondary"></div>
+<span>Active</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-warning"></div>
+<span>Pending</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded bg-danger"></div>
+<span>Rejected</span>
+</div>
+<div class="ml-auto text-on-primary-container font-label-md">
+          IOI Enterprise Suite • SHE Module • Screen SCR-SHE-08
+        </div>
+</div>
+</main>
+</div>
+<script>
+    // Simple micro-interaction for active states and focus
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('focus', () => {
+        el.closest('.field-group')?.classList.add('ring-2', 'ring-secondary/20');
+      });
+      el.addEventListener('blur', () => {
+        el.closest('.field-group')?.classList.remove('ring-2', 'ring-secondary/20');
+      });
+    });
+
+    // Handle primary action button click simulation
+    const btnImplement = document.querySelector('button.bg-she-teal');
+    if(btnImplement) {
+      btnImplement.addEventListener('click', () => {
+        btnImplement.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">sync</span> Processing...';
+        setTimeout(() => {
+          btnImplement.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span> Success';
+          btnImplement.classList.replace('bg-she-teal', 'bg-success');
+        }, 1500);
+      });
+    }
+  </script>
+</body></html>

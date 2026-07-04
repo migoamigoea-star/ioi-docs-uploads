@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "saas-workspace-initializer",
+  "pluginId": "ptah-nx-saas",
+  "version": null,
+  "sourceHash": "sha256:a2ba815e3e860e494917d38949a5736efb02ff6c20f0ceb65d58c8fa70277f48",
+  "clonedAt": 1781957702086,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:a2ba815e3e860e494917d38949a5736efb02ff6c20f0ceb65d58c8fa70277f48"
+}

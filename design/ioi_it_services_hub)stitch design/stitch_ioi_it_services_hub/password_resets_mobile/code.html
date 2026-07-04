@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IOI IT Services Hub - Password Resets</title>
+<!-- Google Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#131d25",
+                    "primary-fixed": "#acf4a4",
+                    "on-surface-variant": "#41493e",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "inverse-primary": "#91d78a",
+                    "surface-variant": "#dae2fd",
+                    "surface-container": "#eaedff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "tertiary-fixed": "#dae3f0",
+                    "tertiary-container": "#49535d",
+                    "secondary-container": "#316bf3",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#faf8ff",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f2f3ff",
+                    "surface": "#faf8ff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed": "#002203",
+                    "surface-dim": "#d2d9f4",
+                    "primary-fixed-dim": "#91d78a",
+                    "on-surface": "#131b2e",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c0c9bb",
+                    "on-background": "#131b2e",
+                    "background": "#faf8ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-secondary-fixed": "#00174b",
+                    "on-error": "#ffffff",
+                    "primary": "#00450d",
+                    "secondary": "#0051d5",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-primary-container": "#90d689",
+                    "surface-tint": "#2a6b2c",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "outline": "#717a6d",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "inverse-surface": "#283044",
+                    "on-tertiary-container": "#bcc6d2",
+                    "primary-container": "#1b5e20",
+                    "on-secondary-container": "#fefcff",
+                    "tertiary": "#323c45",
+                    "surface-container-highest": "#dae2fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "margin": "24px",
+                    "sm": "8px",
+                    "column_count": "12",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "code": ["Courier Prime"],
+                    "label-bold": ["Inter"],
+                    "display": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #faf8ff;
+            color: #131b2e;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #CBD5E1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md min-h-screen pb-24">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-container-low border-b border-outline-variant dark:border-outline shadow-sm flex items-center justify-between px-md h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="dns">dns</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed">IT Server Hub</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution headshot of an IT systems administrator in a corporate office setting. The person is smiling confidently, wearing a professional polo shirt. The lighting is bright and even, reflecting a clean and modern workspace aesthetic consistent with a high-end enterprise software application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu5-UhEmDUmOKEye8Zuo0feZ5ktRKYNxh7yLHd9mSLOjmgqAjpElC1qcGtKZFz5pGzBdKUsQnccX6HJm4Oh6OgIoB5gUDlGETy-CJuFaa3F0jimPtOQvyyzlVlYNAJnJXSb5lbjFSzWJyhR2YMeYuzajzmBw6Pf8PsU-Zq7X0PatDZkFbz5Cq3PHpEJ6DYTz42QrgZyoztxys4b2Iphck6q4Ro0XDJ3u1-PZpJQ7Lm-xJJSJJt-ruN0vCX_IvMcjqA0tZ0isUU2WZB"/>
+</div>
+</header>
+<main class="pt-20 px-md">
+<!-- Dashboard Header Action -->
+<section class="flex items-center justify-between mt-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">Password Resets</h2>
+<p class="text-on-surface-variant font-label-md text-label-md">IOI IT Services Portal</p>
+</div>
+<button class="bg-primary text-on-primary font-label-bold text-label-bold px-4 py-2 rounded shadow-sm hover:opacity-90 active:scale-95 transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>New Request</span>
+</button>
+</section>
+<!-- Summary Stats Horizontal Scroll -->
+<section class="mt-6">
+<div class="flex overflow-x-auto hide-scrollbar gap-3 pb-2">
+<!-- Total -->
+<div class="min-w-[120px] glass-card p-3 rounded-lg flex flex-col gap-1">
+<span class="text-on-surface-variant font-label-md text-label-md">Total</span>
+<span class="text-on-surface font-headline-md text-headline-md font-bold">456</span>
+</div>
+<!-- New -->
+<div class="min-w-[120px] border border-secondary bg-secondary-fixed p-3 rounded-lg flex flex-col gap-1">
+<span class="text-on-secondary-fixed-variant font-label-md text-label-md">New</span>
+<div class="flex items-center gap-2">
+<span class="text-on-secondary-fixed font-headline-md text-headline-md font-bold">23</span>
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+</div>
+</div>
+<!-- Processing -->
+<div class="min-w-[120px] border border-outline-variant glass-card p-3 rounded-lg flex flex-col gap-1">
+<span class="text-on-surface-variant font-label-md text-label-md">Processing</span>
+<span class="text-on-surface font-headline-md text-headline-md font-bold">12</span>
+</div>
+<!-- Completed -->
+<div class="min-w-[120px] bg-primary-container p-3 rounded-lg flex flex-col gap-1">
+<span class="text-on-primary-container font-label-md text-label-md opacity-80">Completed</span>
+<span class="text-on-primary-container font-headline-md text-headline-md font-bold">421</span>
+</div>
+</div>
+</section>
+<!-- Search & Filters -->
+<section class="mt-6 flex gap-2">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="w-full bg-white border border-outline-variant rounded-lg py-2.5 pl-10 pr-4 font-body-sm text-body-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Search requests..." type="text"/>
+</div>
+<button class="bg-white border border-outline-variant p-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined block" data-icon="filter_list">filter_list</span>
+</button>
+</section>
+<!-- Request List -->
+<section class="mt-6 space-y-4">
+<!-- Card 1 -->
+<div class="bg-white rounded-lg border border-outline-variant p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">PR-003 | Password Reset</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="person">person</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Bob Johnson</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-bold text-[10px] uppercase tracking-wider">New</span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center gap-1 text-on-surface-variant font-code text-code">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span>2026-06-28</span>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded bg-surface-container-high text-on-surface font-label-bold text-label-bold hover:bg-surface-container-highest transition-colors">View</button>
+<button class="px-3 py-1.5 rounded bg-primary text-on-primary font-label-bold text-label-bold hover:opacity-90 transition-opacity">Process</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white rounded-lg border border-outline-variant p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-container"></div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">PR-002 | ID Unlock</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="person">person</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Jane Smith</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-bold text-[10px] uppercase tracking-wider">Processing</span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center gap-1 text-on-surface-variant font-code text-code">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span>2026-06-28</span>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded bg-surface-container-high text-on-surface font-label-bold text-label-bold">View</button>
+<button class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container font-label-bold text-label-bold">Complete</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-[#F8FAFC] rounded-lg border border-outline-variant p-4 opacity-80 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">PR-001 | Password Reset</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="person">person</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">John Doe</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-bold text-[10px] uppercase tracking-wider">Completed</span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center gap-1 text-on-surface-variant font-code text-code">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span>2026-06-28</span>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 rounded bg-white border border-outline-variant text-on-surface font-label-bold text-label-bold">View</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Empty State Buffer -->
+<div class="h-10"></div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 h-20 bg-surface dark:bg-surface-container-low border-t border-outline-variant dark:border-outline shadow-sm flex justify-around items-center pb-safe">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high px-4 py-1 rounded-full active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md">Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high px-4 py-1 rounded-full active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</a>
+</nav>
+<script>
+        // Simple Micro-interaction: Update active state on click (purely visual for demo)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.className = "flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high px-4 py-1 rounded-full active:scale-95 transition-transform";
+                });
+                link.className = "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform";
+            });
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+        });
+    </script>
+</body></html>

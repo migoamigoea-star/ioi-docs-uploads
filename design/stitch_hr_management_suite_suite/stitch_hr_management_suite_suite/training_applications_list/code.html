@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Training Applications - HR Connect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#ffb02f",
+                    "error-container": "#ffdad6",
+                    "primary": "#00386b",
+                    "surface-container-high": "#e7e8ee",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "surface-dim": "#d9dae0",
+                    "secondary-container": "#75f999",
+                    "on-background": "#191c20",
+                    "outline": "#727782",
+                    "on-primary": "#ffffff",
+                    "secondary": "#006d33",
+                    "on-surface-variant": "#424751",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#6d4600",
+                    "tertiary": "#4e3100",
+                    "outline-variant": "#c2c6d2",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e1e2e8",
+                    "secondary-fixed": "#78fc9c",
+                    "inverse-primary": "#a5c8ff",
+                    "on-secondary-container": "#007236",
+                    "secondary-fixed-dim": "#5adf82",
+                    "on-tertiary-fixed": "#291800",
+                    "inverse-surface": "#2e3035",
+                    "background": "#f9f9ff",
+                    "on-surface": "#191c20",
+                    "tertiary-fixed": "#ffddb4",
+                    "primary-fixed": "#d4e3ff",
+                    "on-primary-fixed": "#001c3a",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005225",
+                    "surface-container-low": "#f3f3fa",
+                    "tertiary-fixed-dim": "#ffb952",
+                    "on-secondary-fixed": "#00210b",
+                    "surface-container": "#ededf4",
+                    "surface-tint": "#225fa4",
+                    "surface": "#f9f9ff",
+                    "inverse-on-surface": "#f0f0f7",
+                    "on-primary-fixed-variant": "#004785",
+                    "primary-container": "#004f93",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#9ac2ff",
+                    "surface-bright": "#f9f9ff",
+                    "surface-container-highest": "#e1e2e8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "margin-desktop": "48px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "max-width": "1440px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Work Sans"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Work Sans"],
+                    "headline-sm": ["Work Sans"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Work Sans"],
+                    "headline-lg": ["Work Sans"]
+            },
+            "fontSize": {
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F0F5FA;
+            font-family: 'Inter', sans-serif;
+            color: #191c20;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c2c6d2;
+            border-radius: 10px;
+        }
+        .row-hover-border:hover {
+            border-left: 2px solid #004F93;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen">
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-64 flex flex-col py-lg border-r border-outline-variant bg-surface-container-low dark:bg-surface-container-lowest z-50">
+<div class="px-md mb-xl">
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">Admin Suite</h1>
+<p class="text-label-sm text-on-surface-variant">HR Department</p>
+</div>
+<nav class="flex-1 flex flex-col gap-xs px-sm">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md text-primary bg-primary-fixed font-bold rounded-lg transition-all duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-label-md font-label-md">Training</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="text-label-md font-label-md">Canteen</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-label-md font-label-md">Employees</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+</nav>
+<div class="mt-auto px-sm pt-md border-t border-outline-variant flex flex-col gap-xs">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-label-md font-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 h-16 flex items-center bg-surface-container-lowest shadow-[0px_4px_12px_rgba(0,79,147,0.05)] z-40">
+<div class="flex justify-between items-center w-full px-lg max-w-max-width mx-auto">
+<div class="flex items-center gap-md">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-md py-xs border border-outline-variant rounded bg-surface-container-low text-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all w-64" placeholder="Search applications..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs rounded-full hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs rounded-full hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of an HR manager with a friendly expression, set against a clean, blurred office background. The lighting is soft and corporate, matching a modern light-mode interface with subtle blue and white tones. The overall aesthetic is professional, polished, and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA52GBiTxE0KxvyoSjUYMwcMHkhpMOG2utVZ05Lstypq0yuYxlXPGFIA4U-Kz2ZaYxk4_noqY1IgoqpoOS93Wg_QCchhtGbCJvW5XgURpaKc9sXc_RFt1Vntn4MGuYH9N3bwNHJs3SU8gQjWWJgD5RrAxb1D2p-KEXXeWfH2OmDDwhCl5dgQ2jd1x9q4-FlXhMUb_Jm_zslfcnmnBlwY5sz3pe79xu_y8KQe6zm6VpyWt3YuZEUNRmVtOmhrOYUbWRsSpLx-F7gAVRx"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-lg md:ml-64 transition-all duration-300">
+<div class="max-w-max-width mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-primary">Training Applications</h2>
+<p class="text-body-md text-on-surface-variant mt-1">Manage and track employee development requests across the organization.</p>
+</div>
+<button class="flex items-center gap-sm bg-primary text-on-primary px-lg py-md rounded font-label-md hover:opacity-90 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    New Application
+                </button>
+</div>
+<!-- Dashboard Overview Bento (Small) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-xl">
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-l-4 border-primary">
+<p class="text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Total Pending</p>
+<div class="flex items-baseline gap-sm">
+<span class="text-headline-lg font-headline-lg">24</span>
+<span class="text-secondary text-label-sm flex items-center"><span class="material-symbols-outlined text-[16px]" data-icon="arrow_upward">arrow_upward</span> 12%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<p class="text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Approved This Month</p>
+<div class="flex items-baseline gap-sm">
+<span class="text-headline-lg font-headline-lg">142</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<p class="text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Completed Sessions</p>
+<div class="flex items-baseline gap-sm">
+<span class="text-headline-lg font-headline-lg">89%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-r-4 border-tertiary-container">
+<p class="text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Budget Utilization</p>
+<div class="flex items-baseline gap-sm">
+<span class="text-headline-lg font-headline-lg">64%</span>
+</div>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="bg-surface-container-lowest p-md mb-md flex flex-wrap items-center gap-lg shadow-sm rounded-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline" data-icon="filter_list">filter_list</span>
+<span class="text-label-md text-on-surface">Filters:</span>
+</div>
+<div class="flex items-center gap-md flex-1">
+<select class="bg-surface-container-low border border-outline-variant text-body-sm rounded px-md py-xs outline-none focus:ring-1 focus:ring-primary min-w-[160px]">
+<option value="">All Departments</option>
+<option value="it">Engineering</option>
+<option value="hr">Human Resources</option>
+<option value="sales">Sales &amp; Marketing</option>
+<option value="finance">Finance</option>
+</select>
+<select class="bg-surface-container-low border border-outline-variant text-body-sm rounded px-md py-xs outline-none focus:ring-1 focus:ring-primary min-w-[160px]">
+<option value="">All Statuses</option>
+<option value="pending">Pending</option>
+<option value="approved">Approved</option>
+<option value="attended">Attended</option>
+<option value="completed">Completed</option>
+</select>
+<input class="bg-surface-container-low border border-outline-variant text-body-sm rounded px-md py-xs outline-none focus:ring-1 focus:ring-primary" type="date"/>
+</div>
+<button class="text-primary hover:underline text-label-md font-label-md">Clear All</button>
+</div>
+<!-- Applications Table Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface-variant">
+<th class="p-lg text-label-md font-label-md">Application ID</th>
+<th class="p-lg text-label-md font-label-md">Employee Name</th>
+<th class="p-lg text-label-md font-label-md">Course Name</th>
+<th class="p-lg text-label-md font-label-md">Training Date</th>
+<th class="p-lg text-label-md font-label-md">Status</th>
+<th class="p-lg text-label-md font-label-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-md divide-y divide-outline-variant">
+<!-- Row 1: Pending -->
+<tr class="hover:bg-surface-container-low transition-colors row-hover-border border-l-2 border-transparent group">
+<td class="p-lg font-medium">#TR-8821</td>
+<td class="p-lg">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary text-label-sm">JS</div>
+<span>Jane Smith</span>
+</div>
+</td>
+<td class="p-lg">Advanced Leadership Workshop</td>
+<td class="p-lg">Oct 12, 2023</td>
+<td class="p-lg">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-label-sm bg-[rgba(255,170,0,0.1)] text-[#B27700]">
+<span class="w-2 h-2 rounded-full bg-[#B27700] mr-2"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="p-lg text-right">
+<button class="p-xs hover:bg-surface-container-high rounded text-primary">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Approved -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors row-hover-border border-l-2 border-transparent group">
+<td class="p-lg font-medium">#TR-8819</td>
+<td class="p-lg">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary text-label-sm">MC</div>
+<span>Michael Chen</span>
+</div>
+</td>
+<td class="p-lg">Full-Stack Cloud Architecture</td>
+<td class="p-lg">Sep 28, 2023</td>
+<td class="p-lg">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-label-sm bg-[rgba(0,166,81,0.1)] text-[#00A651]">
+<span class="w-2 h-2 rounded-full bg-[#00A651] mr-2"></span>
+                                        Approved
+                                    </span>
+</td>
+<td class="p-lg text-right">
+<button class="p-xs hover:bg-surface-container-high rounded text-primary">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Completed -->
+<tr class="bg-surface-container-low hover:bg-surface-container-low transition-colors row-hover-border border-l-2 border-transparent group">
+<td class="p-lg font-medium">#TR-8804</td>
+<td class="p-lg">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary text-label-sm">AK</div>
+<span>Alisa Khan</span>
+</div>
+</td>
+<td class="p-lg">Conflict Resolution Certification</td>
+<td class="p-lg">Sep 15, 2023</td>
+<td class="p-lg">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-label-sm bg-primary-fixed text-primary">
+<span class="w-2 h-2 rounded-full bg-primary mr-2"></span>
+                                        Completed
+                                    </span>
+</td>
+<td class="p-lg text-right">
+<button class="p-xs hover:bg-surface-container-high rounded text-primary">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Attended -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors row-hover-border border-l-2 border-transparent group">
+<td class="p-lg font-medium">#TR-8798</td>
+<td class="p-lg">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-outline-variant flex items-center justify-center text-on-surface-variant text-label-sm">DW</div>
+<span>David Wright</span>
+</div>
+</td>
+<td class="p-lg">Data Ethics &amp; Security Compliance</td>
+<td class="p-lg">Aug 30, 2023</td>
+<td class="p-lg">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-label-sm bg-surface-container-highest text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-outline mr-2"></span>
+                                        Attended
+                                    </span>
+</td>
+<td class="p-lg text-right">
+<button class="p-xs hover:bg-surface-container-high rounded text-primary">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Rejected (Example for range) -->
+<tr class="bg-surface-container-low hover:bg-surface-container-low transition-colors row-hover-border border-l-2 border-transparent group">
+<td class="p-lg font-medium">#TR-8792</td>
+<td class="p-lg">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-error text-label-sm">SR</div>
+<span>Sarah Ross</span>
+</div>
+</td>
+<td class="p-lg">Project Management Professional (PMP)</td>
+<td class="p-lg">Aug 22, 2023</td>
+<td class="p-lg">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full text-label-sm bg-[rgba(196,27,28,0.1)] text-[#C41B1C]">
+<span class="w-2 h-2 rounded-full bg-[#C41B1C] mr-2"></span>
+                                        Rejected
+                                    </span>
+</td>
+<td class="p-lg text-right">
+<button class="p-xs hover:bg-surface-container-high rounded text-primary">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-lg border-t border-outline-variant flex items-center justify-between">
+<span class="text-body-sm text-on-surface-variant">Showing 1 to 5 of 42 entries</span>
+<div class="flex items-center gap-xs">
+<button class="p-xs rounded border border-outline-variant hover:bg-surface-container-high transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-md py-xs rounded bg-primary text-on-primary text-label-sm">1</button>
+<button class="px-md py-xs rounded hover:bg-surface-container-high text-label-sm">2</button>
+<button class="px-md py-xs rounded hover:bg-surface-container-high text-label-sm">3</button>
+<button class="p-xs rounded border border-outline-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-lowest flex items-center justify-around px-md z-50 shadow-[0px_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center gap-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-sm font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-xs text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="school" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="text-label-sm font-bold">Training</span>
+</a>
+<a class="flex flex-col items-center gap-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-label-sm font-medium">People</span>
+</a>
+<a class="flex flex-col items-center gap-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-sm font-medium">Menu</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Potential navigation or modal logic
+                console.log('Row clicked:', row.querySelector('td:first-child').innerText);
+            });
+        });
+
+        // Hover lift effect for dashboard cards
+        const cards = document.querySelectorAll('.grid > div');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('-translate-y-1');
+                card.style.boxShadow = '0px 8px 24px rgba(0, 79, 147, 0.12)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('-translate-y-1');
+                card.style.boxShadow = '0px 4px 12px rgba(0, 79, 147, 0.05)';
+            });
+        });
+    </script>
+</body></html>

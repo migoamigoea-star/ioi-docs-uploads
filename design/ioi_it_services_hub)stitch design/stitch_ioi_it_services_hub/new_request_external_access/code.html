@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IOI IT Services Hub - New Request</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#00174b",
+                      "outline": "#717a6d",
+                      "on-surface": "#131b2e",
+                      "background": "#faf8ff",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#91d78a",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "on-surface-variant": "#41493e",
+                      "secondary": "#0051d5",
+                      "on-background": "#131b2e",
+                      "secondary-fixed": "#dbe1ff",
+                      "tertiary-fixed-dim": "#bdc8d3",
+                      "surface-variant": "#dae2fd",
+                      "on-tertiary-container": "#bcc6d2",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed": "#acf4a4",
+                      "primary-container": "#1b5e20",
+                      "surface-dim": "#d2d9f4",
+                      "on-primary-fixed": "#002203",
+                      "on-tertiary-fixed": "#131d25",
+                      "surface-bright": "#faf8ff",
+                      "secondary-container": "#316bf3",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eef0ff",
+                      "on-tertiary-fixed-variant": "#3e4852",
+                      "surface-container": "#eaedff",
+                      "on-primary-container": "#90d689",
+                      "tertiary": "#323c45",
+                      "inverse-primary": "#91d78a",
+                      "tertiary-fixed": "#dae3f0",
+                      "on-secondary-container": "#fefcff",
+                      "surface": "#faf8ff",
+                      "surface-container-high": "#e2e7ff",
+                      "surface-tint": "#2a6b2c",
+                      "inverse-surface": "#283044",
+                      "tertiary-container": "#49535d",
+                      "surface-container-highest": "#dae2fd",
+                      "surface-container-low": "#f2f3ff",
+                      "on-primary": "#ffffff",
+                      "primary": "#00450d",
+                      "outline-variant": "#c0c9bb",
+                      "on-primary-fixed-variant": "#0c5216"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "base": "4px",
+                      "column_count": "12",
+                      "lg": "24px",
+                      "margin": "24px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "label-bold": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "code": [
+                              "Courier Prime"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-bold": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .mandatory::after {
+            content: " *";
+            color: #ba1a1a;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background h-full font-body-md flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface text-primary font-label-md docked fixed left-0 top-0 h-full w-[240px] border-r border-outline-variant flat no shadows flex flex-col pt-16 shadow-sm hidden md:flex z-40">
+<div class="px-md pb-lg border-b border-outline-variant mb-md flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container font-headline-md">
+                IOI
+            </div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">IOI Corp</h1>
+<p class="text-on-surface-variant text-label-md">Enterprise IT</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto w-full">
+<ul class="flex flex-col gap-xs w-full px-sm">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg bg-surface-container-highest text-primary border-l-4 border-primary font-bold active:scale-95 duration-100 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">description</span>
+                        My Requests
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+                        Approvals
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                        Inventory
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">settings_input_component</span>
+                        Server Ops
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+                        SAP
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+                        Documents
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+                        Reports
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+                        Admin
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<div class="flex-1 flex flex-col min-w-0 md:ml-[240px]">
+<!-- TopNavBar -->
+<header class="bg-surface text-primary font-headline-md text-headline-md docked full-width top-0 border-b border-outline-variant shadow-sm flex justify-between items-center w-full px-lg h-16 z-50">
+<div class="flex items-center gap-md">
+<div class="font-display text-display font-black text-primary md:hidden">IT Services Hub</div>
+<div class="hidden md:block font-display text-display font-black text-primary">New Request</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors duration-200 text-on-surface-variant relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small circular avatar image showing a professional headshot of an IT employee in a bright, modern office setting, suitable for an enterprise dashboard profile picture. High key lighting, clean background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8bQ2cmybDJMC_NEwxCcfuh0M1mwZtEBrjnK89QjissYPG0Fnt-4LH4c4xsgewzoRhKIhmBXYKZfRffBrlyfXZwzbwXrQ8thRn1J8UvYn2vL_g761K2A8YIY4sMBRk4X8Fo-NLPkVCXgoDHYeEkcGJQ_xw8VJDsnbYyQ86ez7EfmpuAXDAYqzb0kzT3Kfv3kCCQc3NKsp3bo6Jck_50FMxIpLld56aA97qz_An5tLxhtIiHKucYSD9HrB1VlRTEv6Xs4q6Fb-oceim"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto bg-[#F8FAFC] p-lg flex flex-col gap-lg">
+<!-- Wizard Steps -->
+<div class="bg-surface border border-[#CBD5E1] rounded-xl p-md flex items-center justify-between shadow-[0_1px_2px_rgba(0,0,0,0.05)] overflow-x-auto">
+<div class="flex items-center gap-sm shrink-0">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-bold text-label-bold">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary-container">1. Select Module</span>
+</div>
+<div class="h-[2px] w-12 bg-primary-container shrink-0 mx-sm hidden sm:block"></div>
+<div class="flex items-center gap-sm shrink-0">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-primary flex items-center justify-center font-label-bold text-label-bold">
+                        2
+                    </div>
+<span class="font-label-md text-label-md text-secondary-container font-bold">2. Request Details</span>
+</div>
+<div class="h-[2px] w-12 bg-[#CBD5E1] shrink-0 mx-sm hidden sm:block"></div>
+<div class="flex items-center gap-sm shrink-0 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-bold text-label-bold border border-[#CBD5E1]">
+                        3
+                    </div>
+<span class="font-label-md text-label-md text-on-surface-variant">3. Attachments</span>
+</div>
+<div class="h-[2px] w-12 bg-[#CBD5E1] shrink-0 mx-sm hidden sm:block"></div>
+<div class="flex items-center gap-sm shrink-0 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-bold text-label-bold border border-[#CBD5E1]">
+                        4
+                    </div>
+<span class="font-label-md text-label-md text-on-surface-variant">4. Routing</span>
+</div>
+<div class="h-[2px] w-12 bg-[#CBD5E1] shrink-0 mx-sm hidden sm:block"></div>
+<div class="flex items-center gap-sm shrink-0 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-bold text-label-bold border border-[#CBD5E1]">
+                        5
+                    </div>
+<span class="font-label-md text-label-md text-on-surface-variant">5. Review</span>
+</div>
+</div>
+<div class="mb-sm">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">External Access Form / VPN &amp; Citrix</h2>
+<p class="text-on-surface-variant text-body-sm mt-xs">Please provide the necessary details for external access provisioning.</p>
+</div>
+<!-- Form Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-lg flex-1">
+<!-- Left Column (User & Access Details) -->
+<div class="xl:col-span-8 flex flex-col gap-lg">
+<!-- Section 1: User Information -->
+<section class="bg-surface border border-[#CBD5E1] rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="border-b border-[#CBD5E1] px-md py-sm bg-[#F8FAFC]">
+<h3 class="font-headline-md text-headline-md text-on-surface">User Information</h3>
+</div>
+<div class="p-md grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant mandatory">Company</label>
+<select class="w-full border border-[#CBD5E1] rounded-lg px-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10">
+<option>IOI Corporation Berhad</option>
+<option>IOI Properties Group</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant mandatory">Department</label>
+<select class="w-full border border-[#CBD5E1] rounded-lg px-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10">
+<option>Group IT</option>
+<option>Finance</option>
+<option>HR</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant mandatory">Requestor</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">person</span>
+<input class="w-full border border-[#CBD5E1] rounded-lg pl-10 pr-sm py-xs text-body-md text-on-surface-variant bg-[#F8FAFC] h-10 cursor-not-allowed" disabled="" type="text" value="Jane Doe (jane.doe@ioicorp.com)"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant mandatory">Target User</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">person_search</span>
+<input class="w-full border border-[#CBD5E1] rounded-lg pl-10 pr-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10" placeholder="Search directory..." type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Access Details -->
+<section class="bg-surface border border-[#CBD5E1] rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="border-b border-[#CBD5E1] px-md py-sm bg-[#F8FAFC]">
+<h3 class="font-headline-md text-headline-md text-on-surface">Access Details</h3>
+</div>
+<div class="p-md flex flex-col gap-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant mandatory">Application / Service</label>
+<select class="w-full border border-[#CBD5E1] rounded-lg px-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10">
+<option>Cisco AnyConnect VPN</option>
+<option>Citrix Workspace</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant mandatory">System</label>
+<select class="w-full border border-[#CBD5E1] rounded-lg px-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10">
+<option>Production (HQ)</option>
+<option>Disaster Recovery Site</option>
+<option>Plant Operations</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Start Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none">calendar_today</span>
+<input class="w-full border border-[#CBD5E1] rounded-lg px-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">End Date (Optional for Perm)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none">calendar_today</span>
+<input class="w-full border border-[#CBD5E1] rounded-lg px-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10" type="date"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant mandatory">Justification</label>
+<textarea class="w-full border border-[#CBD5E1] rounded-lg p-sm text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface resize-y" placeholder="Briefly describe the business need for this access..." rows="4"></textarea>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (Approvers) -->
+<div class="xl:col-span-4 flex flex-col gap-lg">
+<section class="bg-surface border border-[#CBD5E1] rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.05)] overflow-hidden h-full">
+<div class="border-b border-[#CBD5E1] px-md py-sm bg-[#F8FAFC]">
+<h3 class="font-headline-md text-headline-md text-on-surface">Routing &amp; Approvers</h3>
+</div>
+<div class="p-md flex flex-col gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant mandatory">Department Head/HOD</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">person_search</span>
+<input class="w-full border border-[#CBD5E1] rounded-lg pl-10 pr-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10" placeholder="Search HOD..." type="text" value="Michael Chen"/>
+</div>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px] text-outline">info</span>
+<span class="text-label-md font-label-md text-outline">Auto-populated based on Target User</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Director/COO (Required for VPN)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">person_search</span>
+<input class="w-full border border-[#CBD5E1] rounded-lg pl-10 pr-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10" placeholder="Search Director..." type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs mt-sm pt-sm border-t border-[#CBD5E1]">
+<label class="font-label-bold text-label-bold text-on-surface-variant">CC (Carbon Copy)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">group</span>
+<input class="w-full border border-[#CBD5E1] rounded-lg pl-10 pr-sm py-xs text-body-md text-on-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary-container bg-surface h-10" placeholder="Add users to CC..." type="text"/>
+</div>
+</div>
+<!-- Workflow Preview -->
+<div class="mt-auto pt-md">
+<h4 class="font-label-bold text-label-bold text-on-surface-variant mb-sm">Expected Workflow</h4>
+<div class="flex flex-col gap-0 relative">
+<div class="absolute left-[11px] top-4 bottom-4 w-[2px] bg-[#CBD5E1]"></div>
+<div class="flex items-start gap-sm relative z-10 py-1">
+<div class="w-6 h-6 rounded-full bg-primary-container border-2 border-surface flex items-center justify-center shrink-0 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-surface"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Submission</p>
+</div>
+</div>
+<div class="flex items-start gap-sm relative z-10 py-1">
+<div class="w-6 h-6 rounded-full bg-[#CBD5E1] border-2 border-surface flex items-center justify-center shrink-0 mt-0.5"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">HOD Approval</p>
+</div>
+</div>
+<div class="flex items-start gap-sm relative z-10 py-1">
+<div class="w-6 h-6 rounded-full bg-[#CBD5E1] border-2 border-surface flex items-center justify-center shrink-0 mt-0.5"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Director Approval</p>
+</div>
+</div>
+<div class="flex items-start gap-sm relative z-10 py-1">
+<div class="w-6 h-6 rounded-full bg-[#CBD5E1] border-2 border-surface flex items-center justify-center shrink-0 mt-0.5"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">IT Provisioning</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="bg-surface border-t border-[#CBD5E1] p-md mt-auto flex items-center justify-between shadow-[0_-1px_2px_rgba(0,0,0,0.02)] -mx-lg -mb-lg px-lg sticky bottom-0 z-10">
+<div>
+<button class="px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md transition-colors border border-transparent">
+                        Back
+                    </button>
+</div>
+<div class="flex items-center gap-sm">
+<button class="px-md py-sm rounded-lg text-secondary-container hover:bg-surface-container-low font-label-md text-label-md transition-colors border border-secondary-container">
+                        Save Draft
+                    </button>
+<button class="px-md py-sm rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md text-label-md transition-colors shadow-sm flex items-center gap-xs">
+                        Next: Attachments
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

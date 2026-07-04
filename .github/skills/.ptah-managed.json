@@ -1,0 +1,24 @@
+{
+  "skills": [
+    "composition-patterns",
+    "ddd-architecture",
+    "orchestration",
+    "ptah-cli-usage",
+    "react-best-practices",
+    "react-nx-patterns",
+    "skill-creator",
+    "technical-content-writer",
+    "ui-ux-designer",
+    "nestjs-backend-patterns",
+    "nestjs-deployment",
+    "nx-workspace-architect",
+    "resilient-nestjs-patterns",
+    "saas-platform-patterns",
+    "saas-workspace-initializer",
+    "webhook-architecture",
+    "angular-3d-scene-crafter",
+    "angular-frontend-patterns",
+    "angular-gsap-animation-crafter",
+    "tribunal"
+  ]
+}

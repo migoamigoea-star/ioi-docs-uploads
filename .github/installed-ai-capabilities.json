@@ -1,0 +1,12 @@
+{
+  "installed": [
+    {
+      "id": "agentic-workflows.agent",
+      "category": "agent",
+      "source": "github/awesome-copilot",
+      "branch": "main",
+      "targetPath": ".github/agents/agentic-workflows.agent.md"
+    }
+  ],
+  "updatedAt": "2026-06-07T08:21:09.935Z"
+}

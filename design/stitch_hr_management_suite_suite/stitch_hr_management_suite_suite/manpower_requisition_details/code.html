@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manpower Requisition Detail - HR Suite</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Work+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#ededf4",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-tertiary-container": "#ffb02f",
+                        "tertiary": "#4e3100",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffddb4",
+                        "on-secondary-container": "#007236",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c2c6d2",
+                        "surface-container-high": "#e7e8ee",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c20",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#424751",
+                        "on-secondary-fixed": "#00210b",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-background": "#191c20",
+                        "surface-container-low": "#f3f3fa",
+                        "on-secondary-fixed-variant": "#005225",
+                        "error-container": "#ffdad6",
+                        "surface": "#f9f9ff",
+                        "on-primary-fixed-variant": "#004785",
+                        "on-primary-fixed": "#001c3a",
+                        "inverse-on-surface": "#f0f0f7",
+                        "surface-dim": "#d9dae0",
+                        "surface-container-highest": "#e1e2e8",
+                        "tertiary-fixed-dim": "#ffb952",
+                        "secondary-fixed": "#78fc9c",
+                        "surface-variant": "#e1e2e8",
+                        "background": "#f9f9ff",
+                        "tertiary-container": "#6d4600",
+                        "secondary-container": "#75f999",
+                        "primary-container": "#004f93",
+                        "on-primary-container": "#9ac2ff",
+                        "inverse-primary": "#a5c8ff",
+                        "secondary-fixed-dim": "#5adf82",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2e3035",
+                        "secondary": "#006d33",
+                        "surface-bright": "#f9f9ff",
+                        "primary-fixed": "#d4e3ff",
+                        "primary": "#00386b",
+                        "surface-tint": "#225fa4",
+                        "on-tertiary-fixed": "#291800",
+                        "outline": "#727782"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "margin-desktop": "48px",
+                        "sm": "8px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Work Sans"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Work Sans"],
+                        "headline-xl": ["Work Sans"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Work Sans"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active::before { content: ''; position: absolute; left: 50%; top: -24px; bottom: -24px; width: 2px; background: #004f93; z-index: -1; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- Top Navigation Shell -->
+<header class="bg-surface dark:bg-surface-dim shadow-sm docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-lg max-w-max-width mx-auto h-16">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">HR Suite</span>
+<nav class="hidden md:flex gap-md ml-xl">
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-sm py-xs rounded-lg text-label-md font-label-md" href="#">Home</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary px-sm py-xs text-label-md font-label-md" href="#">Manpower Req</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-sm py-xs rounded-lg text-label-md font-label-md" href="#">Approvals</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-body-sm focus:ring-2 focus:ring-primary" placeholder="Search requisitions..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-low rounded-full">notifications</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate HR executive with a clean, modern aesthetic. The background is a soft-focus office environment with blue-toned lighting to match the HR Suite primary colors. High-key lighting emphasizes a trustworthy and approachable demeanor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUrxBWntZdXHPIrF2zz87OPszCPUoBrSYMwZqEufavZJZmgAQYHU3NYdxBoDQ7UaUWyxSB_a8_nECOp_BvWqR9qyQ8nt6jCddZMejZJFXVP6AcbOQzyaDB1yDdDvKfJZ67GAEQyvbjQneXyibdoBxxmjR-FNHCIr_4083DAWBdPVjSR4qCZ0_Q_XtzpcHLPAlo90bd5qHyrb-Wsox5iuI0c1morpoksEsV1tMFhuZFyAc-foVdyIMuIrium2VohCfS5owZpvvqBSqE"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex max-w-max-width mx-auto">
+<!-- Sidebar Navigation -->
+<aside class="hidden md:flex flex-col py-lg border-r border-outline-variant dark:border-outline fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-surface-container-low dark:bg-surface-container">
+<div class="flex flex-col gap-xs px-md flex-1">
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-l-4 border-primary bg-surface-container-high dark:bg-surface-container-highest flex items-center gap-md px-md py-sm rounded-r-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_add</span>
+<span class="text-label-md font-label-md">Manpower Req</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="text-label-md font-label-md">Approvals</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">exit_to_app</span>
+<span class="text-label-md font-label-md">Exits</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md font-label-md">Analytics</span>
+</a>
+</div>
+<div class="px-md mt-auto pt-lg border-t border-outline-variant">
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container dark:hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-lg bg-surface min-h-[calc(100vh-64px)]">
+<!-- Breadcrumbs & Header -->
+<div class="mb-lg">
+<nav class="flex items-center gap-xs text-label-sm text-outline mb-sm">
+<span>Dashboard</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Requisitions</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">MR-2023-0842</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Senior Cloud Architect</h1>
+<p class="text-body-md text-on-surface-variant">Requisition Detail • Engineering Department</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-lg py-md border border-primary text-primary rounded-lg font-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">edit</span>
+                            Edit
+                        </button>
+<button class="flex items-center gap-sm px-lg py-md bg-primary text-white rounded-lg font-label-md shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Approve
+                        </button>
+<button class="flex items-center gap-sm px-lg py-md border border-error text-error rounded-lg font-label-md hover:bg-error-container transition-colors">
+<span class="material-symbols-outlined">cancel</span>
+                            Reject
+                        </button>
+</div>
+</div>
+</div>
+<!-- Detail Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left: Core Information (Bento Style) -->
+<div class="lg:col-span-8 space-y-lg">
+<!-- Status & Priority Banner -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-wrap gap-xl items-center shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex flex-col">
+<span class="text-label-sm text-outline uppercase tracking-wider">Status</span>
+<span class="inline-flex items-center px-3 py-1 mt-xs rounded-full bg-[rgba(255,170,0,0.1)] text-[#B27700] text-label-md font-bold">
+<span class="w-2 h-2 rounded-full bg-[#B27700] mr-2"></span>
+                                Pending Approval
+                            </span>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant hidden md:block"></div>
+<div class="flex flex-col">
+<span class="text-label-sm text-outline uppercase tracking-wider">Priority</span>
+<span class="text-on-error-container bg-error-container px-3 py-1 mt-xs rounded-full text-label-md font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+                                High
+                            </span>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant hidden md:block"></div>
+<div class="flex flex-col">
+<span class="text-label-sm text-outline uppercase tracking-wider">Requested By</span>
+<span class="text-body-md font-bold mt-xs">Sarah Jenkins (Engineering)</span>
+</div>
+</div>
+<!-- Main Fields Card -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] overflow-hidden">
+<div class="p-lg border-b border-outline-variant bg-surface-container-low">
+<h2 class="font-headline-sm text-headline-sm text-primary">Requisition Parameters</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+<!-- Field Row 1 -->
+<div class="p-lg border-b border-r border-outline-variant hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">fingerprint</span>
+</div>
+<div>
+<p class="text-label-sm text-outline">MR_ID</p>
+<p class="text-body-md font-bold">MR-2023-0842</p>
+</div>
+</div>
+</div>
+<div class="p-lg border-b border-outline-variant hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div>
+<p class="text-label-sm text-outline">Grade</p>
+<p class="text-body-md font-bold">Grade 8 (L1 Senior Management)</p>
+</div>
+</div>
+</div>
+<!-- Field Row 2 -->
+<div class="p-lg border-b border-r border-outline-variant hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">group_add</span>
+</div>
+<div>
+<p class="text-label-sm text-outline">Number of Openings</p>
+<p class="text-headline-sm font-headline-sm text-primary">02</p>
+</div>
+</div>
+</div>
+<div class="p-lg border-b border-outline-variant hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<div>
+<p class="text-label-sm text-outline">Requested Hiring Date</p>
+<p class="text-body-md font-bold">October 15, 2023</p>
+</div>
+</div>
+</div>
+<!-- Field Row 3 -->
+<div class="p-lg border-r border-outline-variant hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">work_history</span>
+</div>
+<div>
+<p class="text-label-sm text-outline">Request Type</p>
+<p class="text-body-md font-bold">Replacement (New Hire)</p>
+</div>
+</div>
+</div>
+<div class="p-lg hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">corporate_fare</span>
+</div>
+<div>
+<p class="text-label-sm text-outline">Department</p>
+<p class="text-body-md font-bold">Platform Engineering &amp; Ops</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Justification Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-lg shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md mb-md">
+<span class="material-symbols-outlined text-primary">description</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Justification</h2>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md text-body-md leading-relaxed text-on-surface-variant">
+                            "Due to the upcoming migration of our core banking infrastructure to the multi-cloud environment (Project Phoenix), the current engineering capacity is insufficient. This role will lead the architectural design and security posture of our AWS and Azure clusters. Failure to fill this position by Q4 will result in a 3-month delay of the migration roadmap, incurring significant operational overhead."
+                        </div>
+</div>
+</div>
+<!-- Right: Status Timeline & Metadata -->
+<div class="lg:col-span-4 space-y-lg">
+<!-- Workflow Timeline Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-lg shadow-[0px_4px_12px_rgba(0,79,147,0.05)] sticky top-24">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-xl">Approval Workflow</h2>
+<div class="relative space-y-xl">
+<!-- Vertical Line -->
+<div class="absolute left-6 top-6 bottom-6 w-[2px] bg-outline-variant"></div>
+<!-- Step 1: HOD -->
+<div class="relative flex items-start gap-lg">
+<div class="z-10 w-12 h-12 rounded-full bg-secondary text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="text-label-md font-bold">HOD Approval</p>
+<span class="text-label-sm text-outline">Aug 12</span>
+</div>
+<p class="text-body-sm text-secondary font-medium">Approved by David Chen</p>
+<p class="text-label-sm text-outline mt-1 italic">"Budget verified for FY23/24 cycle."</p>
+</div>
+</div>
+<!-- Step 2: DivHead (Current) -->
+<div class="relative flex items-start gap-lg">
+<div class="z-10 w-12 h-12 rounded-full border-4 border-primary bg-white text-primary flex items-center justify-center shadow-md animate-pulse">
+<span class="material-symbols-outlined">hourglass_empty</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<p class="text-label-md font-bold text-primary">Division Head</p>
+<span class="text-label-sm text-primary font-bold">In Review</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Pending action from Marcus Thorne</p>
+<div class="mt-md flex gap-sm">
+<span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+<span class="inline-block w-2 h-2 rounded-full bg-primary opacity-50"></span>
+<span class="inline-block w-2 h-2 rounded-full bg-primary opacity-20"></span>
+</div>
+</div>
+</div>
+<!-- Step 3: HR -->
+<div class="relative flex items-start gap-lg opacity-40">
+<div class="z-10 w-12 h-12 rounded-full bg-surface-container-high text-outline flex items-center justify-center border-2 border-outline-variant">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<div class="flex-1">
+<p class="text-label-md font-bold">HR Final Review</p>
+<p class="text-body-sm text-outline">Pending previous approvals</p>
+</div>
+</div>
+</div>
+<div class="mt-xl pt-lg border-t border-outline-variant">
+<h3 class="text-label-md font-bold text-on-surface-variant mb-md">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-md">
+<button class="flex flex-col items-center justify-center gap-xs p-md bg-surface-container-low hover:bg-surface-container rounded-lg border border-outline-variant transition-all">
+<span class="material-symbols-outlined text-primary">share</span>
+<span class="text-label-sm">Forward</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs p-md bg-surface-container-low hover:bg-surface-container rounded-lg border border-outline-variant transition-all">
+<span class="material-symbols-outlined text-primary">print</span>
+<span class="text-label-sm">Export PDF</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Related Docs / Notes -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-md">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-label-md font-bold">Supporting Documents</span>
+<span class="text-label-sm text-primary font-bold">2 Files</span>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center gap-sm p-sm bg-white rounded border border-outline-variant">
+<span class="material-symbols-outlined text-error">picture_as_pdf</span>
+<span class="text-label-sm flex-1 truncate">JD_Cloud_Architect.pdf</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">download</span>
+</div>
+<div class="flex items-center gap-sm p-sm bg-white rounded border border-outline-variant">
+<span class="material-symbols-outlined text-primary">table_chart</span>
+<span class="text-label-sm flex-1 truncate">Budget_Allocation_Q3.xlsx</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary">download</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple hover animation for field rows
+            const fieldRows = document.querySelectorAll('.group');
+            fieldRows.forEach(row => {
+                row.addEventListener('mouseenter', () => {
+                    const icon = row.querySelector('.material-symbols-outlined');
+                    if (icon) icon.style.transform = 'scale(1.1) rotate(5deg)';
+                    if (icon) icon.style.transition = 'transform 0.2s ease-out';
+                });
+                row.addEventListener('mouseleave', () => {
+                    const icon = row.querySelector('.material-symbols-outlined');
+                    if (icon) icon.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+
+            // Handle button clicks with ripple-like feedback
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => {
+                    btn.classList.add('scale-[0.98]');
+                });
+                btn.addEventListener('mouseup', () => {
+                    btn.classList.remove('scale-[0.98]');
+                });
+            });
+        });
+    </script>
+</body></html>

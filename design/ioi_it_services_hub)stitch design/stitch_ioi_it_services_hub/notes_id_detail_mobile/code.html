@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notes ID Request Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Hide default summary arrow */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e2e7ff",
+                      "surface-variant": "#dae2fd",
+                      "surface-container-low": "#f2f3ff",
+                      "on-tertiary-container": "#bcc6d2",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#fefcff",
+                      "primary": "#00450d",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "inverse-primary": "#91d78a",
+                      "surface-dim": "#d2d9f4",
+                      "primary-fixed": "#acf4a4",
+                      "on-secondary-fixed": "#00174b",
+                      "on-background": "#131b2e",
+                      "secondary": "#0051d5",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#002203",
+                      "surface-container": "#eaedff",
+                      "surface-bright": "#faf8ff",
+                      "tertiary-fixed-dim": "#bdc8d3",
+                      "on-tertiary-fixed-variant": "#3e4852",
+                      "inverse-on-surface": "#eef0ff",
+                      "tertiary-fixed": "#dae3f0",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#91d78a",
+                      "on-primary-fixed-variant": "#0c5216",
+                      "secondary-fixed": "#dbe1ff",
+                      "inverse-surface": "#283044",
+                      "secondary-container": "#316bf3",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#131d25",
+                      "background": "#faf8ff",
+                      "tertiary-container": "#49535d",
+                      "surface": "#faf8ff",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "outline-variant": "#c0c9bb",
+                      "on-primary-container": "#90d689",
+                      "primary-container": "#1b5e20",
+                      "on-surface-variant": "#41493e",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-highest": "#dae2fd",
+                      "on-error-container": "#93000a",
+                      "outline": "#717a6d",
+                      "tertiary": "#323c45",
+                      "surface-tint": "#2a6b2c",
+                      "on-surface": "#131b2e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "base": "4px",
+                      "column_count": "12",
+                      "xs": "4px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "margin": "24px",
+                      "xl": "32px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-bold": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "code": ["Courier Prime"],
+                      "display": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                      "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                      "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                      "code": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                      "display": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- App Bar (Detail Screen specific, Navigation shell suppressed) -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant px-md h-16 flex items-center shadow-sm">
+<button aria-label="Go back" class="mr-sm p-sm rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface truncate">Request Detail</h1>
+</header>
+<main class="p-md flex flex-col gap-lg max-w-lg mx-auto">
+<!-- Summary Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col gap-sm relative overflow-hidden">
+<!-- Subtle accent top border -->
+<div class="absolute top-0 left-0 w-full h-1 bg-tertiary-fixed-dim"></div>
+<div class="flex justify-between items-start mt-xs">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Notes ID Creation</h2>
+<p class="font-code text-code text-on-surface-variant mt-xs">REQ-2023-8472</p>
+</div>
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-variant border border-outline-variant text-on-surface-variant font-label-bold text-label-bold">
+                    Pending
+                </span>
+</div>
+<div class="mt-sm flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person" style="font-size: 16px;">person</span>
+<span class="font-body-sm text-body-sm">Requested by <strong>Alex Morgan</strong></span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="calendar_today" style="font-size: 16px;">calendar_today</span>
+<span class="font-body-sm text-body-sm">Submitted on Oct 24, 2023</span>
+</div>
+</section>
+<!-- Expandable Sections -->
+<section class="flex flex-col gap-sm">
+<!-- Request Info -->
+<details class="group bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm" open="">
+<summary class="flex justify-between items-center p-md cursor-pointer select-none">
+<span class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider">Request Information</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 group-open:-rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-md pt-0 border-t border-outline-variant/50 flex flex-col gap-sm mt-sm">
+<div class="grid grid-cols-2 gap-sm">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Department</p>
+<p class="font-body-md text-body-md text-on-surface mt-xs">Enterprise Sales</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Cost Center</p>
+<p class="font-body-md text-body-md text-on-surface mt-xs">CC-992-ES</p>
+</div>
+<div class="col-span-2">
+<p class="font-label-md text-label-md text-on-surface-variant">Target System</p>
+<p class="font-body-md text-body-md text-on-surface mt-xs">HCL Domino Server NA-East</p>
+</div>
+<div class="col-span-2">
+<p class="font-label-md text-label-md text-on-surface-variant">Access Level</p>
+<p class="font-body-md text-body-md text-on-surface mt-xs">Standard User + Delegation</p>
+</div>
+</div>
+</div>
+</details>
+<!-- IT Remarks -->
+<details class="group bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+<summary class="flex justify-between items-center p-md cursor-pointer select-none">
+<span class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider">IT Remarks</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 group-open:-rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-md pt-0 border-t border-outline-variant/50 mt-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic mt-sm">
+                        "User requires historical archive access mapping. Please ensure server quota is set to 5GB initial allocation as per new policy."
+                    </p>
+</div>
+</details>
+</section>
+<!-- Vertical Workflow Timeline -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm">
+<h3 class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider mb-lg">Approval Workflow</h3>
+<div class="relative pl-sm">
+<!-- Vertical Line -->
+<div class="absolute left-6 top-2 bottom-6 w-[2px] bg-outline-variant"></div>
+<!-- Stage 1: Completed -->
+<div class="flex gap-md mb-lg relative">
+<div class="z-10 flex-shrink-0 w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary" data-icon="check" style="font-size: 16px; font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="pt-1">
+<p class="font-label-bold text-label-bold text-on-surface">Submitted</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Alex Morgan • Oct 24, 09:12 AM</p>
+</div>
+</div>
+<!-- Stage 2: Completed -->
+<div class="flex gap-md mb-lg relative">
+<div class="z-10 flex-shrink-0 w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary" data-icon="check" style="font-size: 16px; font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="pt-1">
+<p class="font-label-bold text-label-bold text-on-surface">Manager Approval</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sarah Jenkins • Oct 24, 11:45 AM</p>
+</div>
+</div>
+<!-- Stage 3: Active -->
+<div class="flex gap-md mb-lg relative">
+<div class="z-10 flex-shrink-0 w-8 h-8 rounded-full bg-surface-container-lowest border-2 border-secondary flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+</div>
+<div class="pt-1">
+<p class="font-label-bold text-label-bold text-on-surface">IT Security Approval</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pending your action</p>
+</div>
+</div>
+<!-- Stage 4: Pending -->
+<div class="flex gap-md relative">
+<div class="z-10 flex-shrink-0 w-8 h-8 rounded-full bg-surface border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant" data-icon="schedule" style="font-size: 16px;">schedule</span>
+</div>
+<div class="pt-1">
+<p class="font-label-bold text-label-bold text-on-surface-variant">System Provisioning</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automated task</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Footer Actions -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant p-md shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-40">
+<div class="flex gap-md max-w-lg mx-auto">
+<button class="flex-1 py-3 px-4 border border-error rounded-lg flex items-center justify-center gap-sm active:bg-error-container transition-colors focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-1">
+<span class="material-symbols-outlined text-error" data-icon="close">close</span>
+<span class="font-label-bold text-label-bold text-error">Reject</span>
+</button>
+<button class="flex-1 py-3 px-4 bg-primary-container rounded-lg flex items-center justify-center gap-sm hover:bg-surface-tint active:bg-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 shadow-sm">
+<span class="material-symbols-outlined text-on-secondary" data-icon="check">check</span>
+<span class="font-label-bold text-label-bold text-on-secondary">Approve</span>
+</button>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "technical-content-writer",
+  "pluginId": "ptah-core",
+  "version": null,
+  "sourceHash": "sha256:5187371f4878e2426aa2e3719d9868fbc44e238f91781b12e9c13c3120a029bd",
+  "clonedAt": 1781955149737,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:5187371f4878e2426aa2e3719d9868fbc44e238f91781b12e9c13c3120a029bd"
+}

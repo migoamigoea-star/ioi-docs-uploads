@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IT Program Request Manager - Mobile Dashboard</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter & Courier Prime -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Shared Components Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#dae3f0",
+                    "tertiary": "#323c45",
+                    "on-surface": "#131b2e",
+                    "surface": "#faf8ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "primary-fixed-dim": "#91d78a",
+                    "on-primary-fixed": "#002203",
+                    "surface-container-high": "#e2e7ff",
+                    "on-secondary-fixed": "#00174b",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-tertiary-fixed": "#131d25",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#316bf3",
+                    "primary-fixed": "#acf4a4",
+                    "inverse-primary": "#91d78a",
+                    "surface-dim": "#d2d9f4",
+                    "background": "#faf8ff",
+                    "surface-tint": "#2a6b2c",
+                    "inverse-surface": "#283044",
+                    "primary-container": "#1b5e20",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "on-primary-container": "#90d689",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "outline": "#717a6d",
+                    "tertiary-container": "#49535d",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#fefcff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-error": "#ffffff",
+                    "secondary": "#0051d5",
+                    "surface-variant": "#dae2fd",
+                    "on-error-container": "#93000a",
+                    "on-background": "#131b2e",
+                    "on-tertiary-container": "#bcc6d2",
+                    "on-surface-variant": "#41493e",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#faf8ff",
+                    "surface-container-highest": "#dae2fd",
+                    "outline-variant": "#c0c9bb",
+                    "error": "#ba1a1a",
+                    "surface-container": "#eaedff",
+                    "primary": "#00450d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin": "24px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "column_count": "12",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopAppBar (Based on JSON: fixed top-0 w-full z-50 flex items-center justify-between px-lg h-16) -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-lg h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]" data-icon="terminal">terminal</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold">IT Program Requests</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full transition-colors" data-icon="notifications">notifications</button>
+<div class="w-8 h-8 rounded-full border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of a tech executive in a brightly lit, modern glass-walled office environment. The subject wears a charcoal blazer and has a friendly, focused expression. The lighting is crisp and natural, highlighting a clean-cut, professional aesthetic with soft bokeh of high-tech hardware in the background, utilizing a palette of corporate blues and warm whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmvFYSicMI24Nc5DhLV3aOe5IdJ0ni2DuV5NRvW69k5JEKggO4zIXwkpKyBA2CMXI5PR6igfeNEImPbh1lZbbZFaArZv2SHRoRbR7L2GXkmH0n7FkQyKqkR7eGYT-IWD5z8KrE8IhV72c-h9LkmO1ko7SFttRiAQsXWlDUhkDkVAD8Nvvl0oJfRhgWl1M_ni5mQmUkUn7GQk9dD_pIDXpPaHYwrnPM6UonwmfGvnSn3fFYiw8mXC-INmGlCDydUrCqROwe9E_0xTgM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (Compensating for Top and Bottom nav heights) -->
+<main class="pt-20 pb-24 px-lg max-w-md mx-auto">
+<!-- Search Bar Section -->
+<section class="mb-lg">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all shadow-sm" placeholder="Search by PRF No or Title..." type="text"/>
+</div>
+</section>
+<!-- Status Metrics (Horizontal Scroll Grid) -->
+<section class="mb-lg">
+<div class="flex items-center justify-between mb-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Overview</h2>
+<button class="text-secondary font-label-md hover:underline">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2">
+<!-- Pending Approval Card -->
+<div class="min-w-[140px] p-md bg-white border border-outline-variant rounded-xl shadow-sm flex flex-col gap-1 border-l-4 border-l-primary">
+<span class="font-label-md text-on-surface-variant">Pending</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-primary">12</span>
+<span class="text-primary-fixed-dim text-[10px] font-bold">↑ 2</span>
+</div>
+</div>
+<!-- Under Testing Card -->
+<div class="min-w-[140px] p-md bg-white border border-outline-variant rounded-xl shadow-sm flex flex-col gap-1 border-l-4 border-l-secondary">
+<span class="font-label-md text-on-surface-variant">Testing</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-secondary">08</span>
+<span class="text-secondary-fixed-dim text-[10px] font-bold">NEW</span>
+</div>
+</div>
+<!-- Completed Card -->
+<div class="min-w-[140px] p-md bg-white border border-outline-variant rounded-xl shadow-sm flex flex-col gap-1 border-l-4 border-l-tertiary">
+<span class="font-label-md text-on-surface-variant">Completed</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-tertiary">45</span>
+</div>
+</div>
+</div>
+</section>
+<!-- My Requests List -->
+<section>
+<div class="flex items-center justify-between mb-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">My Requests</h2>
+<div class="flex items-center text-on-surface-variant gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+<span class="font-label-md">Filter</span>
+</div>
+</div>
+<div class="space-y-md">
+<!-- Request Card 1 -->
+<div class="p-md bg-white border border-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow active:scale-[0.98] cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-label-bold text-primary tracking-wider uppercase text-[10px]">PRF-2026-001</p>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-0.5">New HR System Upgrade</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-md flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary-container animate-pulse"></span>
+                            Approval
+                        </span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm">Oct 12, 2025</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-primary-fixed-variant bg-primary-fixed px-2 py-0.5 rounded">Active</span>
+</div>
+</div>
+</div>
+<!-- Request Card 2 -->
+<div class="p-md bg-white border border-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow active:scale-[0.98] cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-label-bold text-primary tracking-wider uppercase text-[10px]">PRF-2026-042</p>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-0.5">Cloud Migration Phase 2</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-label-md flex items-center gap-1">
+                            Testing
+                        </span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm">Oct 10, 2025</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">On Hold</span>
+</div>
+</div>
+</div>
+<!-- Request Card 3 -->
+<div class="p-md bg-white border border-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow active:scale-[0.98] cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-label-bold text-primary tracking-wider uppercase text-[10px]">PRF-2026-088</p>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-0.5">Network Firewall Patching</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-md flex items-center gap-1">
+                            In Review
+                        </span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm">Oct 08, 2025</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-primary-fixed-variant bg-primary-fixed px-2 py-0.5 rounded">Active</span>
+</div>
+</div>
+</div>
+<!-- Request Card 4 -->
+<div class="p-md bg-white border border-outline-variant rounded-xl shadow-sm hover:shadow-md transition-shadow active:scale-[0.98] cursor-pointer opacity-80">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-label-bold text-on-surface-variant tracking-wider uppercase text-[10px]">PRF-2025-992</p>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-0.5">Desktop Lifecycle Refresh</h3>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-md">
+                            Archived
+                        </span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm">Sep 28, 2025</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">Completed</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed right-6 bottom-24 z-40">
+<button class="flex items-center gap-2 bg-primary-container text-on-primary shadow-xl rounded-full px-6 py-4 hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="font-label-bold uppercase">New Request</span>
+</button>
+</div>
+<!-- BottomNavBar (Logic: MOBILE md:hidden using BottomNavBar) -->
+<nav class="fixed bottom-0 w-full h-16 bg-surface border-t border-outline-variant flex items-center justify-around px-2 z-50 md:hidden">
+<!-- Dashboard (Active) -->
+<div class="flex flex-col items-center gap-1 cursor-pointer text-primary">
+<span class="material-symbols-outlined text-[24px]" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md font-bold">Dashboard</span>
+</div>
+<!-- My Requests -->
+<div class="flex flex-col items-center gap-1 cursor-pointer text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="list_alt">list_alt</span>
+<span class="font-label-md">My Requests</span>
+</div>
+<!-- Approvals -->
+<div class="flex flex-col items-center gap-1 cursor-pointer text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="fact_check">fact_check</span>
+<span class="font-label-md">Approvals</span>
+</div>
+<!-- Reports -->
+<div class="flex flex-col items-center gap-1 cursor-pointer text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="analytics">analytics</span>
+<span class="font-label-md">Reports</span>
+</div>
+</nav>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('button, [role="button"]').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body></html>

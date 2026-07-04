@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Canteen Complaint Management | HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#9ac2ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#5adf82",
+                        "inverse-primary": "#a5c8ff",
+                        "tertiary-fixed": "#ffddb4",
+                        "surface": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#005225",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#225fa4",
+                        "on-background": "#191c20",
+                        "surface-container": "#ededf4",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#78fc9c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e8ee",
+                        "primary-container": "#004f93",
+                        "inverse-surface": "#2e3035",
+                        "inverse-on-surface": "#f0f0f7",
+                        "secondary": "#006d33",
+                        "on-secondary-fixed": "#00210b",
+                        "surface-container-low": "#f3f3fa",
+                        "background": "#f9f9ff",
+                        "primary": "#00386b",
+                        "on-tertiary-fixed": "#291800",
+                        "secondary-container": "#75f999",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c3a",
+                        "on-primary-fixed-variant": "#004785",
+                        "on-tertiary-container": "#ffb02f",
+                        "on-secondary-container": "#007236",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-dim": "#d9dae0",
+                        "surface-variant": "#e1e2e8",
+                        "on-surface": "#191c20",
+                        "tertiary": "#4e3100",
+                        "on-surface-variant": "#424751",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb952",
+                        "tertiary-container": "#6d4600",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c2c6d2",
+                        "surface-container-highest": "#e1e2e8",
+                        "outline": "#727782"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1440px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Work Sans"],
+                        "headline-sm": ["Work Sans"],
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Work Sans"],
+                        "headline-lg": ["Work Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F0F5FA;
+            color: #191c20;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-open { background: rgba(255, 170, 0, 0.1); color: #B27700; }
+        .status-awaiting { background: rgba(0, 79, 147, 0.1); color: #004F93; }
+        .status-completed { background: rgba(0, 166, 81, 0.1); color: #00A651; }
+        
+        .bento-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0px 4px 12px rgba(0, 79, 147, 0.05);
+            padding: 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 8px 24px rgba(0, 79, 147, 0.08);
+        }
+        
+        input, select, textarea {
+            border: 1px solid #D1D5DB;
+            border-radius: 4px;
+            padding: 8px 12px;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #004F93;
+            box-shadow: 0 0 0 3px rgba(0, 79, 147, 0.1);
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #004F93;
+            color: #00386B;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">HR Suite</span>
+<div class="hidden md:flex gap-md ml-lg">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Modules</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Reports</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<input class="pl-10 pr-4 py-1 bg-surface-container border-none text-body-sm w-64" placeholder="Search workflow..." type="text"/>
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-on-surface-variant text-[20px]">search</span>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer transition-all active:scale-95">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer transition-all active:scale-95">help</span>
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="Professional corporate headshot of a female HR manager, wearing business casual attire, neutral background, soft studio lighting, professional and approachable demeanor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjC0i1OzG-0ITXCEnQ4nuBHYORyMYSTRPrZTRY1frnWGRIP-zfDgezyxpm-S21EG6dHkxIGqVRCvU3H_WvQ1TKAXqCTjOlcKGAg51kfaM3cTrnCfDtH6BiDFGdqf12r8w397-y-rra1JKhajKZc-_buedwCJfhY30s1ko6wX2yhP0E8uyIoQec7LLQ5c7lmkdxSfoaAlXF5rzQNJJh7BY1eviDoA74PD1uwbEPd11HG0L7b2GeJjrBb0A37tDiLb4jrvAzUOmLkj5M"/>
+</div>
+</header>
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low border-r border-outline-variant hidden md:flex">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm p-sm rounded-lg bg-white shadow-sm">
+<img class="w-10 h-10 rounded-full" data-alt="Circular avatar of an HR administrator, minimalist design, showing a friendly professional person in a modern office environment, high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdiHNYQskjTJJ_1CmrxWdAx1K01Z4Zx-FzGUyviwcbraayDAa1hlQoT9z6s7JB0jd3o1UqHB7f23kDe8UntLPTGuoRLqVM0kDyyrOfezqZ38qHSOkoh36V6UKs2V_0IHRqgYPgO10NtDs_178BdyZ0gHIVK2WzKWTHuZWo6nFCh1Ke3wWoEfdDfHpa-d4-CTRoVHNolfkQ7hPcN--Xd0bZeqb1cf_57wwYzGskgqLgE3TbbAPOz7OQO6gZkl3SXmF5Ru1zBdbG6OQL"/>
+<div>
+<p class="font-label-md text-primary">Good Morning</p>
+<p class="text-[11px] text-on-surface-variant">HR Administrator</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-primary bg-white border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined">feedback</span>
+<span class="font-label-md">Complaints</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md">Analytics</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-md border-t border-outline-variant">
+<button class="w-full bg-primary-container text-white py-3 rounded-lg flex items-center justify-center gap-sm font-label-md transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined">add</span>
+                New Complaint
+            </button>
+<div class="mt-md space-y-1">
+<a class="flex items-center gap-md px-md py-2 text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-2 text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-64 pt-20 p-gutter transition-all duration-300">
+<div class="max-w-[1440px] mx-auto">
+<!-- Workflow Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-label-sm text-primary uppercase tracking-wider">Canteen Operations</span>
+<span class="text-outline">/</span>
+<span class="font-label-sm text-on-surface-variant">Complaint #CC-2023-0892</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Canteen Complaint Management</h1>
+</div>
+<div class="flex gap-sm">
+<div class="status-badge status-open flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                        Status: Open
+                    </div>
+<button class="px-md py-2 border border-primary text-primary rounded-lg font-label-md hover:bg-primary-fixed transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">print</span> Print Report
+                    </button>
+</div>
+</div>
+<!-- 5-Tab Navigation -->
+<div class="flex border-b border-outline-variant mb-lg overflow-x-auto whitespace-nowrap">
+<button class="px-lg py-3 flex items-center gap-2 tab-active transition-all cursor-pointer" id="tab-complaint" onclick="switchTab('complaint')">
+<span class="material-symbols-outlined text-[20px]">edit_note</span> 1. Complaint Submission
+                </button>
+<button class="px-lg py-3 flex items-center gap-2 text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer" id="tab-review" onclick="switchTab('review')">
+<span class="material-symbols-outlined text-[20px]">rate_review</span> 2. CIC Review
+                </button>
+<button class="px-lg py-3 flex items-center gap-2 text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer" id="tab-action" onclick="switchTab('action')">
+<span class="material-symbols-outlined text-[20px]">rule</span> 3. Action Plan
+                </button>
+<button class="px-lg py-3 flex items-center gap-2 text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer" id="tab-approval" onclick="switchTab('approval')">
+<span class="material-symbols-outlined text-[20px]">task_alt</span> 4. PIC Approval
+                </button>
+<button class="px-lg py-3 flex items-center gap-2 text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer" id="tab-status" onclick="switchTab('status')">
+<span class="material-symbols-outlined text-[20px]">insights</span> 5. Status Tracking
+                </button>
+</div>
+<!-- Tab Content: Complaint Submission -->
+<div class="grid grid-cols-12 gap-gutter" id="content-complaint">
+<!-- Primary Form Section -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<div class="bento-card">
+<div class="flex justify-between items-center mb-md border-b pb-sm border-surface-container">
+<h2 class="font-headline-sm text-headline-sm text-primary">Employee &amp; Complaint Details</h2>
+<span class="text-label-sm text-on-surface-variant">Fields: 01 - 12</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="font-label-md text-on-surface block mb-1">Employee ID</label>
+<input class="bg-surface-container-low cursor-not-allowed" readonly="" type="text" value="EMP-4920"/>
+</div>
+<div>
+<label class="font-label-md text-on-surface block mb-1">Full Name</label>
+<input class="bg-surface-container-low cursor-not-allowed" readonly="" type="text" value="Jane Doe"/>
+</div>
+<div>
+<label class="font-label-md text-on-surface block mb-1">Department</label>
+<select>
+<option>Logistics &amp; Supply Chain</option>
+<option>Engineering</option>
+<option>Administration</option>
+</select>
+</div>
+<div>
+<label class="font-label-md text-on-surface block mb-1">Incident Date &amp; Time</label>
+<input type="datetime-local"/>
+</div>
+<div class="md:col-span-2">
+<label class="font-label-md text-on-surface block mb-1">Complaint Category</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+<label class="flex items-center gap-2 p-3 border rounded cursor-pointer hover:border-primary transition-all">
+<input class="w-4 h-4 text-primary" name="cat" type="radio"/> Food Quality
+                                    </label>
+<label class="flex items-center gap-2 p-3 border rounded cursor-pointer hover:border-primary transition-all">
+<input class="w-4 h-4 text-primary" name="cat" type="radio"/> Hygiene
+                                    </label>
+<label class="flex items-center gap-2 p-3 border rounded cursor-pointer hover:border-primary transition-all">
+<input class="w-4 h-4 text-primary" name="cat" type="radio"/> Service
+                                    </label>
+<label class="flex items-center gap-2 p-3 border rounded cursor-pointer hover:border-primary transition-all">
+<input class="w-4 h-4 text-primary" name="cat" type="radio"/> Infrastructure
+                                    </label>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="font-label-md text-on-surface block mb-1">Detailed Description</label>
+<textarea placeholder="Describe the incident in detail (location, personnel involved, food item etc.)..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<div class="bento-card">
+<div class="flex justify-between items-center mb-md border-b pb-sm border-surface-container">
+<h2 class="font-headline-sm text-headline-sm text-primary">Evidence &amp; Witnesses</h2>
+<span class="text-label-sm text-on-surface-variant">Fields: 13 - 18</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="md:col-span-2">
+<label class="font-label-md text-on-surface block mb-1">Attach Media (Photos/Video)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-lg text-center bg-surface hover:bg-surface-container transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-primary text-[48px] mb-2 group-hover:scale-110 transition-transform">cloud_upload</span>
+<p class="font-body-md text-on-surface-variant">Drag and drop or <span class="text-primary font-bold">browse</span></p>
+<p class="text-[12px] text-on-surface-variant">Max size 25MB (JPG, PNG, MP4)</p>
+</div>
+</div>
+<div>
+<label class="font-label-md text-on-surface block mb-1">Witness Name (Optional)</label>
+<input placeholder="Full Name" type="text"/>
+</div>
+<div>
+<label class="font-label-md text-on-surface block mb-1">Witness Contact</label>
+<input placeholder="Ext or Mobile" type="tel"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Sidebar Section -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<div class="bento-card bg-primary-container text-white">
+<h3 class="font-headline-sm mb-md flex items-center gap-2">
+<span class="material-symbols-outlined">info</span> Guidelines
+                        </h3>
+<ul class="space-y-sm text-body-sm opacity-90">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] mt-1">check_circle</span>
+                                Ensure all visual evidence is clear.
+                            </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] mt-1">check_circle</span>
+                                Complaints must be filed within 24h.
+                            </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] mt-1">check_circle</span>
+                                Confidentiality is guaranteed.
+                            </li>
+</ul>
+</div>
+<div class="bento-card">
+<h3 class="font-label-md text-primary mb-md">Workflow Progress</h3>
+<div class="relative space-y-lg before:content-[''] before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container">
+<div class="relative pl-10 flex flex-col">
+<span class="absolute left-0 top-0 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-[12px] text-white z-10 font-bold">1</span>
+<span class="font-label-md text-primary">Submission</span>
+<span class="text-[12px] text-on-surface-variant italic">Active Now</span>
+</div>
+<div class="relative pl-10 flex flex-col opacity-50">
+<span class="absolute left-0 top-0 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-[12px] text-on-surface-variant z-10">2</span>
+<span class="font-label-md">CIC Review</span>
+<span class="text-[12px]">Pending</span>
+</div>
+<div class="relative pl-10 flex flex-col opacity-50">
+<span class="absolute left-0 top-0 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-[12px] text-on-surface-variant z-10">3</span>
+<span class="font-label-md">Operator Action</span>
+<span class="text-[12px]">Pending</span>
+</div>
+</div>
+</div>
+<div class="bento-card">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]">support_agent</span>
+</div>
+<div>
+<p class="font-label-md">Need Help?</p>
+<p class="text-[12px] text-on-surface-variant">Canteen Service Desk</p>
+</div>
+</div>
+<button class="w-full py-2 border border-outline text-on-surface-variant rounded-lg text-body-sm hover:bg-surface transition-all">Chat with Support</button>
+</div>
+</div>
+</div>
+<!-- Tab Content (Hidden by default for demo purpose) -->
+<div class="hidden" id="content-review">
+<div class="bento-card border-l-8 border-primary">
+<h2 class="font-headline-sm text-primary mb-md">CIC Review (Canteen Investigation Committee)</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-lg">
+<div class="p-md bg-surface-container-low rounded">
+<p class="text-label-sm text-on-surface-variant">Assigned Inspector</p>
+<p class="font-label-md">Robert Chen (Senior CIC)</p>
+</div>
+<div class="p-md bg-surface-container-low rounded">
+<p class="text-label-sm text-on-surface-variant">Review Priority</p>
+<p class="font-label-md text-error">High (Health Safety)</p>
+</div>
+<div class="p-md bg-surface-container-low rounded">
+<p class="text-label-sm text-on-surface-variant">Estimated Completion</p>
+<p class="font-label-md">Oct 24, 2023 - 16:00</p>
+</div>
+</div>
+<div class="space-y-md">
+<div>
+<label class="font-label-md block mb-1">Investigation Findings</label>
+<textarea class="w-full" placeholder="Enter formal findings from site visit..." rows="6"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="font-label-md block mb-1">Violation Level</label>
+<select>
+<option>Level 0: Minor/Observation</option>
+<option>Level 1: Warning Required</option>
+<option>Level 2: Penalty/Immediate Action</option>
+</select>
+</div>
+<div class="flex items-end">
+<button class="bg-primary text-white w-full py-3 rounded font-label-md transition-all active:scale-95">Submit CIC Findings</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="fixed bottom-0 left-0 md:left-64 right-0 p-md bg-white border-t border-outline-variant flex justify-between items-center z-30">
+<button class="px-lg py-2 text-on-surface-variant hover:bg-surface-container rounded-lg font-label-md transition-all">Save Draft</button>
+<div class="flex gap-sm">
+<button class="px-lg py-2 border border-outline text-on-surface-variant rounded-lg font-label-md hover:bg-surface transition-all">Discard</button>
+<button class="px-xl py-2 bg-primary text-white rounded-lg font-label-md shadow-lg shadow-primary/20 transition-all active:scale-95">Submit to Workflow</button>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick actions -->
+<button class="fixed bottom-24 right-8 w-14 h-14 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-90 transition-all z-50 md:hidden">
+<span class="material-symbols-outlined">add</span>
+</button>
+<script>
+        function switchTab(tabName) {
+            const tabs = ['complaint', 'review', 'action', 'approval', 'status'];
+            
+            // Update active state of buttons
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-on-surface-variant');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-on-surface-variant');
+                }
+            });
+
+            // Toggle Visibility
+            const contentComplaint = document.getElementById('content-complaint');
+            const contentReview = document.getElementById('content-review');
+
+            // For demo, just toggle these two
+            if (tabName === 'complaint') {
+                contentComplaint.classList.remove('hidden');
+                contentReview.classList.add('hidden');
+            } else if (tabName === 'review') {
+                contentComplaint.classList.add('hidden');
+                contentReview.classList.remove('hidden');
+            } else {
+                // Placeholder for other tabs
+                contentComplaint.classList.add('hidden');
+                contentReview.classList.add('hidden');
+            }
+        }
+    </script>
+</body></html>

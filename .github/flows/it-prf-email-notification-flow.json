@@ -1,0 +1,281 @@
+{
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "metadata": {
+        "flowName": "IOI - PRF Email Notifications",
+        "dominoReplacement": "@MailSend(ismgr2;NotifyAll;...), @MailSend(isg;ismgr:CC_ISG;...), @MailSend(ABAP;...), @MailSend(initiator;...) for PRF",
+        "emailTypes": [
+            "E1-Submitted",
+            "E2-Approved",
+            "E3-Rejected",
+            "E6-TaskAssignment",
+            "E7-Completed"
+        ],
+        "triggerList": "MainDB_IT",
+        "triggerCondition": "@equals(triggerBody()?['FormCode'], 'PRF')"
+    },
+    "parameters": {
+        "$connections": {
+            "value": {
+                "sharepointonline": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "sharepointonline",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "office365": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "office365",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_office365"
+                }
+            }
+        }
+    },
+    "triggers": {
+        "When_an_item_is_created_or_modified": {
+            "type": "OpenApiConnection",
+            "inputs": {
+                "host": {
+                    "connectionName": "sharepointonline",
+                    "operationId": "GetOnUpdatedItems"
+                },
+                "parameters": {
+                    "dataset": "https://ioioi.sharepoint.com/sites/ioi-portal-it",
+                    "table": "MainDB_IT"
+                },
+                "triggerConditions": [
+                    "@equals(triggerBody()?['FormCode'], 'PRF')"
+                ]
+            }
+        }
+    },
+    "actions": {
+        "Initialize_variables": {
+            "type": "InitializeVariable",
+            "inputs": {
+                "variables": [
+                    {
+                        "name": "FormCode",
+                        "type": "string",
+                        "value": "@triggerBody()?['FormCode']"
+                    },
+                    {
+                        "name": "CurrentStatus",
+                        "type": "string",
+                        "value": "@triggerBody()?['CurrentStatus']"
+                    },
+                    {
+                        "name": "ItemID",
+                        "type": "integer",
+                        "value": "@triggerBody()?['ID']"
+                    },
+                    {
+                        "name": "ReqNo",
+                        "type": "string",
+                        "value": "@triggerBody()?['TicketId']"
+                    },
+                    {
+                        "name": "Title",
+                        "type": "string",
+                        "value": "@triggerBody()?['Title']"
+                    },
+                    {
+                        "name": "System",
+                        "type": "string",
+                        "value": "@triggerBody()?['System']"
+                    },
+                    {
+                        "name": "RequestorEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['Email']"
+                    },
+                    {
+                        "name": "RequestorName",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['DisplayName']"
+                    },
+                    {
+                        "name": "DeptManagerEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['DeptManager']?['Email']"
+                    },
+                    {
+                        "name": "ISGTeamEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['ISGTeam']?['Email']"
+                    },
+                    {
+                        "name": "ABAPEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['ABAPDeveloper']?['Email']"
+                    },
+                    {
+                        "name": "ClareEmail",
+                        "type": "string",
+                        "value": "Clare@ioigroup.com"
+                    },
+                    {
+                        "name": "DeepLink",
+                        "type": "string",
+                        "value": "@{concat('https://apps.powerapps.com/play/e/3ab52b84-ef8c-ef0d-8117-ae5b0ae39504/a/26fddd33-46a8-43ae-a1f2-e90fa3b003bf?formCode=PRF&itemId=', variables('ItemID'), '&action=')}"
+                    },
+                    {
+                        "name": "Comments1",
+                        "type": "string",
+                        "value": "@{triggerBody()?['Comments1']}"
+                    },
+                    {
+                        "name": "Comments2",
+                        "type": "string",
+                        "value": "@{triggerBody()?['Comments2']}"
+                    }
+                ]
+            },
+            "runAfter": {}
+        },
+        "Switch_on_Status": {
+            "type": "Switch",
+            "expression": "@variables('CurrentStatus')",
+            "cases": {
+                "Submitted": {
+                    "case": "Submitted",
+                    "actions": {
+                        "Send_E1_Submitted": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('DeptManagerEmail')",
+                                    "Subject": "[IOI] PRF - @{variables('ReqNo')} - Submitted for Approval",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#003366,#2c5282);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1><p style=\"margin:4px 0 0;#90cdf4;font-size:13px;\">Program Request - Approval Required</p></td></tr><tr><td style=\"padding:24px 32px;\"><p style=\"color:#2d3748;\">Dear Dept Manager,</p><p style=\"color:#5C5C5C;\">@{variables('RequestorName')} has submitted a new Program Request (@{variables('System')}) for your approval.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Request No</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('ReqNo')}</td></tr><tr><td style=\"padding:4px 0;color:#5C5C5C;\">System</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('System')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Review &amp; Approve</a></p></td></tr></table></body></html>",
+                                    "Importance": "High",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "DeptHead_Approved": {
+                    "case": "DeptHead_Approved",
+                    "actions": {
+                        "Send_E2_Approved": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "CC": "@variables('DeptManagerEmail')",
+                                    "Subject": "[IOI] PRF - @{variables('ReqNo')} - Approved by Dept Head",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#166534,#38a169);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>Your PRF request (@{variables('ReqNo')}) has been approved by the Dept Head.</p>@{variables('Comments1') ? concat('<p>Comments: ', variables('Comments1'), '</p>') : ''}<p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "DeptHead_Rejected": {
+                    "case": "DeptHead_Rejected",
+                    "actions": {
+                        "Send_E3_Rejected": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] PRF - @{variables('ReqNo')} - Rejected",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#9B2F23,#E53E3E);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>Your PRF request (@{variables('ReqNo')}) has been rejected.</p>@{variables('Comments1') ? concat('<p>Comments: ', variables('Comments1'), '</p>') : ''}<p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "ISG_Task_Assignment": {
+                    "case": "ISG_Task_Assignment",
+                    "actions": {
+                        "Send_E6_ISG_Task": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('ISGTeamEmail')",
+                                    "CC": "@{variables('DeptManagerEmail')};@{variables('RequestorEmail')}",
+                                    "Subject": "[IOI] PRF - @{variables('ReqNo')} - Task Assignment (ISG)",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#003366,#2c5282);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>A new task has been assigned to ISG for PRF @{variables('ReqNo')} (@{variables('System')}).</p><p>Please prepare the functional specification and complete the section accordingly.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Task</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "ABAP_Task_Assignment": {
+                    "case": "ABAP_Task_Assignment",
+                    "actions": {
+                        "Send_E6_ABAP_Task": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('ABAPEmail')",
+                                    "CC": "@{variables('DeptManagerEmail')}",
+                                    "Subject": "[IOI] PRF - @{variables('ReqNo')} - ABAP Task Assignment",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#003366,#2c5282);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>An ABAP development task has been assigned for PRF @{variables('ReqNo')} (@{variables('System')}).</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Task</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "Completed": {
+                    "case": "Completed",
+                    "actions": {
+                        "Send_E7_Completed": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('ISGTeamEmail')",
+                                    "CC": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] PRF - @{variables('ReqNo')} - Completed",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#166534,#38a169);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>PRF @{variables('ReqNo')} (@{variables('System')}) has been completed.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "default": {
+                "actions": {}
+            },
+            "runAfter": {
+                "Initialize_variables": [
+                    "Succeeded"
+                ]
+            }
+        }
+    }
+}

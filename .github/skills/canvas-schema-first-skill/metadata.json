@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "organization": "IOI",
+  "date": "June 2026",
+  "abstract": "Schema-first Canvas App authoring rules for SharePoint-backed Power Fx, control-map validation, Patch pattern enforcement, and formula validation reporting.",
+  "references": [
+    "https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-patch",
+    "https://learn.microsoft.com/en-us/graph/api/list-list-columns",
+    "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/power-apps-yaml"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "formCode": "ITSSR",
+  "screen": "scrIT_ITSSR_New",
+  "controls": [
+    {
+      "controlName": "txtITSSRTitle",
+      "field": "Title",
+      "property": "Text"
+    },
+    {
+      "controlName": "cmbITSSRNewDepartment_1",
+      "field": "Department",
+      "property": "Selected.Value"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "orchestration",
+  "pluginId": "ptah-core",
+  "version": null,
+  "sourceHash": "sha256:d4c8fd315ea261cf084b0f4016758630e1c0b7053985a331f3730cb2918be45a",
+  "clonedAt": 1781955149057,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:d4c8fd315ea261cf084b0f4016758630e1c0b7053985a331f3730cb2918be45a"
+}

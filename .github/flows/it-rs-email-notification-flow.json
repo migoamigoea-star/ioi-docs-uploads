@@ -1,0 +1,209 @@
+{
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "metadata": {
+        "flowName": "IOI - RS Email Notifications",
+        "dominoReplacement": "@MailSend(isg;...), @MailSend(requestor;isg;...), @MailSend(ED;isg;...) for RS",
+        "emailTypes": [
+            "E1-Submitted",
+            "E3-Rejected",
+            "E7-Completed"
+        ],
+        "triggerList": "MainDB_IT",
+        "triggerCondition": "@equals(triggerBody()?['FormCode'], 'RS')"
+    },
+    "parameters": {
+        "$connections": {
+            "value": {
+                "sharepointonline": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "sharepointonline",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "office365": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "office365",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_office365"
+                }
+            }
+        }
+    },
+    "triggers": {
+        "When_an_item_is_created_or_modified": {
+            "type": "OpenApiConnection",
+            "inputs": {
+                "host": {
+                    "connectionName": "sharepointonline",
+                    "operationId": "GetOnUpdatedItems"
+                },
+                "parameters": {
+                    "dataset": "https://ioioi.sharepoint.com/sites/ioi-portal-it",
+                    "table": "MainDB_IT"
+                },
+                "triggerConditions": [
+                    "@equals(triggerBody()?['FormCode'], 'RS')"
+                ]
+            }
+        }
+    },
+    "actions": {
+        "Initialize_variables": {
+            "type": "InitializeVariable",
+            "inputs": {
+                "variables": [
+                    {
+                        "name": "FormCode",
+                        "type": "string",
+                        "value": "@triggerBody()?['FormCode']"
+                    },
+                    {
+                        "name": "CurrentStatus",
+                        "type": "string",
+                        "value": "@triggerBody()?['CurrentStatus']"
+                    },
+                    {
+                        "name": "ItemID",
+                        "type": "integer",
+                        "value": "@triggerBody()?['ID']"
+                    },
+                    {
+                        "name": "Title",
+                        "type": "string",
+                        "value": "@triggerBody()?['Title']"
+                    },
+                    {
+                        "name": "RequestorEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['Email']"
+                    },
+                    {
+                        "name": "RequestorName",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['DisplayName']"
+                    },
+                    {
+                        "name": "ISGEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['ISG']?['Email']"
+                    },
+                    {
+                        "name": "EDEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['ED']?['Email']"
+                    },
+                    {
+                        "name": "PasswordType",
+                        "type": "string",
+                        "value": "@triggerBody()?['Type']"
+                    },
+                    {
+                        "name": "DeepLink",
+                        "type": "string",
+                        "value": "@{concat('https://apps.powerapps.com/play/e/3ab52b84-ef8c-ef0d-8117-ae5b0ae39504/a/26fddd33-46a8-43ae-a1f2-e90fa3b003bf?formCode=RS&itemId=', variables('ItemID'), '&action=')}"
+                    }
+                ]
+            },
+            "runAfter": {}
+        },
+        "Switch_on_Status": {
+            "type": "Switch",
+            "expression": "@variables('CurrentStatus')",
+            "cases": {
+                "Submitted": {
+                    "case": "Submitted",
+                    "actions": {
+                        "Send_E1_Submitted": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('ISGEmail')",
+                                    "Subject": "[IOI] RS - Reset Application Password - @{variables('PasswordType')}",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#003366,#2c5282);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>@{variables('RequestorName')} has requested a password reset for @{variables('PasswordType')}.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Process Reset</a></p></td></tr></table></body></html>",
+                                    "Importance": "High",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "Reset_Done": {
+                    "case": "Reset_Done",
+                    "actions": {
+                        "Send_E7_ResetDone": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] RS - Password has been reset",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#166534,#38a169);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>Your password reset request for @{variables('PasswordType')} has been completed.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "ED_Done": {
+                    "case": "ED_Done",
+                    "actions": {
+                        "Send_E7_EDDone": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('EDEmail')",
+                                    "Subject": "[IOI] RS - Password reset for @{variables('PasswordType')} - Please click Done",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#003366,#2c5282);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>The password for @{variables('PasswordType')} has been reset. Please click Done to complete the process.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Click Done</a></p></td></tr></table></body></html>",
+                                    "Importance": "High",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "Rejected": {
+                    "case": "Rejected",
+                    "actions": {
+                        "Send_E3_Rejected": {
+                            "type": "ApiConnection",
+                            "runAfter": {},
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] RS - Password Reset Rejected",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#9B2F23,#E53E3E);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1></td></tr><tr><td style=\"padding:24px 32px;\"><p>Your password reset request for @{variables('PasswordType')} has been rejected.</p><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "IsHtml": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "default": {
+                "actions": {}
+            },
+            "runAfter": {
+                "Initialize_variables": [
+                    "Succeeded"
+                ]
+            }
+        }
+    }
+}

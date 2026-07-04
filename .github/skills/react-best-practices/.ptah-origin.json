@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "react-best-practices",
+  "pluginId": "ptah-react",
+  "version": null,
+  "sourceHash": "sha256:7fe894d9c8184836099ffa84db81fbc3c99bf8addc585816f26139e76451e899",
+  "clonedAt": 1781955153850,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:7fe894d9c8184836099ffa84db81fbc3c99bf8addc585816f26139e76451e899"
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Typhoid Vaccination Management | HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Work+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#9ac2ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#5adf82",
+                        "inverse-primary": "#a5c8ff",
+                        "tertiary-fixed": "#ffddb4",
+                        "surface": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#005225",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#225fa4",
+                        "on-background": "#191c20",
+                        "surface-container": "#ededf4",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#78fc9c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e8ee",
+                        "primary-container": "#004f93",
+                        "inverse-surface": "#2e3035",
+                        "inverse-on-surface": "#f0f0f7",
+                        "secondary": "#006d33",
+                        "on-secondary-fixed": "#00210b",
+                        "surface-container-low": "#f3f3fa",
+                        "background": "#f9f9ff",
+                        "primary": "#00386b",
+                        "on-tertiary-fixed": "#291800",
+                        "secondary-container": "#75f999",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c3a",
+                        "on-primary-fixed-variant": "#004785",
+                        "on-tertiary-container": "#ffb02f",
+                        "on-secondary-container": "#007236",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-dim": "#d9dae0",
+                        "surface-variant": "#e1e2e8",
+                        "on-surface": "#191c20",
+                        "tertiary": "#4e3100",
+                        "on-surface-variant": "#424751",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb952",
+                        "tertiary-container": "#6d4600",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c2c6d2",
+                        "surface-container-highest": "#e1e2e8",
+                        "outline": "#727782"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1440px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Work Sans"],
+                        "headline-sm": ["Work Sans"],
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Work Sans"],
+                        "headline-lg": ["Work Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F0F5FA;
+            color: #191c20;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-section-card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0px 4px 12px rgba(0, 79, 147, 0.05);
+            margin-bottom: 24px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #727782;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">HR Suite</span>
+</div>
+<div class="flex-1 max-w-xl mx-lg hidden md:block">
+<div class="relative flex items-center bg-surface-container rounded-lg px-md h-10 transition-all hover:bg-surface-container-high focus-within:ring-2 focus-within:ring-primary">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-sm ml-2" placeholder="Search employee or records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-all">notifications</button></div></header></body></html>

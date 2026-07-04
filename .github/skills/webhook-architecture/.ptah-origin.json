@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "webhook-architecture",
+  "pluginId": "ptah-nx-saas",
+  "version": null,
+  "sourceHash": "sha256:5e56df41fa1950201dd9f8a3ff7ead3bcd7607b7ff92e6d6690ba9ce37e66393",
+  "clonedAt": 1781957702688,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:5e56df41fa1950201dd9f8a3ff7ead3bcd7607b7ff92e6d6690ba9ce37e66393"
+}

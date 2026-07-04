@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "nx-workspace-architect",
+  "pluginId": "ptah-nx-saas",
+  "version": null,
+  "sourceHash": "sha256:38168533546c18eacefc827ab16b3ef57591dcd89ba0f9e0a4623e6a8bb35ca9",
+  "clonedAt": 1781957699885,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:38168533546c18eacefc827ab16b3ef57591dcd89ba0f9e0a4623e6a8bb35ca9"
+}

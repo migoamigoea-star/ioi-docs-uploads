@@ -1,0 +1,27 @@
+{
+  "formCode": "ITSSR",
+  "department": "IT",
+  "appType": "Canvas App",
+  "primaryList": {
+    "sharePointListName": "MainDB_IT",
+    "powerAppsDataSourceName": "MainDB_IT"
+  },
+  "fields": [
+    {
+      "displayName": "Title",
+      "internalName": "Title",
+      "powerFxName": "Title",
+      "sharePointType": "Text",
+      "required": true,
+      "patchPattern": "Text"
+    },
+    {
+      "displayName": "Current Action",
+      "internalName": "Current_x0020_Action",
+      "powerFxName": "'Current Action'",
+      "sharePointType": "Choice",
+      "required": false,
+      "patchPattern": "ChoiceSingle"
+    }
+  ]
+}

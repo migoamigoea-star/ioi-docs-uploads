@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Exits | HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#ededf4",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "on-tertiary-container": "#ffb02f",
+                    "tertiary": "#4e3100",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffddb4",
+                    "on-secondary-container": "#007236",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c2c6d2",
+                    "surface-container-high": "#e7e8ee",
+                    "error": "#ba1a1a",
+                    "on-surface": "#191c20",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#424751",
+                    "on-secondary-fixed": "#00210b",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "on-background": "#191c20",
+                    "surface-container-low": "#f3f3fa",
+                    "on-secondary-fixed-variant": "#005225",
+                    "error-container": "#ffdad6",
+                    "surface": "#f9f9ff",
+                    "on-primary-fixed-variant": "#004785",
+                    "on-primary-fixed": "#001c3a",
+                    "inverse-on-surface": "#f0f0f7",
+                    "surface-dim": "#d9dae0",
+                    "surface-container-highest": "#e1e2e8",
+                    "tertiary-fixed-dim": "#ffb952",
+                    "secondary-fixed": "#78fc9c",
+                    "surface-variant": "#e1e2e8",
+                    "background": "#f9f9ff",
+                    "tertiary-container": "#6d4600",
+                    "secondary-container": "#75f999",
+                    "primary-container": "#004f93",
+                    "on-primary-container": "#9ac2ff",
+                    "inverse-primary": "#a5c8ff",
+                    "secondary-fixed-dim": "#5adf82",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2e3035",
+                    "secondary": "#006d33",
+                    "surface-bright": "#f9f9ff",
+                    "primary-fixed": "#d4e3ff",
+                    "primary": "#00386b",
+                    "surface-tint": "#225fa4",
+                    "on-tertiary-fixed": "#291800",
+                    "outline": "#727782"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "margin-desktop": "48px",
+                    "sm": "8px",
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "max-width": "1440px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Work Sans"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Work Sans"],
+                    "headline-xl": ["Work Sans"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Work Sans"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Work Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F0F5FA;
+            color: #191c20;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 79, 147, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c2c6d2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-lg border-r border-outline-variant bg-surface-container-low w-64 z-40 hidden md:flex">
+<div class="px-lg mb-xl">
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">HR Management</h1>
+<p class="text-label-sm text-on-surface-variant">Enterprise Edition</p>
+</div>
+<nav class="flex-1 overflow-y-auto px-md space-y-xs custom-scrollbar">
+<!-- Nav Items -->
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span class="text-label-md font-label-md">Manpower Req</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="text-label-md font-label-md">Approvals</span>
+</a>
+<a class="text-primary font-bold border-l-4 border-primary bg-surface-container-high flex items-center gap-md px-md py-sm transition-all" href="#">
+<span class="material-symbols-outlined">exit_to_app</span>
+<span class="text-label-md font-label-md">Exits</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="text-label-md font-label-md">Uniforms</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">model_training</span>
+<span class="text-label-md font-label-md">Training</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-md font-label-md">Attendance</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span class="text-label-md font-label-md">Resource Booking</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md font-label-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto px-md pt-lg border-t border-outline-variant">
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface shadow-sm sticky top-0 z-50 h-16 flex items-center">
+<div class="flex justify-between items-center w-full px-lg max-w-max-width mx-auto">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-sm text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-md font-headline-md font-bold text-primary">HR Suite</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="hidden md:flex relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container w-64" placeholder="Search exits..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden ml-sm cursor-pointer border border-outline-variant">
+<img alt="User profile" data-alt="A professional corporate profile headshot of a middle-aged HR manager with a warm smile, wearing a sharp navy blue blazer and a crisp white shirt. The background is a brightly lit, modern office environment with blurred glass partitions and soft warm lighting, conveying a sense of reliability and expert leadership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLNQzPTFwnWsXW9xdYNKT9WW2np2ICcUwoucuEnviUPe1iRobD0yvQVZo7hhu4_zMvK-a9DmC_s4WTZeJNeyMwfj2xD-YurmtUSeaZqhGiQSucqICi-7UvQoO2uyChuWNWcwXl51DHcEkRDc-SVG6ZPdrFQqkvFGHzUkgKvN3qilHsWlT-plyZFu_mAhYloIISy0YuCdmCtuuqbdjsoWbBiaIkQmTS75SDE10eMWm9D6bHDgR5nRleshn6blHRZArxu9bX6albBrjA"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<section class="p-lg md:p-xl max-w-max-width mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-xl">
+<div>
+<nav class="flex text-label-sm text-on-surface-variant gap-xs mb-xs">
+<span>Dashboard</span>
+<span>/</span>
+<span class="text-primary font-bold">Employee Exits</span>
+</nav>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Offboarding Management</h2>
+<p class="text-body-md text-on-surface-variant">Track and process employee separations across the organization.</p>
+</div>
+<button class="bg-[#004F93] text-white px-lg py-md rounded-[4px] font-label-md flex items-center gap-sm shadow-md hover:translate-y-[-1px] transition-transform active:opacity-80">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                    Initiate Exit
+                </button>
+</div>
+<!-- Dashboard KPIs -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg mb-xl">
+<div class="bg-white p-lg rounded-xl card-shadow border border-outline-variant/30">
+<p class="text-label-sm text-on-surface-variant mb-xs">Total Active Exits</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-lg font-headline-lg text-primary">24</h3>
+<span class="text-label-sm px-sm py-xs bg-secondary-container/20 text-secondary rounded flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 12%
+                        </span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl card-shadow border border-outline-variant/30">
+<p class="text-label-sm text-on-surface-variant mb-xs">Pending Approvals</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-lg font-headline-lg text-tertiary">08</h3>
+<span class="text-label-sm px-sm py-xs bg-tertiary-container/10 text-tertiary rounded flex items-center gap-xs">
+                            In Review
+                        </span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl card-shadow border border-outline-variant/30">
+<p class="text-label-sm text-on-surface-variant mb-xs">Cleared Today</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-lg font-headline-lg text-secondary">03</h3>
+<span class="text-label-sm text-on-surface-variant italic">Full &amp; Final</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl card-shadow border border-outline-variant/30">
+<p class="text-label-sm text-on-surface-variant mb-xs">Avg. Processing Time</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-lg font-headline-lg text-on-surface">14d</h3>
+<span class="text-label-sm text-on-surface-variant">Standard</span>
+</div>
+</div>
+</div>
+<!-- Filters & Actions -->
+<div class="bg-white rounded-t-xl p-lg border border-outline-variant border-b-0 flex flex-wrap gap-md items-center justify-between">
+<div class="flex flex-wrap gap-md">
+<div class="relative min-w-[180px]">
+<select class="w-full appearance-none bg-surface-container-low border border-outline-variant rounded-lg px-md py-sm text-body-sm focus:ring-2 focus:ring-primary-container pr-10">
+<option>All Departments</option>
+<option>Engineering</option>
+<option>Human Resources</option>
+<option>Sales &amp; Marketing</option>
+<option>Product Management</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+<div class="relative min-w-[180px]">
+<select class="w-full appearance-none bg-surface-container-low border border-outline-variant rounded-lg px-md py-sm text-body-sm focus:ring-2 focus:ring-primary-container pr-10">
+<option>All Exit Types</option>
+<option>Resignation</option>
+<option>Termination</option>
+<option>Retirement</option>
+<option>End of Contract</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+<div class="relative min-w-[180px]">
+<select class="w-full appearance-none bg-surface-container-low border border-outline-variant rounded-lg px-md py-sm text-body-sm focus:ring-2 focus:ring-primary-container pr-10">
+<option>All Status</option>
+<option>In Progress</option>
+<option>Cleared</option>
+<option>Closed</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="p-sm border border-outline-variant rounded-lg hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="p-sm border border-outline-variant rounded-lg hover:bg-surface-container transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white rounded-b-xl border border-outline-variant overflow-hidden card-shadow">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-semibold">Exit ID</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-semibold">Employee Name</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-semibold">Department</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-semibold">Exit Type</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-semibold">Last Working Date</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-semibold">Status</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-semibold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg text-body-sm font-medium text-primary">#EX-9402</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary font-bold text-xs">JA</div>
+<div>
+<p class="text-body-sm font-medium">Jonathan Anderson</p>
+<p class="text-label-sm text-on-surface-variant">Senior Engineer</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Engineering</td>
+<td class="px-lg py-lg text-body-sm">Resignation</td>
+<td class="px-lg py-lg text-body-sm">Oct 15, 2023</td>
+<td class="px-lg py-lg">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-[#ffaa00]/10 text-[#b27700]">
+                                        IN PROGRESS
+                                    </span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="p-xs text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-[#F8FAFC] hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg text-body-sm font-medium text-primary">#EX-9398</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary font-bold text-xs">SM</div>
+<div>
+<p class="text-body-sm font-medium">Sarah Miller</p>
+<p class="text-label-sm text-on-surface-variant">HR Business Partner</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Human Resources</td>
+<td class="px-lg py-lg text-body-sm">Retirement</td>
+<td class="px-lg py-lg text-body-sm">Sep 30, 2023</td>
+<td class="px-lg py-lg">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-[#00a651]/10 text-[#00a651]">
+                                        CLEARED
+                                    </span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="p-xs text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg text-body-sm font-medium text-primary">#EX-9385</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-on-tertiary-container/30 flex items-center justify-center text-tertiary font-bold text-xs">DK</div>
+<div>
+<p class="text-body-sm font-medium">David Kross</p>
+<p class="text-label-sm text-on-surface-variant">Marketing Lead</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Sales &amp; Marketing</td>
+<td class="px-lg py-lg text-body-sm">Resignation</td>
+<td class="px-lg py-lg text-body-sm">Oct 22, 2023</td>
+<td class="px-lg py-lg">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-outline-variant/30 text-on-surface-variant">
+                                        CLOSED
+                                    </span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="p-xs text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-[#F8FAFC] hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg text-body-sm font-medium text-primary">#EX-9377</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-error-container/40 flex items-center justify-center text-error font-bold text-xs">EL</div>
+<div>
+<p class="text-body-sm font-medium">Emily Lin</p>
+<p class="text-label-sm text-on-surface-variant">Product Designer</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Product Management</td>
+<td class="px-lg py-lg text-body-sm">Resignation</td>
+<td class="px-lg py-lg text-body-sm">Oct 05, 2023</td>
+<td class="px-lg py-lg">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-[#ffaa00]/10 text-[#b27700]">
+                                        IN PROGRESS
+                                    </span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="p-xs text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg text-body-sm font-medium text-primary">#EX-9362</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary font-bold text-xs">RT</div>
+<div>
+<p class="text-body-sm font-medium">Robert Taylor</p>
+<p class="text-label-sm text-on-surface-variant">QA Analyst</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Engineering</td>
+<td class="px-lg py-lg text-body-sm">Termination</td>
+<td class="px-lg py-lg text-body-sm">Sep 15, 2023</td>
+<td class="px-lg py-lg">
+<span class="inline-flex items-center px-sm py-xs rounded-full text-[11px] font-bold bg-[#c41b1c]/10 text-[#c41b1c]">
+                                        CLOSED
+                                    </span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="p-xs text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-white px-lg py-md border-t border-outline-variant flex items-center justify-between">
+<p class="text-label-sm text-on-surface-variant">Showing 1 to 5 of 24 entries</p>
+<div class="flex gap-xs">
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded hover:bg-surface-container text-on-surface-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded font-label-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded hover:bg-surface-container text-on-surface-variant font-label-sm">2</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded hover:bg-surface-container text-on-surface-variant font-label-sm">3</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Exit Process Guide Bento Section -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-primary-container p-lg rounded-xl text-on-primary-container relative overflow-hidden flex flex-col justify-between">
+<div class="z-10">
+<h4 class="text-headline-sm font-headline-sm mb-xs">Process Policy</h4>
+<p class="text-body-sm opacity-90">All resignations must be submitted with a minimum 30-day notice period as per company standards.</p>
+</div>
+<a class="z-10 mt-md inline-flex items-center gap-sm text-label-sm font-bold border-b border-on-primary-container w-max" href="#">
+                        View Handbook
+                        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-[120px] opacity-10">description</span>
+</div>
+<div class="bg-surface p-lg rounded-xl border border-outline-variant flex flex-col justify-between card-shadow">
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-xs">No-Dues Clearance</h4>
+<p class="text-body-sm text-on-surface-variant">Departments must submit their clearance reports at least 5 days prior to the last working date.</p>
+</div>
+<div class="flex -space-x-2 mt-md">
+<img alt="Approver" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Close-up of a diverse professional woman in her 30s with dark hair, wearing a stylish light gray suit, smiling confidently in a clean, minimalist professional setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAci8YBQCmew-KBE6_Bs1UWzBtLTrAsQCyGyluS5BevngyU0HuY_4DJHeEJ0FgEdrxluK6nyhQIUtSV0uvyQ4FQVEiLufDbrXhAz2SRiS9naFUP3_eAUeS9MOHl93L0ZpBiIh6RPfJB5hWLFRphRYPA_fKcF10P2yCvekL119b1OCTKxFsxOgUJl70Za8USg7q-6Gq1toGKRLEzt2u8mkr7WndtEr1qfsYo0tUL6IsWyGD8vt3MfajHLdn4Mg8vPK9dq48SRqgirjjz"/>
+<img alt="Approver" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Portrait of a young adult male professional of South Asian descent, wearing a navy polo shirt, looking approachable and friendly against a soft blurred background of a modern workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIsFIHcCPy3dbaoxUMDNntKWLi_rFD66FRhhTR0T57-wBINp6hhkq9rwGG_wKQsufbxrAvcfIyBzk8pmnqjD7GN41nb9V7Ync1b2jyeFZIYo70vYTZJagGNycc27OhNKHYcl_9kAmmgzbAMTjrqX1A7cTM_Uq95JDBpManLeg3MVXtUOOLzE2Q0MH1k_fAxFj4pah6TakTHaxPQ-YlbWzL96YOQ4u-kS8T-p6ukLW1pp0sp5npqsukIuoLzUlRJzQFp2oq6VYS-UeE"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-white flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+4</div>
+</div>
+</div>
+<div class="bg-surface p-lg rounded-xl border border-outline-variant flex flex-col justify-between card-shadow">
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Asset Retrieval</h4>
+<p class="text-body-sm text-on-surface-variant">Track IT hardware, access cards, and physical equipment returns through the unified dashboard.</p>
+</div>
+<div class="mt-md flex items-center gap-sm">
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4"></div>
+</div>
+<span class="text-label-sm text-secondary font-bold">75%</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile Navigation Toggle Logic -->
+<script>
+        // Simple micro-interaction for side nav and transitions
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.querySelector('aside');
+            const menuBtn = document.querySelector('header button.md\\:hidden');
+            
+            if (menuBtn) {
+                menuBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('hidden');
+                    sidebar.classList.toggle('flex');
+                    sidebar.classList.toggle('w-full');
+                });
+            }
+
+            // Highlighting hover effect for rows
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                row.addEventListener('mouseenter', () => {
+                    row.style.borderLeft = "2px solid #00386b";
+                });
+                row.addEventListener('mouseleave', () => {
+                    row.style.borderLeft = "none";
+                });
+            });
+        });
+    </script>
+</body></html>

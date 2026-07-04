@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "nestjs-deployment",
+  "pluginId": "ptah-nx-saas",
+  "version": null,
+  "sourceHash": "sha256:a967f8894061621374424063b224eced85d8979e665d2d8775486ed47d9f98c4",
+  "clonedAt": 1781957699375,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:a967f8894061621374424063b224eced85d8979e665d2d8775486ed47d9f98c4"
+}

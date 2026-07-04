@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report Detail - IT Ops Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#91d78a",
+                    "inverse-on-surface": "#eef0ff",
+                    "primary-fixed": "#acf4a4",
+                    "surface-tint": "#2a6b2c",
+                    "inverse-surface": "#283044",
+                    "secondary": "#0051d5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "surface": "#faf8ff",
+                    "on-surface": "#131b2e",
+                    "secondary-fixed": "#dbe1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "on-secondary-container": "#fefcff",
+                    "background": "#faf8ff",
+                    "on-tertiary-container": "#bcc6d2",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#00174b",
+                    "tertiary-container": "#49535d",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#dae2fd",
+                    "surface-container": "#eaedff",
+                    "on-tertiary-fixed": "#131d25",
+                    "surface-dim": "#d2d9f4",
+                    "primary-container": "#1b5e20",
+                    "tertiary-fixed": "#dae3f0",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "secondary-container": "#316bf3",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed": "#002203",
+                    "on-primary": "#ffffff",
+                    "outline": "#717a6d",
+                    "on-primary-container": "#90d689",
+                    "on-error-container": "#93000a",
+                    "on-surface-variant": "#41493e",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "primary-fixed-dim": "#91d78a",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#faf8ff",
+                    "outline-variant": "#c0c9bb",
+                    "surface-container-high": "#e2e7ff",
+                    "on-background": "#131b2e",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#dae2fd",
+                    "primary": "#00450d",
+                    "tertiary": "#323c45",
+                    "on-primary-fixed-variant": "#0c5216"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "base": "4px",
+                    "margin": "24px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "column_count": "12"
+            },
+            "fontFamily": {
+                    "code": ["Courier Prime"],
+                    "label-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "display": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #F8FAFC;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .report-card {
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .status-chip {
+            transition: all 0.2s ease;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar (Mobile Shell) -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm h-16 flex items-center px-md justify-between">
+<div class="flex items-center gap-sm">
+<button aria-label="Go back" class="p-base rounded-full hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Report Detail</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-base rounded-full hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">share</span>
+</button>
+<button class="p-base rounded-full hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-24 px-md max-w-lg mx-auto">
+<!-- Header Info Section -->
+<section class="mb-lg">
+<div class="flex flex-col gap-xs mb-md">
+<span class="font-code text-code text-on-surface-variant">ID: RPT-2026-06-001</span>
+<span class="font-label-bold text-label-bold text-primary">Date: 2026-06-28</span>
+</div>
+<!-- Key Metrics Chips -->
+<div class="grid grid-cols-3 gap-sm">
+<div class="bg-surface report-card rounded-lg p-sm flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary mb-xs" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Status</span>
+<span class="font-label-bold text-label-bold text-on-primary-fixed-variant">Approved</span>
+</div>
+<div class="bg-surface report-card rounded-lg p-sm flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-secondary mb-xs" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Hours</span>
+<span class="font-label-bold text-label-bold text-on-secondary-fixed-variant">8.5 hrs</span>
+</div>
+<div class="bg-surface report-card rounded-lg p-sm flex flex-col items-center justify-center text-center border-l-4 border-l-error">
+<span class="material-symbols-outlined text-error mb-xs" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Priority</span>
+<span class="font-label-bold text-label-bold text-error">Critical</span>
+</div>
+</div>
+</section>
+<!-- Image Reference (Atmospheric) -->
+<div class="mb-lg rounded-xl overflow-hidden report-card h-40 relative">
+<img class="w-full h-full object-cover" data-alt="A professional high-angle photograph of a modern IT operations center with multiple glowing monitoring screens and server racks. The lighting is dominated by cool blues and tech-focused greens, creating an atmosphere of precision and enterprise efficiency. The scene is clean, organized, and represents the high-stakes environment of a modern corporate IT hub." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnUWMlmk4fS2R_fDfMNxTkfzQsEpv658G0DrIDDPCQh-_1sH9ttXqoUKByKTZtEd6y2ObVx6krN44wBSxhqch1YdnMezqjnT8SOeaGQ9nnTf70piZsTb59ODqvzxijsGPsQpVqMDpcqf8X9AT8afltZywZpvUtbxe8UO-q6IFicEONZDBSpmylZGC7qvsWeqssG-tJra6myHuQIhrnnvLydZhvZ69oFeSeanNCoPoLNn8rrm-BC7U-NtXf7nCqcJFopGEfMKr7zvQQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<span class="text-white font-headline-md text-headline-md">System Overview</span>
+</div>
+</div>
+<!-- Task List Section -->
+<section class="mb-xl">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface border-l-4 border-primary pl-sm">Task Execution</h2>
+<span class="font-label-md text-label-md bg-surface-container px-sm py-xs rounded">3 Items</span>
+</div>
+<div class="flex flex-col gap-md">
+<!-- Task Card 1 -->
+<div class="bg-surface report-card rounded-xl p-md">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-label-bold text-label-bold text-on-surface">Network Patch Deployment</h3>
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] px-sm py-[2px] rounded-full uppercase tracking-wider font-bold">Done</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-md">Applied security patches to core switches in the DMZ. Verified low latency post-install.</p>
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+<span class="font-label-md text-label-md">2.5 hrs</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span class="font-label-md text-label-md">Admin Alpha</span>
+</div>
+</div>
+</div>
+<!-- Task Card 2 -->
+<div class="bg-surface report-card rounded-xl p-md">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-label-bold text-label-bold text-on-surface">Cloud Backup Validation</h3>
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] px-sm py-[2px] rounded-full uppercase tracking-wider font-bold">Done</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-md">Routine validation of Azure Site Recovery orchestrations. Integrity check passed.</p>
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+<span class="font-label-md text-label-md">3.0 hrs</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span class="font-label-md text-label-md">Admin Beta</span>
+</div>
+</div>
+</div>
+<!-- Task Card 3 -->
+<div class="bg-surface report-card rounded-xl p-md">
+<div class="flex justify-between items-start mb-sm">
+<h3 class="font-label-bold text-label-bold text-on-surface">Incident RPT-404 Response</h3>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] px-sm py-[2px] rounded-full uppercase tracking-wider font-bold">Partial</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-md">Investigating intermittent connectivity in the West wing. Hardware diagnostics pending.</p>
+<div class="flex items-center gap-md text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+<span class="font-label-md text-label-md">3.0 hrs</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span class="font-label-md text-label-md">Tech Gamma</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Audit Trail Section -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md border-l-4 border-secondary pl-sm">Audit Trail</h2>
+<div class="relative pl-6">
+<!-- Timeline Line -->
+<div class="absolute left-[9px] top-0 bottom-0 w-[2px] bg-outline-variant"></div>
+<div class="flex flex-col gap-lg">
+<!-- Audit Point 1 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full border-2 border-primary bg-surface"></div>
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold text-on-surface">Report Submitted</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Admin Alpha — 2026-06-28 17:30</span>
+</div>
+</div>
+<!-- Audit Point 2 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full border-2 border-primary bg-surface"></div>
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold text-on-surface">Compliance Review</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">System Audit — 2026-06-28 17:45</span>
+</div>
+</div>
+<!-- Audit Point 3 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full border-2 border-secondary bg-secondary"></div>
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold text-on-surface">Manager Approval</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Director Sarah J. — 2026-06-29 09:15</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell (Consistent with Shared Components Pattern) -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface-container-high h-16 flex justify-around items-center px-md z-50 md:hidden">
+<button class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-primary border-t-4 border-primary pt-[2px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-md text-label-md">Reports</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Audit</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</button>
+</nav>
+<!-- Micro-interactions Script -->
+<script>
+        document.querySelectorAll('.report-card').forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.classList.add('scale-[0.98]', 'opacity-80');
+            });
+            card.addEventListener('touchend', function() {
+                this.classList.remove('scale-[0.98]', 'opacity-80');
+            });
+        });
+
+        // Simple observer for scroll effects on header
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('bg-white/95', 'backdrop-blur-md');
+            } else {
+                header.classList.remove('bg-white/95', 'backdrop-blur-md');
+            }
+        });
+    </script>
+</body></html>

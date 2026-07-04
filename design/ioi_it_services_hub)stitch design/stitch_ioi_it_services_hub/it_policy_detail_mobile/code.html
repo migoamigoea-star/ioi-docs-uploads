@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IOI Corp - Policy Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#faf8ff",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "on-surface-variant": "#41493e",
+                    "on-secondary-fixed": "#00174b",
+                    "error": "#ba1a1a",
+                    "on-surface": "#131b2e",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "primary-fixed-dim": "#91d78a",
+                    "on-background": "#131b2e",
+                    "surface-container-high": "#e2e7ff",
+                    "on-error": "#ffffff",
+                    "surface-container": "#eaedff",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-tertiary-container": "#bcc6d2",
+                    "tertiary": "#323c45",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#fefcff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c0c9bb",
+                    "tertiary-fixed": "#dae3f0",
+                    "surface-tint": "#2a6b2c",
+                    "on-tertiary-fixed": "#131d25",
+                    "surface-bright": "#faf8ff",
+                    "primary-fixed": "#acf4a4",
+                    "primary": "#00450d",
+                    "outline": "#717a6d",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "secondary": "#0051d5",
+                    "inverse-surface": "#283044",
+                    "secondary-fixed": "#dbe1ff",
+                    "surface-variant": "#dae2fd",
+                    "background": "#faf8ff",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "primary-container": "#1b5e20",
+                    "on-primary-container": "#90d689",
+                    "inverse-primary": "#91d78a",
+                    "tertiary-container": "#49535d",
+                    "secondary-container": "#316bf3",
+                    "on-primary-fixed": "#002203",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-dim": "#d2d9f4",
+                    "surface-container-highest": "#dae2fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "margin": "24px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "column_count": "12",
+                    "xl": "32px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background h-full font-body-md overflow-hidden flex flex-col md:hidden">
+<!-- Top App Bar (Simplified for detail view) -->
+<header class="bg-surface-container-highest flex justify-between items-center w-full px-lg h-16 z-50 shadow-sm shrink-0">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="text-headline-md font-headline-md font-bold text-on-surface truncate px-4">Policy Detail</span>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto bg-surface-container-lowest pb-24">
+<!-- Header Section -->
+<section class="px-md py-lg border-b border-outline-variant bg-surface">
+<div class="flex items-start justify-between gap-4 mb-sm">
+<h1 class="font-display text-display text-on-surface leading-tight">Data Retention and Classification Policy</h1>
+<span class="inline-flex items-center px-2 py-1 rounded-sm bg-surface-container-high text-primary-fixed-dim font-label-bold text-label-bold border border-primary-fixed border-opacity-30 whitespace-nowrap mt-1">
+<span class="w-2 h-2 rounded-full bg-primary mr-1.5"></span>
+                    Active
+                </span>
+</div>
+<div class="flex flex-wrap gap-x-4 gap-y-2 mt-md">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">tag</span>
+<span>POL-SEC-2023-04</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Last updated: Oct 12, 2023</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Owner: Sarah Jenkins (CISO)</span>
+</div>
+</div>
+</section>
+<!-- Expandable Sections -->
+<div class="divide-y divide-outline-variant">
+<!-- Policy Body Section -->
+<details class="group bg-surface" open="">
+<summary class="flex justify-between items-center font-headline-md text-headline-md font-semibold cursor-pointer list-none px-md py-4 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+                        Policy Scope &amp; Objective
+                    </div>
+<span class="material-symbols-outlined text-on-surface-variant transition group-open:rotate-180">expand_more</span>
+</summary>
+<div class="text-on-surface-variant font-body-md text-body-md px-md pb-md pt-2 space-y-4">
+<p>This policy defines the corporate requirements for the classification, handling, and retention of all digital and physical data assets across IOI Corp operations.</p>
+<p>All employees, contractors, and third-party vendors must comply with these guidelines to ensure regulatory compliance (GDPR, CCPA) and mitigate data exposure risks.</p>
+<div class="bg-surface-container p-sm rounded border border-outline-variant/50">
+<h4 class="font-label-bold text-label-bold text-on-surface mb-1">Key Directives:</h4>
+<ul class="list-disc pl-5 space-y-1 text-body-sm">
+<li>All data must be classified within 30 days of creation.</li>
+<li>Highly Restricted data requires explicit CISO approval for external transfer.</li>
+<li>Default retention for operational logs is 90 days.</li>
+</ul>
+</div>
+</div>
+</details>
+<!-- Distribution List Section -->
+<details class="group bg-surface">
+<summary class="flex justify-between items-center font-headline-md text-headline-md font-semibold cursor-pointer list-none px-md py-4 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">groups</span>
+                        Applicable Groups
+                    </div>
+<span class="material-symbols-outlined text-on-surface-variant transition group-open:rotate-180">expand_more</span>
+</summary>
+<div class="text-on-surface-variant font-body-md text-body-md px-md pb-md pt-2">
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-md text-label-md">All Global Employees</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface rounded-full font-label-md text-label-md">IT Operations</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface rounded-full font-label-md text-label-md">External Contractors</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface rounded-full font-label-md text-label-md">Data Science Team</span>
+</div>
+</div>
+</details>
+<!-- Revision History Section -->
+<details class="group bg-surface">
+<summary class="flex justify-between items-center font-headline-md text-headline-md font-semibold cursor-pointer list-none px-md py-4 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">history</span>
+                        Revision History
+                    </div>
+<span class="material-symbols-outlined text-on-surface-variant transition group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-md pb-md pt-2">
+<div class="relative border-l-2 border-outline-variant ml-3 space-y-6">
+<div class="relative pl-6">
+<span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-primary border-2 border-surface"></span>
+<h4 class="font-label-bold text-label-bold text-on-surface">v2.1 - Minor Update</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Updated log retention period to align with new compliance standards. Approved by S. Jenkins.</p>
+<span class="font-label-md text-label-md text-outline mt-1 block">Oct 12, 2023</span>
+</div>
+<div class="relative pl-6">
+<span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-surface-container-highest border-2 border-outline-variant"></span>
+<h4 class="font-label-bold text-label-bold text-on-surface">v2.0 - Major Revision</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Complete overhaul for CCPA integration. Added classification matrices.</p>
+<span class="font-label-md text-label-md text-outline mt-1 block">Jan 15, 2023</span>
+</div>
+</div>
+</div>
+</details>
+</div>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant p-md shadow-[0_-4px_12px_rgba(0,0,0,0.05)] flex gap-3 z-40">
+<button class="flex-1 bg-surface-container-highest text-on-surface font-label-bold text-label-bold py-3 px-4 rounded flex items-center justify-center gap-2 border border-outline-variant hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">share</span>
+            Share
+        </button>
+<button class="flex-[2] bg-primary-container text-on-primary-container font-label-bold text-label-bold py-3 px-4 rounded flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-95 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
+            Download PDF
+        </button>
+</div>
+</body></html>

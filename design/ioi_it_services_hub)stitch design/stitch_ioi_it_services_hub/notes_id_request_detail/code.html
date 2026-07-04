@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notes ID Request Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-low": "#f2f3ff",
+                        "on-tertiary-container": "#bcc6d2",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "primary": "#00450d",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#91d78a",
+                        "surface-dim": "#d2d9f4",
+                        "primary-fixed": "#acf4a4",
+                        "on-secondary-fixed": "#00174b",
+                        "on-background": "#131b2e",
+                        "secondary": "#0051d5",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#002203",
+                        "surface-container": "#eaedff",
+                        "surface-bright": "#faf8ff",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "inverse-on-surface": "#eef0ff",
+                        "tertiary-fixed": "#dae3f0",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "secondary-fixed": "#dbe1ff",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#316bf3",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#131d25",
+                        "background": "#faf8ff",
+                        "tertiary-container": "#49535d",
+                        "surface": "#faf8ff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "outline-variant": "#c0c9bb",
+                        "on-primary-container": "#90d689",
+                        "primary-container": "#1b5e20",
+                        "on-surface-variant": "#41493e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "outline": "#717a6d",
+                        "tertiary": "#323c45",
+                        "surface-tint": "#2a6b2c",
+                        "on-surface": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "base": "4px",
+                        "column_count": "12",
+                        "xs": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin": "24px",
+                        "xl": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "display": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "code": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "display": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .filled-icon { font-variation-settings: 'FILL' 1; }
+        .card-shadow { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest text-primary font-headline-md text-headline-md docked full-width top-0 border-b border-outline-variant shadow-sm transition-colors duration-200 fixed top-0 w-full z-50 flex justify-between items-center px-lg h-16">
+<div class="flex items-center gap-4">
+<span class="font-display text-display text-primary font-bold tracking-tight">IOI Services Hub</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded bg-surface-container-low text-body-sm focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined text-primary">help</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate IT employee in a modern office setting. The lighting is bright and even, highlighting a clean, sharp appearance suitable for an enterprise portal avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjlTdtw6KeYzwH-rv7skM7fRErhQXufapu4ItOT-72z6xiAfgha79Q9PhO2dRfA3aVEygnrcUhjXUoIx0_Ikx3cylm9SklF8RZirmMJFZU9xQeFwbhis9CVf0htY17bV9X26hQvIJ9brCU8b640LTg0Zkd-FjpL5HE4SG24WJmOb-5HVlskBj8N2KxYCi5WI--ckFTht2OUo6aQDNwrLQ9mJahQVU55RX4XEo_yqY2kVmOh6L2PVZ2D_7c3MLShgs9XLRVwN-Etj6F"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low text-primary font-label-md text-label-md fixed left-0 top-16 h-screen w-60 border-r border-outline-variant flat no shadows transition-all duration-150 ease-in-out flex flex-col py-md gap-xs hidden md:flex z-40">
+<div class="px-lg pb-md mb-xs border-b border-outline-variant">
+<h2 class="font-label-bold text-label-bold text-primary uppercase tracking-wider">Enterprise IT</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">IOI Corporation</p>
+</div>
+<a class="flex items-center gap-3 px-lg py-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-lg py-3 bg-surface-container-high text-primary border-l-4 border-primary transition-colors" href="#">
+<span class="material-symbols-outlined filled-icon">description</span>
+                Requests
+            </a>
+<a class="flex items-center gap-3 px-lg py-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+                Approvals
+            </a>
+<a class="flex items-center gap-3 px-lg py-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-lg py-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings_applications</span>
+                SAP
+            </a>
+<a class="flex items-center gap-3 px-lg py-3 text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Analytics
+            </a>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-60 p-lg overflow-y-auto bg-[#F8FAFC]">
+<div class="max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-lg border-b border-[#CBD5E1] pb-4">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm mb-1">
+<a class="hover:underline" href="#">Requests</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>REQ-2023-0892</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface m-0">Notes ID Request Detail</h1>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 border border-outline-variant rounded text-on-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                            Print
+                        </button>
+<button class="flex items-center gap-1 px-3 py-1.5 border border-outline-variant rounded text-on-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                            Share
+                        </button>
+</div>
+</div>
+<!-- 12-Column Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Column (8 cols) -->
+<div class="md:col-span-8 flex flex-col gap-lg">
+<!-- Request Summary & Form Details Card -->
+<div class="bg-surface-container-lowest border border-[#CBD5E1] rounded-lg card-shadow overflow-hidden">
+<div class="px-md py-3 border-b border-[#CBD5E1] bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface m-0 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">feed</span>
+                                    Request Information
+                                </h3>
+</div>
+<div class="p-md">
+<div class="grid grid-cols-2 gap-y-4 gap-x-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Request ID</label>
+<div class="font-body-md text-body-md font-medium">REQ-2023-0892</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Date Submitted</label>
+<div class="font-body-md text-body-md">Oct 24, 2023, 09:41 AM</div>
+</div>
+<div class="col-span-2 border-t border-dashed border-[#CBD5E1] my-2 pt-2"></div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Email Type</label>
+<div class="font-body-md text-body-md">New Notes ID</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Employee No.</label>
+<div class="font-body-md text-body-md font-code">EMP-90210</div>
+</div>
+<div class="col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Full Name</label>
+<div class="font-body-md text-body-md">Sarah Jenkins</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Department</label>
+<div class="font-body-md text-body-md">Corporate Finance (HQ)</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">PC Name / Asset Tag</label>
+<div class="font-body-md text-body-md font-code">HQ-FIN-LPT-042</div>
+</div>
+<div class="col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Justification</label>
+<div class="font-body-md text-body-md p-3 bg-surface-container-low rounded border border-[#CBD5E1]">
+                                            Required for new hire onboarding. Needs access to standard financial distribution lists and team shared mailboxes.
+                                        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Comments Section -->
+<div class="bg-surface-container-lowest border border-[#CBD5E1] rounded-lg card-shadow overflow-hidden">
+<div class="px-md py-3 border-b border-[#CBD5E1] bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-on-surface m-0 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">forum</span>
+                                    Comment History
+                                </h3>
+</div>
+<div class="p-md">
+<div class="flex flex-col gap-4">
+<!-- Comment 1 -->
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary font-label-bold flex-shrink-0">
+                                            MR
+                                        </div>
+<div class="flex-1">
+<div class="bg-surface-container-low p-3 rounded-lg border border-[#CBD5E1] rounded-tl-none">
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-bold text-label-bold text-on-surface">Mark Roberts (IT)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oct 24, 11:30 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface m-0">Verified employee details against HR database. Forwarding to ISG for final creation.</p>
+</div>
+</div>
+</div>
+<!-- Add Comment -->
+<div class="mt-4 flex gap-3 items-start border-t border-[#CBD5E1] pt-4">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant flex-shrink-0">
+<img alt="Current User" class="w-full h-full object-cover" data-alt="A small square profile picture showing a focused IT administrator. Professional corporate setting, clean and crisp lighting, suited for an enterprise UI avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv0hjjeVWN5UFD_pYcWsJyitIZniuoainmm0dXcVaCKk3Knv3aXtLXkCHi1RB0IqsOZng5bJ1pKpil4iDHhbHyMg36xsGvZrDYWSLVTI8alB0EmpNO5ZmgKEzIv3ny7rKF0VWR3i2txeFltn4mvuRQ9KdbRnlV2LdAO1HR3iWp3x0lR_4lRfiqciKjmD0wYjngsevWlj8VzM4-2Q1YDBYs7yi6w5pBvpT5I8Du05dIOPuefg9QiDXcO7TIgcDaOlSIYx-XP5XhPYwl"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<textarea class="w-full p-2 border border-[#CBD5E1] rounded focus:ring-2 focus:ring-secondary focus:border-transparent font-body-md text-body-md" placeholder="Add an internal note or comment..." rows="2"></textarea>
+<div class="flex justify-end">
+<button class="px-4 py-2 bg-surface-container text-on-surface font-label-md text-label-md rounded border border-[#CBD5E1] hover:bg-[#CBD5E1] transition-colors">Post Comment</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (4 cols) -->
+<div class="md:col-span-4 flex flex-col gap-lg">
+<!-- Status Card & Actions -->
+<div class="bg-surface-container-lowest border border-[#CBD5E1] rounded-lg card-shadow overflow-hidden">
+<div class="p-md border-b border-[#CBD5E1] text-center bg-surface-bright">
+<span class="inline-block px-3 py-1 bg-[#FEF08A] text-[#854D0E] font-label-bold text-label-bold rounded-full mb-2">Pending ISG Review</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Current SLA: 12h 45m remaining</div>
+</div>
+<div class="p-md flex flex-col gap-2 bg-[#F8FAFC]">
+<h4 class="font-label-bold text-label-bold text-on-surface uppercase mb-1">Actions</h4>
+<button class="w-full py-2 bg-primary-container text-on-primary font-label-bold text-label-bold rounded shadow-sm hover:bg-surface-tint transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                    Approve &amp; Create
+                                </button>
+<button class="w-full py-2 bg-surface-container-lowest text-[#B91C1C] border border-[#B91C1C] font-label-bold text-label-bold rounded shadow-sm hover:bg-[#FEF2F2] transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+                                    Reject Request
+                                </button>
+<button class="w-full py-2 bg-surface-container-lowest text-on-surface border border-[#CBD5E1] font-label-bold text-label-bold rounded shadow-sm hover:bg-surface-container-low transition-colors flex justify-center items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+                                    More Options
+                                </button>
+</div>
+</div>
+<!-- Workflow Timeline -->
+<div class="bg-surface-container-lowest border border-[#CBD5E1] rounded-lg card-shadow overflow-hidden">
+<div class="px-md py-3 border-b border-[#CBD5E1] bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-on-surface m-0 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">route</span>
+                                    Workflow Timeline
+                                </h3>
+</div>
+<div class="p-md">
+<div class="relative pl-6 border-l-2 border-[#CBD5E1] ml-3 space-y-6">
+<!-- Step 1: Completed -->
+<div class="relative">
+<div class="absolute -left-[31px] bg-primary rounded-full w-4 h-4 flex items-center justify-center top-1">
+<span class="material-symbols-outlined text-[10px] text-white">check</span>
+</div>
+<div>
+<div class="font-label-bold text-label-bold text-on-surface">Submitted</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">System • Oct 24, 09:41 AM</div>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="relative">
+<div class="absolute -left-[31px] bg-primary rounded-full w-4 h-4 flex items-center justify-center top-1">
+<span class="material-symbols-outlined text-[10px] text-white">check</span>
+</div>
+<div>
+<div class="font-label-bold text-label-bold text-on-surface">HOD Approval</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">J. Smith • Oct 24, 10:15 AM</div>
+</div>
+</div>
+<!-- Step 3: Completed -->
+<div class="relative">
+<div class="absolute -left-[31px] bg-primary rounded-full w-4 h-4 flex items-center justify-center top-1">
+<span class="material-symbols-outlined text-[10px] text-white">check</span>
+</div>
+<div>
+<div class="font-label-bold text-label-bold text-on-surface">IT Review</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">M. Roberts • Oct 24, 11:30 AM</div>
+</div>
+</div>
+<!-- Step 4: Active -->
+<div class="relative">
+<div class="absolute -left-[31px] bg-secondary rounded-full w-4 h-4 ring-4 ring-[#EFF6FF] top-1"></div>
+<div>
+<div class="font-label-bold text-label-bold text-secondary">ISG Action</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Pending assignment</div>
+</div>
+</div>
+<!-- Step 5: Pending -->
+<div class="relative">
+<div class="absolute -left-[31px] bg-[#E2E8F0] border border-[#CBD5E1] rounded-full w-4 h-4 top-1"></div>
+<div>
+<div class="font-label-bold text-label-bold text-[#64748B]">Completed</div>
+<div class="font-body-sm text-body-sm text-[#94A3B8]">Awaiting prior steps</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

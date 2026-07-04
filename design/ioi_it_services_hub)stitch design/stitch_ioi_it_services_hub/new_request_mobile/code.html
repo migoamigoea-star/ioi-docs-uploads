@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Request - Mobile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#00174b",
+                      "outline": "#717a6d",
+                      "on-surface": "#131b2e",
+                      "background": "#faf8ff",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#91d78a",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "on-surface-variant": "#41493e",
+                      "secondary": "#0051d5",
+                      "on-background": "#131b2e",
+                      "secondary-fixed": "#dbe1ff",
+                      "tertiary-fixed-dim": "#bdc8d3",
+                      "surface-variant": "#dae2fd",
+                      "on-tertiary-container": "#bcc6d2",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed": "#acf4a4",
+                      "primary-container": "#1b5e20",
+                      "surface-dim": "#d2d9f4",
+                      "on-primary-fixed": "#002203",
+                      "on-tertiary-fixed": "#131d25",
+                      "surface-bright": "#faf8ff",
+                      "secondary-container": "#316bf3",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eef0ff",
+                      "on-tertiary-fixed-variant": "#3e4852",
+                      "surface-container": "#eaedff",
+                      "on-primary-container": "#90d689",
+                      "tertiary": "#323c45",
+                      "inverse-primary": "#91d78a",
+                      "tertiary-fixed": "#dae3f0",
+                      "on-secondary-container": "#fefcff",
+                      "surface": "#faf8ff",
+                      "surface-container-high": "#e2e7ff",
+                      "surface-tint": "#2a6b2c",
+                      "inverse-surface": "#283044",
+                      "tertiary-container": "#49535d",
+                      "surface-container-highest": "#dae2fd",
+                      "surface-container-low": "#f2f3ff",
+                      "on-primary": "#ffffff",
+                      "primary": "#00450d",
+                      "outline-variant": "#c0c9bb",
+                      "on-primary-fixed-variant": "#0c5216"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "base": "4px",
+                      "column_count": "12",
+                      "lg": "24px",
+                      "margin": "24px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "label-bold": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "code": [
+                              "Courier Prime"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-bold": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-16 pb-20">
+<!-- TopNav (Suppressed main nav for transactional flow, replaced with contextual header) -->
+<header class="fixed top-0 left-0 w-full h-16 bg-surface border-b border-outline-variant shadow-sm z-50 flex justify-between items-center px-lg">
+<button class="flex items-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined mr-sm">close</span>
+<span class="sr-only">Cancel Request</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">New Request</h1>
+<div class="w-6"></div> <!-- Spacer for balance -->
+</header>
+<main class="flex-grow overflow-y-auto px-md py-lg space-y-lg">
+<!-- Step Wizard (Horizontal Scroll) -->
+<div class="overflow-x-auto whitespace-nowrap pb-sm hide-scrollbar border-b border-outline-variant -mx-md px-md">
+<div class="inline-flex items-center space-x-md">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-bold text-label-bold mb-xs">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary">Type</span>
+</div>
+<div class="w-12 h-px bg-outline-variant mb-5"></div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full border-2 border-secondary text-secondary flex items-center justify-center font-label-bold text-label-bold mb-xs bg-surface">
+                        2
+                    </div>
+<span class="font-label-bold text-label-bold text-secondary">Details</span>
+</div>
+<div class="w-12 h-px bg-outline-variant mb-5"></div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label-bold text-label-bold mb-xs">
+                        3
+                    </div>
+<span class="font-label-md text-label-md text-on-surface-variant">Attachments</span>
+</div>
+<div class="w-12 h-px bg-outline-variant mb-5"></div>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label-bold text-label-bold mb-xs">
+                        4
+                    </div>
+<span class="font-label-md text-label-md text-on-surface-variant">Review</span>
+</div>
+</div>
+</div>
+<div class="mb-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">External Access / VPN</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Please provide justification and duration for the requested network access.</p>
+</div>
+<!-- Form Cards -->
+<!-- User Info Card -->
+<section class="bg-surface rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="px-md py-sm border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-on-surface">Requesting For</h3>
+</div>
+<div class="p-md space-y-md">
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-xs">User Type <span class="text-error">*</span></label>
+<select class="mt-1 block w-full rounded-lg border-outline-variant shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 bg-surface text-on-surface font-body-md p-3 h-[48px]">
+<option>Self</option>
+<option>Contractor</option>
+<option>Vendor</option>
+</select>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-xs">Target User (if not Self)</label>
+<input class="mt-1 block w-full rounded-lg border-outline-variant shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 bg-surface-variant text-on-surface font-body-md p-3 h-[48px] opacity-70" disabled="" placeholder="Search by name or email" type="text"/>
+</div>
+</div>
+</section>
+<!-- Access Details Card -->
+<section class="bg-surface rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="px-md py-sm border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-on-surface">Access Details</h3>
+</div>
+<div class="p-md space-y-md">
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-xs">Business Justification <span class="text-error">*</span></label>
+<textarea class="mt-1 block w-full rounded-lg border-outline-variant shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 bg-surface text-on-surface font-body-md p-3" placeholder="Explain why this access is required..." rows="3"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-xs">Start Date <span class="text-error">*</span></label>
+<input class="mt-1 block w-full rounded-lg border-outline-variant shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 bg-surface text-on-surface font-body-md p-3 h-[48px]" type="date"/>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-xs">End Date <span class="text-error">*</span></label>
+<input class="mt-1 block w-full rounded-lg border-outline-variant shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 bg-surface text-on-surface font-body-md p-3 h-[48px]" type="date"/>
+</div>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-xs">Region <span class="text-error">*</span></label>
+<select class="mt-1 block w-full rounded-lg border-outline-variant shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 bg-surface text-on-surface font-body-md p-3 h-[48px]">
+<option>North America</option>
+<option>EMEA</option>
+<option>APAC</option>
+<option>LATAM</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Approvers Card -->
+<section class="bg-surface rounded-xl shadow-sm border border-outline-variant overflow-hidden mb-xl">
+<div class="px-md py-sm border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Required Approvals</h3>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">info</span>
+</div>
+<div class="p-md">
+<div class="flex items-start space-x-sm mb-sm">
+<span class="material-symbols-outlined text-primary">person</span>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Direct Manager</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Auto-assigned</p>
+</div>
+</div>
+<div class="flex items-start space-x-sm">
+<span class="material-symbols-outlined text-primary">security</span>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">InfoSec Review</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Required for External Access</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Bar -->
+<div class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant p-md shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-50">
+<button class="w-full bg-primary-container text-on-primary font-headline-md text-headline-md py-3 px-6 rounded-lg shadow-sm hover:bg-primary transition-colors flex justify-center items-center h-[56px]">
+<span>Next: Attachments</span>
+<span class="material-symbols-outlined ml-sm">arrow_forward</span>
+</button>
+</div>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

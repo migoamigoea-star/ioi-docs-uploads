@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html class="light dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IOI Enterprise Suite - New ITSSR Request</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Hanken Grotesk & JetBrains Mono -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-secondary": "#00315b", "border-subtle": "#CFD8DC", "annotation-yellow": "#FFF9C4", "on-secondary-fixed": "#001c38", "tertiary-fixed-dim": "#75d5e2", "primary-fixed-dim": "#aec8f1", surface: "#00161e", "surface-container": "#05232d", "surface-container-low": "#021f29", "on-surface": "#cbe7f5", primary: "#aec8f1", "on-primary": "#143152", "primary-container": "#0f2d4e", "on-primary-fixed": "#001c39", "it-blue": "#1565C0", danger: "#C62828", "tertiary-container": "#003237", "secondary-container": "#3394f1", "inverse-primary": "#466083", "surface-container-lowest": "#001017", "surface-dim": "#00161e", warning: "#E65100", "outline-variant": "#43474e", fog: "#F4F6F8", "on-tertiary-fixed": "#001f23", "inverse-surface": "#cbe7f5", "on-primary-container": "#7b95bc", "on-error-container": "#ffdad6", "on-primary-fixed-variant": "#2d486a", "secondary-fixed-dim": "#a2c9ff", "on-tertiary-fixed-variant": "#004f56", "primary-fixed": "#d3e3ff", "inverse-on-surface": "#19343e", success: "#2E7D32", "tertiary-fixed": "#92f1fe", "on-error": "#690005", "surface-tint": "#aec8f1", "surface-container-highest": "#1e3843", error: "#ffb4ab", "secondary-fixed": "#d3e4ff", secondary: "#a2c9ff", outline: "#8d9199", slate: "#37474F", "on-tertiary": "#00363c", "surface-container-high": "#122d38", "she-teal": "#00838F", mist: "#ECEFF1", "on-tertiary-container": "#3ba1ad", "on-secondary-container": "#002b50", "on-surface-variant": "#c4c6cf", "surface-variant": "#1e3843", tertiary: "#75d5e2", "surface-bright": "#233d47", "on-secondary-fixed-variant": "#004881", "on-background": "#cbe7f5", ice: "#E3F2FD", "error-container": "#93000a", background: "#00161e"}, borderRadius: {DEFAULT: "0.5rem", lg: "1rem", xl: "1.5rem", full: "9999px"}, spacing: {"field-column-gap": "10px", "grid-gutter": "28px", "container-padding-y": "28px", "section-gap": "24px", "field-row-gap": "12px", base: "4px", "container-padding-x": "32px"}, fontFamily: {"headline-md": ["Hanken Grotesk"], "headline-lg": ["Hanken Grotesk"], "label-sm": ["Hanken Grotesk"], "label-md": ["Hanken Grotesk"], micro: ["Hanken Grotesk"], "headline-sm": ["Hanken Grotesk"], "code-id": ["JetBrains Mono"], "body-sm": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], headline: ["Open Sans"], display: ["Open Sans"], body: ["Open Sans"], label: ["Open Sans"]}, fontSize: {"headline-md": ["16px", {lineHeight: "24px", fontWeight: "600"}], "headline-lg": ["18px", {lineHeight: "24px", fontWeight: "700"}], "label-sm": ["10px", {lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700"}], "label-md": ["11px", {lineHeight: "16px", fontWeight: "600"}], micro: ["9px", {lineHeight: "12px", fontWeight: "700"}], "headline-sm": ["14px", {lineHeight: "20px", fontWeight: "700"}], "code-id": ["11px", {lineHeight: "16px", fontWeight: "700"}], "body-sm": ["12px", {lineHeight: "18px", fontWeight: "600"}], "body-md": ["13px", {lineHeight: "20px", fontWeight: "400"}]}}}};</script>
+<style>
+    body {
+      background-color: #DDE3EA;
+      color: #1A2733;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .pane-shadow {
+      box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #CFD8DC; border-radius: 2px; }
+
+    /* Collapsible Navigation Styles */
+    #top-nav {
+      transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+    #top-nav.collapsed {
+      height: 4px;
+      transform: translateY(-2px);
+    }
+    #top-nav-content {
+      transition: opacity 0.2s ease-in-out, visibility 0.2s;
+    }
+    #top-nav.collapsed #top-nav-content {
+      opacity: 0;
+      visibility: hidden;
+    }
+    #main-layout-wrapper {
+      transition: padding-top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Side Nav transitions */
+    #side-nav {
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #side-nav.sidebar-collapsed {
+      width: 64px;
+    }
+    #side-nav.sidebar-collapsed .nav-text {
+      display: none;
+    }
+    #side-nav.sidebar-collapsed .logo-details {
+      display: none;
+    }
+    #side-nav.sidebar-collapsed .px-6 {
+      padding-left: 0;
+      padding-right: 0;
+      justify-content: center;
+      display: flex;
+    }
+    #side-nav.sidebar-collapsed nav .active-indicator {
+        border-radius: 4px;
+        margin-left: 12px;
+        margin-right: 12px;
+        padding-left: 0;
+        padding-right: 0;
+        justify-content: center;
+    }
+    
+    /* Main Content Area adjustment */
+    #main-content {
+      transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sidebar-collapsed + #main-content {
+      margin-left: 64px;
+    }
+
+    .nav-toggle-btn {
+      transition: transform 0.3s ease;
+    }
+    .collapsed .nav-toggle-btn {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden">
+<!-- Toggle Button (Floating) - Top Nav -->
+<button class="fixed top-[44px] left-1/2 -translate-x-1/2 z-[60] bg-primary text-white w-8 h-4 rounded-b-lg flex items-center justify-center hover:bg-secondary transition-all shadow-md group" id="nav-toggler" title="Toggle Navigation">
+<span class="material-symbols-outlined text-[16px] nav-toggle-btn">expand_less</span>
+</button>
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center h-[44px] px-container-padding-x w-full fixed top-0 z-50 bg-primary dark:bg-primary-container shadow-md" id="top-nav">
+<div class="flex justify-between items-center w-full h-full" id="top-nav-content">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 cursor-pointer active:opacity-80">
+<div class="w-7 h-7 bg-secondary-container rounded flex items-center justify-center font-bold text-white text-[14px]">IT</div>
+<span class="font-headline-lg text-headline-lg font-bold text-on-primary">IOI Enterprise Suite</span>
+</div>
+<div class="h-4 w-px bg-on-primary-container/30 mx-2"></div>
+<span class="font-label-md text-label-md text-on-primary-container uppercase tracking-widest">ITSSR · New Request</span>
+</div>
+<div class="flex items-center gap-6 h-full">
+<div class="hidden md:flex gap-4 h-full items-center">
+<span class="font-label-md text-label-md text-on-primary-container hover:bg-primary-container transition-colors px-3 py-1 rounded cursor-pointer">Dashboard</span>
+<span class="font-label-md text-label-md text-on-primary border-b-2 border-secondary-container h-full flex items-center px-3 cursor-pointer">Service Requests</span>
+<span class="font-label-md text-label-md text-on-primary-container hover:bg-primary-container transition-colors px-3 py-1 rounded cursor-pointer">Safety Approvals</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-primary text-[20px] cursor-pointer">location_on</span>
+<span class="material-symbols-outlined text-on-primary text-[20px] cursor-pointer">notifications</span>
+<div class="flex items-center gap-2 bg-on-primary/10 pl-2 pr-3 py-1 rounded-full border border-on-primary/5">
+<div class="w-5 h-5 bg-she-teal rounded-full flex items-center justify-center text-[10px] font-bold text-white">AA</div>
+<span class="text-[11px] text-on-primary font-medium">Ahmad Ali</span>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Layout -->
+<div class="flex h-screen pt-[44px]" id="main-layout-wrapper">
+<!-- SideNavBar (Collapsible) -->
+<aside class="fixed left-0 top-[44px] bottom-0 flex flex-col py-0 w-64 border-r border-border-subtle bg-slate dark:bg-tertiary z-40" id="side-nav">
+<!-- Sidebar Toggle Header -->
+<div class="h-[48px] flex items-center justify-end px-4 border-b border-mist/10">
+<button class="text-mist hover:text-white transition-colors" id="sidebar-toggle">
+<span class="material-symbols-outlined" id="sidebar-toggle-icon">menu_open</span>
+</button>
+</div>
+<div class="px-6 my-6 logo-details-container">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px]">factory</span>
+</div>
+<div class="logo-details">
+<div class="font-headline-sm text-headline-sm text-on-primary">IOI Oleochemical</div>
+<div class="font-label-sm text-[9px] text-on-primary-container uppercase tracking-tight">Operations Portal</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 text-mist hover:text-white px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all scale-98 active:scale-95 group">
+<span class="material-symbols-outlined text-[18px] group-hover:text-secondary-container flex-shrink-0">dashboard</span>
+<span class="font-label-md text-label-md nav-text">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 bg-ice text-secondary font-bold rounded-l-full ml-2 px-4 py-2 cursor-pointer transition-all active-indicator">
+<span class="material-symbols-outlined text-[18px] flex-shrink-0">assignment_turned_in</span>
+<span class="font-label-md text-label-md nav-text">Service Requests</span>
+</div>
+<div class="flex items-center gap-3 text-mist hover:text-white px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all scale-98 active:scale-95 group">
+<span class="material-symbols-outlined text-[18px] group-hover:text-secondary-container flex-shrink-0">security</span>
+<span class="font-label-md text-label-md nav-text">Safety Approvals</span>
+</div>
+<div class="flex items-center gap-3 text-mist hover:text-white px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all scale-98 active:scale-95 group">
+<span class="material-symbols-outlined text-[18px] group-hover:text-secondary-container flex-shrink-0">factory</span>
+<span class="font-label-md text-label-md nav-text">Asset Management</span>
+</div>
+<div class="flex items-center gap-3 text-mist hover:text-white px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all scale-98 active:scale-95 group">
+<span class="material-symbols-outlined text-[18px] group-hover:text-secondary-container flex-shrink-0">analytics</span>
+<span class="font-label-md text-label-md nav-text">Reports</span>
+</div>
+</nav>
+<div class="mt-auto pb-4 pt-4 border-t border-mist/10">
+<div class="flex items-center gap-3 text-mist hover:text-white px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all">
+<span class="material-symbols-outlined text-[18px] flex-shrink-0">help</span>
+<span class="font-label-md text-label-md nav-text">Help Center</span>
+</div>
+<div class="flex items-center gap-3 text-mist hover:text-white px-4 py-2 cursor-pointer hover:bg-primary-container/50 transition-all">
+<span class="material-symbols-outlined text-[18px] flex-shrink-0">logout</span>
+<span class="font-label-md text-label-md nav-text">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Pane -->
+<main class="ml-64 mr-[280px] flex-1 overflow-y-auto custom-scrollbar p-grid-gutter bg-background relative" id="main-content">
+<!-- Form Content Wrapper -->
+<div class="max-w-[1000px] mx-auto space-y-6 pb-24">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-4">
+<div>
+<h1 class="font-headline-lg text-[24px] text-primary tracking-tight">Create New IT Service Request</h1>
+<p class="text-slate/70 font-body-sm mt-1">Submit a new request for hardware or software support. (ITSSR v2.4)</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="px-3 py-1.5 bg-ice border border-secondary-container/30 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">info</span>
+<span class="text-secondary font-label-md">Draft Auto-saved: 14:22</span>
+</div>
+</div>
+</div>
+<form class="space-y-6">
+<!-- 01 · Requestor Details -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle pane-shadow overflow-hidden">
+<header class="bg-primary px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 bg-secondary-container rounded-full flex items-center justify-center font-bold text-[10px] text-white">01</div>
+<h2 class="font-headline-sm text-on-primary uppercase tracking-wider">Requestor Details</h2>
+</div>
+<span class="text-[10px] text-on-primary-container font-bold uppercase tracking-widest bg-white/10 px-2 py-0.5 rounded">Required Section</span>
+</header>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-grid-gutter">
+<div class="space-y-1.5">
+<label class="font-label-md text-slate flex items-center gap-1">Reported By <span class="text-danger">*</span></label>
+<div class="w-full bg-fog border border-border-subtle rounded px-3 py-2 text-primary font-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-slate/50">person</span>
+                  Ahmad Ali (ahmad.ali@ioigroup.com)
+                </div>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-slate flex items-center gap-1">Ext No <span class="text-danger">*</span></label>
+<input class="w-full border-border-subtle rounded px-3 py-2 focus:ring-2 focus:ring-secondary-container focus:border-secondary font-body-sm" placeholder="e.g. 4221" required="" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-slate flex items-center gap-1">Department <span class="text-danger">*</span></label>
+<select class="w-full border-border-subtle rounded px-3 py-2 bg-fog font-body-sm appearance-none cursor-pointer" required="">
+<option value="">— Select Department —</option>
+<option value="fin">Finance</option>
+<option value="hr">Human Resources</option>
+<option value="maint">Maintenance</option>
+<option value="it">Information Technology</option>
+</select>
+</div>
+<div class="space-y-1.5 relative">
+<label class="font-label-md text-slate">CC (optional)</label>
+<div class="relative">
+<input class="w-full border-border-subtle rounded pl-9 pr-3 py-2 focus:ring-2 focus:ring-secondary-container font-body-sm" placeholder="Search people…" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-slate/40">search</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 02 · Request Type -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle pane-shadow overflow-hidden">
+<header class="bg-primary px-6 py-3 flex items-center gap-3">
+<div class="w-6 h-6 bg-secondary-container rounded-full flex items-center justify-center font-bold text-[10px] text-white">02</div>
+<h2 class="font-headline-sm text-on-primary uppercase tracking-wider">Request Type</h2>
+</header>
+<div class="p-6 space-y-6">
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<label class="font-label-md text-slate">Service Type <span class="text-danger">*</span></label>
+<span class="text-[9px] font-bold bg-she-teal/10 text-she-teal px-2 py-0.5 rounded border border-she-teal/20 uppercase tracking-widest">Penang</span>
+</div>
+<div class="flex flex-wrap gap-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="hidden peer" name="service_type" type="radio"/>
+<div class="flex items-center gap-3 px-4 py-2 rounded-full border border-border-subtle bg-white peer-checked:bg-ice peer-checked:border-secondary transition-all">
+<div class="w-4 h-4 rounded-full border-2 border-slate group-hover:border-secondary peer-checked:bg-secondary peer-checked:border-secondary flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+</div>
+<span class="font-label-md uppercase">SOFTWARE / APPLICATION</span>
+</div>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="hidden peer" name="service_type" type="radio"/>
+<div class="flex items-center gap-3 px-4 py-2 rounded-full border border-border-subtle bg-white peer-checked:bg-ice peer-checked:border-secondary transition-all">
+<div class="w-4 h-4 rounded-full border-2 border-slate group-hover:border-secondary peer-checked:bg-secondary peer-checked:border-secondary flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+</div>
+<span class="font-label-md uppercase">HARDWARE</span>
+</div>
+</label>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-grid-gutter">
+<div class="space-y-1.5">
+<label class="font-label-md text-slate">Application <span class="text-danger">*</span></label>
+<div class="w-full bg-fog border border-border-subtle rounded px-3 py-2 text-primary font-body-sm font-semibold">
+                    SAP S4/HANA
+                  </div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center gap-2">
+<label class="font-label-md text-slate">SAP Module <span class="text-danger">*</span></label>
+<span class="text-[9px] font-bold bg-amber-l text-warning px-2 py-0.5 rounded border border-warning/20 uppercase">SAP ONLY</span>
+</div>
+<select class="w-full border-border-subtle rounded px-3 py-2 bg-white font-body-sm focus:ring-2 focus:ring-secondary-container" required="">
+<option value="">— Select Module —</option>
+<option value="mm">MM - Purchasing</option>
+<option value="sd">SD - Sales &amp; Distribution</option>
+<option value="fi">FI - Financial Accounting</option>
+<option value="pp">PP - Production Planning</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- 03 · Problem Description -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle pane-shadow overflow-hidden">
+<header class="bg-primary px-6 py-3 flex items-center gap-3">
+<div class="w-6 h-6 bg-secondary-container rounded-full flex items-center justify-center font-bold text-[10px] text-white">03</div>
+<h2 class="font-headline-sm text-on-primary uppercase tracking-wider">Problem Description</h2>
+</header>
+<div class="p-6 space-y-6">
+<div class="space-y-1.5">
+<label class="font-label-md text-slate">Problem Description <span class="text-danger">*</span></label>
+<textarea class="w-full border-border-subtle rounded px-4 py-3 focus:ring-2 focus:ring-secondary-container focus:border-secondary font-body-sm transition-all shadow-inner" placeholder="Describe the issue you are experiencing in detail..." required="" rows="4"></textarea>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-slate">Attachment (optional)</label>
+<div class="border-2 border-dashed border-border-subtle rounded-xl p-10 bg-fog/50 flex flex-col items-center justify-center gap-3 group hover:border-secondary-container transition-colors cursor-pointer">
+<div class="w-12 h-12 bg-white rounded-full pane-shadow flex items-center justify-center text-secondary transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-[24px]">cloud_upload</span>
+</div>
+<div class="text-center">
+<p class="font-headline-sm text-slate">Drag files here to upload</p>
+<p class="text-slate/60 font-body-sm mt-0.5">Maximum file size: 10MB. Formats: JPG, PNG, PDF, DOCX</p>
+</div>
+<button class="mt-2 px-6 py-1.5 bg-secondary text-white font-label-md rounded-full hover:bg-primary-container transition-all" type="button">Browse Files</button>
+</div>
+</div>
+</div>
+</section>
+</form>
+</div>
+<!-- Action Bar -->
+<div class="fixed bottom-0 right-[280px] left-64 bg-white border-t border-border-subtle p-4 z-40 flex items-center justify-between pane-shadow" id="action-bar">
+<div class="flex items-center gap-6 pl-container-padding-x">
+<div class="flex flex-col">
+<span class="text-micro text-slate/50 uppercase tracking-widest font-bold">Current Status</span>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></div>
+<span class="font-label-md text-secondary uppercase">Drafting New SSR</span>
+</div>
+</div>
+<div class="h-8 w-px bg-border-subtle"></div>
+<div class="flex flex-col">
+<span class="text-micro text-slate/50 uppercase tracking-widest font-bold">Estimated TAT</span>
+<span class="font-label-md text-primary">2-4 Business Hours</span>
+</div>
+</div>
+<div class="flex items-center gap-3 pr-container-padding-x">
+<button class="px-6 py-2 rounded-lg border border-border-subtle text-slate font-headline-sm hover:bg-mist transition-all active:scale-95">Cancel</button>
+<button class="px-6 py-2 rounded-lg border border-secondary-container text-secondary font-headline-sm hover:bg-ice transition-all active:scale-95">Save Draft</button>
+<button class="px-8 py-2 rounded-lg bg-secondary text-white font-headline-sm hover:bg-primary-container transition-all pane-shadow active:scale-95 flex items-center gap-2">
+            Submit Request
+            <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Workflow Panel (Right Sidebar) -->
+<aside class="fixed right-0 top-[44px] bottom-0 w-[280px] bg-white border-l border-border-subtle z-40 flex flex-col">
+<header class="p-6 border-b border-border-subtle bg-fog/30">
+<h3 class="font-headline-sm text-primary uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">account_tree</span>
+          Workflow Timeline
+        </h3>
+<p class="text-[11px] text-slate/60 mt-1">Approval routing for ITSSR requests</p>
+</header>
+<div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+<div class="relative">
+<!-- Timeline Line -->
+<div class="absolute left-3.5 top-0 bottom-0 w-0.5 bg-mist"></div>
+<div class="space-y-8 relative">
+<!-- Step 1: Active -->
+<div class="flex gap-4">
+<div class="relative z-10 w-7 h-7 rounded-full bg-secondary flex items-center justify-center border-4 border-white shadow-sm">
+<span class="material-symbols-outlined text-white text-[14px]">edit</span>
+</div>
+<div class="flex-1 pt-1">
+<h4 class="font-headline-sm text-secondary text-[13px]">Request Initiation</h4>
+<p class="text-[11px] text-slate/70 font-medium">Drafting (Ahmad Ali)</p>
+<div class="mt-2 px-2 py-1 bg-ice rounded text-[10px] text-secondary font-bold inline-block uppercase tracking-tight">Current Stage</div>
+</div>
+</div>
+<!-- Step 2: Pending -->
+<div class="flex gap-4">
+<div class="relative z-10 w-7 h-7 rounded-full bg-white flex items-center justify-center border-2 border-mist">
+<div class="w-1.5 h-1.5 rounded-full bg-mist"></div>
+</div>
+<div class="flex-1 pt-1 opacity-60">
+<h4 class="font-headline-sm text-slate text-[13px]">Department Approval</h4>
+<p class="text-[11px] text-slate/70 font-medium">Dept. Head / Manager</p>
+</div>
+</div>
+<!-- Step 3: Pending -->
+<div class="flex gap-4">
+<div class="relative z-10 w-7 h-7 rounded-full bg-white flex items-center justify-center border-2 border-mist">
+<div class="w-1.5 h-1.5 rounded-full bg-mist"></div>
+</div>
+<div class="flex-1 pt-1 opacity-60">
+<h4 class="font-headline-sm text-slate text-[13px]">IT Review</h4>
+<p class="text-[11px] text-slate/70 font-medium">IT Support Team (L1)</p>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="flex gap-4">
+<div class="relative z-10 w-7 h-7 rounded-full bg-white flex items-center justify-center border-2 border-mist">
+<div class="w-1.5 h-1.5 rounded-full bg-mist"></div>
+</div>
+<div class="flex-1 pt-1 opacity-60">
+<h4 class="font-headline-sm text-slate text-[13px]">Technical Execution</h4>
+<p class="text-[11px] text-slate/70 font-medium">Assigned Engineer</p>
+</div>
+</div>
+<!-- Step 5: Final -->
+<div class="flex gap-4">
+<div class="relative z-10 w-7 h-7 rounded-full bg-white flex items-center justify-center border-2 border-mist">
+<span class="material-symbols-outlined text-mist text-[14px]">check_circle</span>
+</div>
+<div class="flex-1 pt-1 opacity-40">
+<h4 class="font-headline-sm text-slate text-[13px]">Completion</h4>
+<p class="text-[11px] text-slate/70 font-medium">User Validation</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 border-t border-border-subtle bg-fog/20">
+<div class="bg-white p-3 rounded-lg border border-border-subtle">
+<h4 class="text-micro uppercase font-bold text-slate/50 tracking-widest mb-2">Pro-Tip</h4>
+<p class="text-[11px] text-slate/80 leading-relaxed italic">"Complete all required fields marked with * to expedite the approval process by up to 30%."</p>
+</div>
+</div>
+</aside>
+</div>
+<!-- Decorative Background Layer -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-5">
+<div class="w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, #37474F 1px, transparent 0); background-size: 24px 24px;"></div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Top Navigation Toggle Logic
+      const navToggler = document.getElementById('nav-toggler');
+      const topNav = document.getElementById('top-nav');
+      const mainWrapper = document.getElementById('main-layout-wrapper');
+      const sideNav = document.getElementById('side-nav');
+      const rightPanel = document.querySelector('aside.right-0');
+      let isTopNavCollapsed = false;
+
+      navToggler.addEventListener('click', () => {
+        isTopNavCollapsed = !isTopNavCollapsed;
+        if (isTopNavCollapsed) {
+          topNav.classList.add('collapsed');
+          mainWrapper.style.paddingTop = '4px';
+          sideNav.style.top = '4px';
+          rightPanel.style.top = '4px';
+          navToggler.style.top = '4px';
+          navToggler.querySelector('.nav-toggle-btn').innerHTML = 'expand_more';
+        } else {
+          topNav.classList.remove('collapsed');
+          mainWrapper.style.paddingTop = '44px';
+          sideNav.style.top = '44px';
+          rightPanel.style.top = '44px';
+          navToggler.style.top = '44px';
+          navToggler.querySelector('.nav-toggle-btn').innerHTML = 'expand_less';
+        }
+      });
+
+      // Left Sidebar Toggle Logic
+      const sidebarToggle = document.getElementById('sidebar-toggle');
+      const sidebarToggleIcon = document.getElementById('sidebar-toggle-icon');
+      const mainContent = document.getElementById('main-content');
+      const actionBar = document.getElementById('action-bar');
+      let isSidebarCollapsed = false;
+
+      sidebarToggle.addEventListener('click', () => {
+        isSidebarCollapsed = !isSidebarCollapsed;
+        if (isSidebarCollapsed) {
+          sideNav.classList.add('sidebar-collapsed');
+          mainContent.style.marginLeft = '64px';
+          actionBar.style.left = '64px';
+          sidebarToggleIcon.innerHTML = 'menu';
+          sidebarToggle.parentElement.style.justifyContent = 'center';
+        } else {
+          sideNav.classList.remove('sidebar-collapsed');
+          mainContent.style.marginLeft = '256px';
+          actionBar.style.left = '256px';
+          sidebarToggleIcon.innerHTML = 'menu_open';
+          sidebarToggle.parentElement.style.justifyContent = 'flex-end';
+        }
+      });
+
+      // Form interaction effects
+      const inputs = document.querySelectorAll('input, select, textarea');
+      inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+          input.parentElement.querySelector('label')?.classList.add('text-secondary');
+        });
+        input.addEventListener('blur', () => {
+          input.parentElement.querySelector('label')?.classList.remove('text-secondary');
+        });
+      });
+
+      // Submit Button Mock Feedback
+      const submitBtn = document.querySelector('button.bg-secondary');
+      submitBtn.addEventListener('click', (e) => {
+        if(submitBtn.innerText.includes('Submit')) {
+            e.preventDefault();
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = `
+              <span class="material-symbols-outlined animate-spin text-[18px]">sync</span>
+              Processing...
+            `;
+            setTimeout(() => {
+              submitBtn.innerHTML = `
+                <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                Submitted
+              `;
+              submitBtn.classList.replace('bg-secondary', 'bg-success');
+              
+              // Transition the workflow timeline if mock-up
+              const currentBadge = document.querySelector('.bg-ice.text-secondary');
+              if(currentBadge) {
+                  currentBadge.innerText = 'Completed';
+                  currentBadge.classList.replace('bg-ice', 'bg-success/10');
+                  currentBadge.classList.replace('text-secondary', 'text-success');
+              }
+            }, 1500);
+        }
+      });
+    });
+  </script>
+</body></html>

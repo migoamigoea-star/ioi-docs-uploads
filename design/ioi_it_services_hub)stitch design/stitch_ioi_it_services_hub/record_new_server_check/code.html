@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Record New Server Check - ServerCheck Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#faf8ff",
+                        "secondary-container": "#316bf3",
+                        "on-background": "#131b2e",
+                        "surface-tint": "#2a6b2c",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#dae3f0",
+                        "tertiary-container": "#49535d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#00174b",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c0c9bb",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-tertiary-fixed": "#131d25",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#323c45",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "on-primary-fixed": "#002203",
+                        "primary-fixed-dim": "#91d78a",
+                        "background": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "surface-container": "#eaedff",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "inverse-surface": "#283044",
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-container-high": "#e2e7ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#90d689",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "on-surface": "#131b2e",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary": "#0051d5",
+                        "on-tertiary-container": "#bcc6d2",
+                        "surface-variant": "#dae2fd",
+                        "primary": "#00450d",
+                        "outline": "#717a6d",
+                        "primary-fixed": "#acf4a4",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1b5e20",
+                        "inverse-primary": "#91d78a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "column_count": "12",
+                        "margin": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .step-active { @apply text-primary font-bold border-primary; }
+        .step-inactive { @apply text-on-surface-variant border-outline-variant; }
+        
+        /* High density form styling */
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px theme('colors.secondary');
+            border-color: theme('colors.secondary');
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Sidebar Navigation (Mandatory from JSON) -->
+<aside class="fixed left-0 top-0 h-full w-[240px] border-r border-outline-variant bg-surface flex flex-col py-lg z-50">
+<div class="px-md mb-xl">
+<h1 class="font-display text-display font-bold text-primary">IT Hub</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Enterprise Operations</p>
+</div>
+<nav class="flex-1 space-y-xs">
+<!-- Mapping Active State: 'Daily Checks' active for this task -->
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm border-l-4 border-primary bg-surface-container-high text-primary font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="event_repeat" style="font-variation-settings: 'FILL' 1;">event_repeat</span>
+<span class="font-label-md text-label-md">Daily Checks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_view_week">calendar_view_week</span>
+<span class="font-label-md text-label-md">Weekly Checks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Monthly Checks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<div class="mt-auto px-md pt-lg border-t border-outline-variant space-y-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Top App Bar (Mandatory from JSON) -->
+<header class="fixed top-0 right-0 h-16 bg-surface flex justify-between items-center px-gutter ml-[240px] w-[calc(100%-240px)] border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-md">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">ServerCheck Enterprise</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-full pl-xl pr-md py-xs text-body-sm w-64 focus:ring-2 focus:ring-secondary focus:border-transparent" placeholder="Global search..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs hover:bg-surface-container-low rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs hover:bg-surface-container-low rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+<div class="flex items-center gap-sm ml-sm cursor-pointer hover:bg-surface-container-low p-xs rounded-lg transition-all">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of an IT systems administrator in a modern office environment, lit with soft daylight. The aesthetic is clean, sharp, and corporate, featuring a palette of cool blues and greys. The administrator is looking directly at the camera with a confident yet approachable expression, representing enterprise-level expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoqeemms526BnVSIoNcOyZH6JubLhHCiHiCNMBksxnt_g_FCDJrC_z6W_cYW8AU02meNJQC13QDXG_r1ziznpqN6VwI2D0UrPnAVIAfdSrnnMHhXsKH25rB5xlt0tte3MVusyjuVHP9jUw4lJilXOTqRWLtzF6RpVhIwFU9rYr_fR3NCdzTmvNV_DypyrC8GkTkoA_eUh-igZW5Dh0m5cPHfpI32Rm3mQFmEioO0juJh2CJBAvbATiH9A7sc3HYAxV1TRq-DQ0y_re"/>
+</div>
+<span class="font-label-md text-label-md hidden lg:block">IT Administrator</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[240px] mt-16 p-lg bg-surface min-h-[calc(100vh-64px)]">
+<div class="max-w-5xl mx-auto">
+<!-- Header Section -->
+<div class="flex items-center justify-between mb-lg">
+<div>
+<nav class="flex gap-xs text-on-surface-variant font-label-md mb-xs">
+<a class="hover:text-primary transition-colors" href="#">Operations</a>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="#">Server Maintenance</a>
+<span>/</span>
+<span class="text-on-surface">New Log</span>
+</nav>
+<h2 class="font-display text-display text-on-surface">Record New Server Check</h2>
+</div>
+<div class="flex gap-md">
+<button class="px-md py-sm border border-outline text-on-surface hover:bg-surface-container transition-colors rounded-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+<span class="font-label-md">Discard</span>
+</button>
+<button class="px-md py-sm bg-primary text-on-primary hover:opacity-90 transition-all rounded-lg flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+<span class="font-label-md">Save Draft</span>
+</button>
+</div>
+</div>
+<!-- Progress Stepper -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant p-md mb-lg shadow-sm">
+<div class="flex justify-between relative px-xl">
+<div class="absolute top-1/2 left-xl right-xl h-0.5 bg-outline-variant -translate-y-1/2 z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center gap-xs bg-surface-container-low px-sm">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">1</div>
+<span class="font-label-bold text-primary">Server Info</span>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center gap-xs bg-surface-container-low px-sm">
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-surface text-primary flex items-center justify-center font-bold text-sm">2</div>
+<span class="font-label-bold text-primary">Health Checks</span>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center gap-xs bg-surface-container-low px-sm">
+<div class="w-8 h-8 rounded-full border-2 border-outline-variant bg-surface text-on-surface-variant flex items-center justify-center font-bold text-sm">3</div>
+<span class="font-label-bold text-on-surface-variant">Incident Log</span>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center gap-xs bg-surface-container-low px-sm">
+<div class="w-8 h-8 rounded-full border-2 border-outline-variant bg-surface text-on-surface-variant flex items-center justify-center font-bold text-sm">4</div>
+<span class="font-label-bold text-on-surface-variant">Signature</span>
+</div>
+</div>
+</div>
+<!-- Form Content -->
+<form class="space-y-lg">
+<!-- Section 1: Server Info -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container-high px-lg py-md border-b border-outline-variant flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="dns">dns</span>
+<h3 class="font-headline-md text-headline-md">Section 1: Server Information</h3>
+</div>
+<div class="p-lg grid grid-cols-12 gap-lg">
+<div class="col-span-12 md:col-span-4">
+<label class="block font-label-bold text-on-surface-variant mb-xs">Target Server*</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg p-sm text-body-md focus:ring-2 focus:ring-secondary appearance-none">
+<option>SRV-PROD-SQL-01</option>
+<option>SRV-PROD-APP-04</option>
+<option>SRV-STAGING-01</option>
+</select>
+</div>
+<div class="col-span-12 md:col-span-4">
+<label class="block font-label-bold text-on-surface-variant mb-xs">Site Location</label>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-sm text-on-surface-variant font-body-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span>Data Center North - Rack 14B</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4">
+<label class="block font-label-bold text-on-surface-variant mb-xs">IP Address</label>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-sm text-on-surface-variant font-code flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="lan">lan</span>
+<span>10.0.12.144</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Health Checks -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container-high px-lg py-md border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="fact_check">fact_check</span>
+<h3 class="font-headline-md text-headline-md">Section 2: System Health Checks</h3>
+</div>
+<span class="text-on-surface-variant font-label-md">All metrics must be verified</span>
+</div>
+<div class="p-lg">
+<table class="w-full border-collapse">
+<thead>
+<tr class="text-left border-b border-outline-variant">
+<th class="pb-sm font-label-bold text-on-surface-variant">Check Item</th>
+<th class="pb-sm font-label-bold text-on-surface-variant text-center">Status</th>
+<th class="pb-sm font-label-bold text-on-surface-variant">Current Reading / Observation</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-md font-body-md">CPU Usage (%)</td>
+<td class="py-md text-center">
+<input checked="" class="w-5 h-5 text-primary rounded border-outline-variant focus:ring-primary-container" type="checkbox"/>
+</td>
+<td class="py-md">
+<input class="w-full bg-transparent border-b border-dashed border-outline hover:border-solid p-xs focus:ring-0 focus:border-secondary transition-all" placeholder="e.g. 14%" type="text"/>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-bright">
+<td class="py-md font-body-md">Memory Utilization</td>
+<td class="py-md text-center">
+<input checked="" class="w-5 h-5 text-primary rounded border-outline-variant" type="checkbox"/>
+</td>
+<td class="py-md">
+<input class="w-full bg-transparent border-b border-dashed border-outline hover:border-solid p-xs focus:ring-0 transition-all" placeholder="e.g. 32/64 GB" type="text"/>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-md font-body-md">Available Disk Space</td>
+<td class="py-md text-center">
+<input class="w-5 h-5 text-primary rounded border-outline-variant" type="checkbox"/>
+</td>
+<td class="py-md">
+<input class="w-full bg-transparent border-b border-dashed border-outline hover:border-solid p-xs focus:ring-0 transition-all" placeholder="Enter drive statistics..." type="text"/>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-bright">
+<td class="py-md font-body-md">Backup Success State</td>
+<td class="py-md text-center">
+<input checked="" class="w-5 h-5 text-primary rounded border-outline-variant" type="checkbox"/>
+</td>
+<td class="py-md text-on-surface-variant font-body-sm italic">Last verified: 04:00 AM</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-md font-body-md">Ambient Temperature (°C)</td>
+<td class="py-md text-center">
+<input checked="" class="w-5 h-5 text-primary rounded border-outline-variant" type="checkbox"/>
+</td>
+<td class="py-md">
+<input class="w-24 bg-transparent border-b border-dashed border-outline hover:border-solid p-xs focus:ring-0 transition-all" type="number" value="21"/>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-bright">
+<td class="py-md font-body-md">Physical Security Check</td>
+<td class="py-md text-center">
+<input class="w-5 h-5 text-primary rounded border-outline-variant" type="checkbox"/>
+</td>
+<td class="py-md text-on-surface-variant font-body-sm">Cables secured, chassis locked</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Section 3: Incident Log -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container-high px-lg py-md border-b border-outline-variant flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="report_problem">report_problem</span>
+<h3 class="font-headline-md text-headline-md">Section 3: Incident &amp; Anomaly Log</h3>
+</div>
+<div class="p-lg space-y-lg">
+<div class="flex items-center gap-xl p-md bg-error-container/30 border border-error/20 rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="info">info</span>
+<p class="font-body-md text-on-error-container flex-1">Use this section only if hardware anomalies, noise, or warning LEDs were observed during the physical check.</p>
+</div>
+<div class="grid grid-cols-12 gap-lg">
+<div class="col-span-12 lg:col-span-4">
+<label class="block font-label-bold text-on-surface-variant mb-xs">Incident Priority</label>
+<div class="space-y-sm">
+<label class="flex items-center gap-md p-sm border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-all">
+<input class="text-secondary focus:ring-secondary" name="priority" type="radio"/>
+<span class="flex-1 font-label-md">Normal (General Note)</span>
+<span class="w-3 h-3 rounded-full bg-on-tertiary-container"></span>
+</label>
+<label class="flex items-center gap-md p-sm border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-all">
+<input class="text-secondary focus:ring-secondary" name="priority" type="radio"/>
+<span class="flex-1 font-label-md">Medium (Needs Monitoring)</span>
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+</label>
+<label class="flex items-center gap-md p-sm border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container transition-all">
+<input class="text-secondary focus:ring-secondary" name="priority" type="radio"/>
+<span class="flex-1 font-label-md">Critical (Immediate Action)</span>
+<span class="w-3 h-3 rounded-full bg-error"></span>
+</label>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-8">
+<label class="block font-label-bold text-on-surface-variant mb-xs">Incident Description</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg p-md text-body-md focus:ring-2 focus:ring-secondary" placeholder="Describe the issue in detail, including error codes, LED patterns, or unusual acoustic signatures..." rows="6"></textarea>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Signature / Approval -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container-high px-lg py-md border-b border-outline-variant flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="draw">draw</span>
+<h3 class="font-headline-md text-headline-md">Section 4: Verification &amp; Sign-off</h3>
+</div>
+<div class="p-lg grid grid-cols-12 gap-lg">
+<div class="col-span-12 md:col-span-6">
+<label class="block font-label-bold text-on-surface-variant mb-xs">Technician Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm text-body-md font-semibold text-on-surface" readonly="" type="text" value="IT Administrator (Current Session)"/>
+</div>
+<div class="col-span-12 md:col-span-3">
+<label class="block font-label-bold text-on-surface-variant mb-xs">Date</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg p-sm text-body-md" type="date"/>
+</div>
+<div class="col-span-12 md:col-span-3">
+<label class="block font-label-bold text-on-surface-variant mb-xs">Check Time</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg p-sm text-body-md" type="time"/>
+</div>
+<div class="col-span-12">
+<div class="p-lg border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center gap-md bg-surface-bright">
+<span class="material-symbols-outlined text-[48px] text-outline-variant" data-icon="cloud_upload">cloud_upload</span>
+<div class="text-center">
+<p class="font-headline-md text-on-surface">Digital Signature Pad</p>
+<p class="font-body-sm text-on-surface-variant">Draw signature here or click to upload verified identity token</p>
+</div>
+<div class="w-full h-32 bg-white rounded border border-outline-variant relative overflow-hidden">
+<!-- Canvas Placeholder -->
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-outline-variant italic font-body-sm">Click to activate biometric signature capture</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final Action Buttons -->
+<div class="flex items-center justify-end gap-md pb-xl">
+<button class="px-xl py-md border border-outline text-on-surface hover:bg-surface-container transition-all rounded-lg font-bold" type="button">
+                        Preview Log PDF
+                    </button>
+<button class="px-xl py-md bg-primary text-on-primary hover:bg-primary-container transition-all rounded-lg font-bold shadow-lg flex items-center gap-md" type="submit">
+<span>Finalize &amp; Submit Check</span>
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<!-- Floating Action Feedback (Subtle interaction) -->
+<div class="fixed bottom-lg right-lg transform translate-y-24 opacity-0 transition-all duration-300 bg-inverse-surface text-inverse-on-surface px-lg py-md rounded-full shadow-xl flex items-center gap-md z-[100]" id="save-notification">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="check_circle">check_circle</span>
+<span class="font-label-bold">Log saved to drafts successfully</span>
+</div>
+<script>
+        // Micro-interaction for draft saving
+        const saveBtn = document.querySelectorAll('button').forEach(btn => {
+            if (btn.innerText.includes('Save Draft')) {
+                btn.onclick = (e) => {
+                    e.preventDefault();
+                    const notify = document.getElementById('save-notification');
+                    notify.classList.remove('translate-y-24', 'opacity-0');
+                    setTimeout(() => {
+                        notify.classList.add('translate-y-24', 'opacity-0');
+                    }, 3000);
+                }
+            }
+        });
+
+        // Current Date/Time Initializer
+        window.onload = () => {
+            const today = new Date().toISOString().split('T')[0];
+            const now = new Date().toTimeString().split(' ')[0].substring(0, 5);
+            const dateInput = document.querySelector('input[type="date"]');
+            const timeInput = document.querySelector('input[type="time"]');
+            if(dateInput) dateInput.value = today;
+            if(timeInput) timeInput.value = now;
+        }
+    </script>
+</body></html>

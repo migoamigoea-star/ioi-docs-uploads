@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Industrial Ops Portal - Document Viewer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#a2c9ff",
+                    "inverse-on-surface": "#19343e",
+                    "secondary-fixed-dim": "#a2c9ff",
+                    "error-container": "#93000a",
+                    "on-error": "#690005",
+                    "secondary-container": "#3394f1",
+                    "on-tertiary-container": "#3ba1ad",
+                    "background": "#00161e",
+                    "on-secondary": "#00315b",
+                    "on-primary-container": "#7b95bc",
+                    "surface-container-lowest": "#001017",
+                    "surface-bright": "#233d47",
+                    "on-error-container": "#ffdad6",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#92f1fe",
+                    "inverse-surface": "#cbe7f5",
+                    "on-surface-variant": "#c4c6cf",
+                    "on-surface": "#cbe7f5",
+                    "surface-variant": "#1e3843",
+                    "on-tertiary": "#00363c",
+                    "surface-container-low": "#021f29",
+                    "primary-fixed": "#d3e3ff",
+                    "on-tertiary-fixed-variant": "#004f56",
+                    "on-primary-fixed": "#001c39",
+                    "inverse-primary": "#466083",
+                    "on-primary": "#143152",
+                    "primary-container": "#0f2d4e",
+                    "outline-variant": "#43474e",
+                    "tertiary-container": "#003237",
+                    "primary": "#aec8f1",
+                    "outline": "#8d9199",
+                    "surface-dim": "#00161e",
+                    "on-secondary-fixed": "#001c38",
+                    "on-secondary-fixed-variant": "#004881",
+                    "tertiary-fixed-dim": "#75d5e2",
+                    "surface": "#00161e",
+                    "surface-container": "#05232d",
+                    "on-primary-fixed-variant": "#2d486a",
+                    "surface-container-high": "#122d38",
+                    "on-background": "#cbe7f5",
+                    "tertiary": "#75d5e2",
+                    "surface-container-highest": "#1e3843",
+                    "on-tertiary-fixed": "#001f23",
+                    "surface-tint": "#aec8f1",
+                    "secondary-fixed": "#d3e4ff",
+                    "primary-fixed-dim": "#aec8f1",
+                    "on-secondary-container": "#002b50"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "grid-gutter": "28px",
+                    "field-column-gap": "10px",
+                    "section-gap": "24px",
+                    "field-row-gap": "12px",
+                    "container-padding-y": "28px",
+                    "base": "4px",
+                    "container-padding-x": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Open Sans"],
+                    "headline-lg": ["Open Sans"],
+                    "label-md": ["Open Sans"],
+                    "label-sm": ["Open Sans"],
+                    "micro": ["Open Sans"],
+                    "headline-sm": ["Open Sans"],
+                    "body-md": ["Open Sans"],
+                    "body-sm": ["Open Sans"],
+                    "code-id": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "label-md": ["11px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "micro": ["9px", {"lineHeight": "12px", "fontWeight": "700"}],
+                    "headline-sm": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "body-md": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "600"}],
+                    "code-id": ["11px", {"lineHeight": "16px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #00161e;
+            color: #cbe7f5;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #021f29;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #43474e;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #8d9199;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="h-11 fixed top-0 w-full z-50 flex items-center justify-between px-container-padding-x max-w-[1400px] mx-auto bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary tracking-tight">Industrial Ops Portal</span>
+<nav class="hidden md:flex gap-6 items-center h-full">
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors cursor-pointer active:opacity-80" href="#">Dashboard</a>
+<a class="font-headline-sm text-headline-sm text-primary font-bold border-b-2 border-primary pb-1 transition-colors cursor-pointer active:opacity-80" href="#">Assets</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors cursor-pointer active:opacity-80" href="#">Logistics</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors cursor-pointer active:opacity-80" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors">settings</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors">help</button>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-lg font-headline-sm text-headline-sm hover:opacity-90 transition-all">Upload</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-primary-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Close up professional corporate headshot of a technical consultant with short dark hair, wearing a navy blue blazer over a light grey shirt, against a neutral studio background, lit with soft professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC-dpJZyMc5Y1aUs4TFNsvDLmYbD01mnPqrVn2ZvKrLHuwxwyJArMsxnJnJuR319gUV5oPe3jAHOMiV8yZdZuJfukocmvSuunANaXe4NaJstv-pvGGL9jRTYaTh-FDGRPRw38g_-i4y1GhuVnV021CxtY4mYR28LXWFC2kTTPM_U2kPB-30lphz4P7rz4twKgUmFjq4G6NyRo55dgUjD9jquw9LQDXPClEJVgXD9eKSBnuM7c82iYPAiekME23e1CuKN9kRp3WkS8"/>
+</div>
+</div>
+</header>
+<!-- App Shell Content -->
+<div class="flex pt-11 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-11 h-[calc(100vh-44px)] flex flex-col p-4 gap-2 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant w-64">
+<div class="flex items-center gap-3 mb-6 px-2">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">architecture</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface block">Project Alpha Docs</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Operational Site B</span>
+</div>
+</div>
+<button class="w-full py-2.5 mb-4 bg-primary-container text-primary rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-all font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined">add</span>
+                New Document
+            </button>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container dark:bg-primary-container text-primary dark:text-primary rounded-lg font-label-md text-label-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">description</span>
+                    Documents
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">history</span>
+                    Version History
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">info</span>
+                    Metadata
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">assignment</span>
+                    Related Tasks
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">lock</span>
+                    Permissions
+                </a>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">terminal</span>
+                    Logs
+                </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col bg-background">
+<!-- Breadcrumbs Header -->
+<div class="px-container-padding-x py-3 border-b border-outline-variant bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary transition-colors" href="#">Tickets</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">SSR 2026/06/0052</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Attachments</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-bold">hardware_spec.pdf</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2 py-0.5 bg-success-green/10 text-[#4caf50] border border-[#4caf50]/30 rounded text-micro font-bold uppercase tracking-wider">Approved</span>
+<span class="text-on-surface-variant font-code-id text-code-id">DOC-ID: HWS-2026-X</span>
+</div>
+</div>
+<!-- Content Area: Two-Pane Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- PDF Preview Pane -->
+<div class="flex-1 flex flex-col bg-surface-container-lowest relative p-grid-gutter">
+<!-- PDF Toolbar -->
+<div class="absolute top-8 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-surface-variant/90 backdrop-blur-md px-4 py-2 rounded-full border border-outline-variant shadow-lg z-10">
+<div class="flex items-center gap-1 border-r border-outline-variant pr-2 mr-1">
+<button class="material-symbols-outlined p-1.5 hover:bg-primary-container hover:text-primary rounded-lg transition-all">zoom_out</button>
+<span class="text-label-md font-bold w-12 text-center">100%</span>
+<button class="material-symbols-outlined p-1.5 hover:bg-primary-container hover:text-primary rounded-lg transition-all">zoom_in</button>
+</div>
+<div class="flex items-center gap-1 border-r border-outline-variant pr-2 mr-1">
+<button class="material-symbols-outlined p-1.5 hover:bg-primary-container hover:text-primary rounded-lg transition-all">chevron_left</button>
+<span class="text-label-md font-bold px-2">Page 1 of 4</span>
+<button class="material-symbols-outlined p-1.5 hover:bg-primary-container hover:text-primary rounded-lg transition-all">chevron_right</button>
+</div>
+<button class="material-symbols-outlined p-1.5 hover:bg-primary-container hover:text-primary rounded-lg transition-all" title="Rotate">rotate_right</button>
+<button class="flex items-center gap-2 ml-2 bg-primary text-on-primary px-3 py-1.5 rounded-full font-headline-sm text-headline-sm hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Download
+                        </button>
+</div>
+<!-- PDF Viewer Frame -->
+<div class="flex-1 bg-surface-container-low rounded-xl border border-outline-variant overflow-auto custom-scrollbar shadow-inner flex justify-center p-8">
+<div class="w-[800px] min-h-[1100px] bg-white shadow-2xl relative p-16">
+<!-- Simulated PDF Content -->
+<div class="border-b-4 border-[#0F2D4E] pb-6 mb-12 flex justify-between items-start">
+<div>
+<h1 class="text-[#0F2D4E] font-bold text-3xl mb-1 uppercase tracking-tighter">Hardware Specification</h1>
+<p class="text-slate-500 font-semibold tracking-widest text-xs uppercase">Enterprise Grade Industrial Printing Solutions</p>
+</div>
+<div class="bg-[#0F2D4E] text-white p-3 font-mono text-sm">
+                                    REF: HWS-2026-X
+                                </div>
+</div>
+<div class="space-y-8 text-slate-800">
+<section>
+<h2 class="text-[#1E88E5] font-bold text-lg mb-4 border-l-4 border-[#1E88E5] pl-3">1.0 Executive Summary</h2>
+<p class="text-sm leading-relaxed text-slate-600">
+                                        This document outlines the detailed hardware architecture and operational parameters for the industrial-grade printer units deployed at Operational Site B. The following specifications ensure compliance with Safety, Health, and Environment (SHE) standards while maximizing uptime in high-output environments.
+                                    </p>
+</section>
+<div class="grid grid-cols-2 gap-8 py-6 border-y border-slate-100">
+<div>
+<h3 class="text-xs font-bold text-slate-400 uppercase mb-2">Technical Core</h3>
+<ul class="text-sm space-y-2">
+<li class="flex justify-between border-b border-slate-50 pb-1"><span>Processor</span><span class="font-bold">Octa-Core 3.2GHz</span></li>
+<li class="flex justify-between border-b border-slate-50 pb-1"><span>RAM</span><span class="font-bold">64GB ECC LPDDR5</span></li>
+<li class="flex justify-between border-b border-slate-50 pb-1"><span>Storage</span><span class="font-bold">2TB NVMe Gen4</span></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xs font-bold text-slate-400 uppercase mb-2">Interface &amp; Connectivity</h3>
+<ul class="text-sm space-y-2">
+<li class="flex justify-between border-b border-slate-50 pb-1"><span>Network</span><span class="font-bold">10GbE / WiFi 6E</span></li>
+<li class="flex justify-between border-b border-slate-50 pb-1"><span>I/O Ports</span><span class="font-bold">USB-C, RJ45, RS232</span></li>
+<li class="flex justify-between border-b border-slate-50 pb-1"><span>Display</span><span class="font-bold">7" Touch Panel</span></li>
+</ul>
+</div>
+</div>
+<section>
+<h2 class="text-[#1E88E5] font-bold text-lg mb-4 border-l-4 border-[#1E88E5] pl-3">2.0 Thermal Dynamics</h2>
+<div class="h-48 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain p-4 opacity-70" data-alt="A technical blueprint diagram showing a complex thermal cooling system for industrial hardware. Clean vector lines, annotated with temperature markers and airflow vectors. The design style is professional, high-contrast black lines on a light grey background with subtle blueprint grid overlays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkmGq-xTsq-ykxgwGHBOck-VP9frsV-nmfqu_iHyIq2K7bwBGY7hq-p_GoivXmjCsX3rU4UrLKWKqTzu2XPilSBqgNzs9XyxO1brq8DN6LZGrc7SzFHqpUuXKuiERdR_LePUWvJuF-lwulNXM_pYd10UQ10F___UWOcouw_npCSIM76QPdGA5bfcAB1r9Mm-oCPYbrjja79BEpARY7Mr27QwUAPyZiZnW-P3HrzD-xpmkPjTdNXikQc3zHy7TuWNqM8JO6AkAMadI"/>
+</div>
+</section>
+<section>
+<h2 class="text-[#1E88E5] font-bold text-lg mb-4 border-l-4 border-[#1E88E5] pl-3">3.0 Operational Limits</h2>
+<p class="text-sm leading-relaxed text-slate-600">
+                                        The unit is designed for 24/7 heavy-load operations. Maximum operating temperature is rated at 55°C (ambient). Integrated safety sensors trigger automatic shutdown if core temperature exceeds critical thresholds.
+                                    </p>
+</section>
+</div>
+<div class="absolute bottom-16 right-16 opacity-30">
+<div class="w-24 h-24 border-8 border-slate-200 rounded-full flex items-center justify-center">
+<span class="text-xs font-bold text-slate-400 rotate-45">AUTHENTIC</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Detail Panel -->
+<aside class="w-80 bg-surface-container-high border-l border-outline-variant flex flex-col p-6 space-y-section-gap custom-scrollbar overflow-y-auto">
+<!-- File Info Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">description</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">File Info</h3>
+</div>
+<div class="space-y-field-row-gap bg-surface-container rounded-lg p-4 border border-outline-variant">
+<div class="flex flex-col">
+<span class="text-micro uppercase text-on-surface-variant font-bold">Name</span>
+<span class="text-body-md font-bold text-on-surface break-all">hardware_spec.pdf</span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-outline-variant/30">
+<div class="flex flex-col">
+<span class="text-micro uppercase text-on-surface-variant font-bold">Size</span>
+<span class="text-body-sm font-bold text-on-surface">1.2 MB</span>
+</div>
+<div class="flex flex-col">
+<span class="text-micro uppercase text-on-surface-variant font-bold">Type</span>
+<span class="text-body-sm font-bold text-on-surface">PDF Document</span>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Avatar of a male professional, Lim Kai Loon, with dark hair and spectacles, wearing a professional polo shirt, against a soft-focus office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH2OeXkO2Lg0_GGepaCXEqxUkl5mdT5stg6wCC42VA1syu5jxrG8f9e8KwYhiI-ytDZO77AMZHPQUfE8LczNfzbpXrUWA6dTpLWgLWt9QozClMhtHLjA4VplHb-fWQ64BEg0Mh50eFJNOqBtuCP7dDGqwXdZMkar1Sf2VFk5K88OVTGOsqZV6_1lNISApyBctzRJluM33b_ZWtFUfnZ4GeCMH2fmxR8qHrc2vq-vH4W0O8OfMTY-20Oxz1llXPDbnASvxtRMvUiqw"/>
+</div>
+<div class="flex flex-col">
+<span class="text-micro uppercase text-on-surface-variant font-bold">Uploaded by</span>
+<span class="text-body-sm font-bold text-on-surface">Lim Kai Loon</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col pt-2 border-t border-outline-variant/30">
+<span class="text-micro uppercase text-on-surface-variant font-bold">Upload Date</span>
+<span class="text-body-sm font-bold text-on-surface">21 Jun 2026, 14:32</span>
+</div>
+</div>
+</section>
+<!-- Version History -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">history</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Version History</h3>
+</div>
+<div class="space-y-3">
+<div class="flex items-start gap-3 p-3 bg-primary-container/30 border border-primary/20 rounded-lg relative overflow-hidden">
+<div class="absolute right-0 top-0 bg-primary px-2 py-0.5 text-[8px] font-bold text-on-primary rounded-bl">CURRENT</div>
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0">
+<span class="text-label-sm font-bold text-primary">V1.1</span>
+</div>
+<div>
+<p class="text-body-sm font-bold text-on-surface">Updated thermal specs</p>
+<p class="text-micro text-on-surface-variant">21 Jun 2026 • 14:32</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 bg-surface-container rounded-lg border border-transparent hover:border-outline-variant transition-all cursor-pointer">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="text-label-sm font-bold text-on-surface-variant">V1.0</span>
+</div>
+<div>
+<p class="text-body-sm font-bold text-on-surface">Initial Upload</p>
+<p class="text-micro text-on-surface-variant">19 Jun 2026 • 09:15</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Ticket Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">confirmation_number</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Related Ticket</h3>
+</div>
+<a class="block group bg-surface-container-highest rounded-lg p-4 border border-outline-variant hover:border-primary transition-all" href="#">
+<div class="flex justify-between items-start mb-2">
+<span class="text-code-id font-bold text-primary">SSR 2026/06/0052</span>
+<span class="text-micro text-error font-bold uppercase">Critical</span>
+</div>
+<p class="text-body-md font-bold text-on-surface group-hover:text-primary transition-colors mb-1">Printer offline</p>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Main production printer in Site B is failing to initialize. Hardware failure suspected after power surge...</p>
+<div class="flex items-center gap-2 mt-4 text-primary font-label-md">
+<span>View Ticket</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</div>
+</a>
+</section>
+<!-- Actions -->
+<div class="pt-4 border-t border-outline-variant">
+<button class="w-full mb-3 flex items-center justify-center gap-2 py-3 bg-secondary text-on-secondary rounded-lg font-headline-sm text-headline-sm hover:brightness-110 transition-all">
+<span class="material-symbols-outlined">print</span>
+                            Print Document
+                        </button>
+<button class="w-full flex items-center justify-center gap-2 py-3 border border-outline text-on-surface rounded-lg font-headline-sm text-headline-sm hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">share</span>
+                            Internal Share
+                        </button>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<!-- Micro-interaction script -->
+<script>
+        // Simple zoom state simulation
+        let currentZoom = 100;
+        const zoomDisplay = document.querySelector('span.text-label-md.w-12');
+        
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    if (icon.innerText === 'zoom_in') {
+                        currentZoom += 10;
+                        zoomDisplay.innerText = currentZoom + '%';
+                    } else if (icon.innerText === 'zoom_out' && currentZoom > 50) {
+                        currentZoom -= 10;
+                        zoomDisplay.innerText = currentZoom + '%';
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

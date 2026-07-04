@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IT Ops Dashboard - Mobile Reports</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#dae3f0",
+                    "primary-container": "#1b5e20",
+                    "outline-variant": "#c0c9bb",
+                    "error": "#ba1a1a",
+                    "surface": "#faf8ff",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "tertiary": "#323c45",
+                    "inverse-surface": "#283044",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#49535d",
+                    "surface-container-high": "#e2e7ff",
+                    "background": "#faf8ff",
+                    "primary-fixed-dim": "#91d78a",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#91d78a",
+                    "surface-container-highest": "#dae2fd",
+                    "on-surface": "#131b2e",
+                    "primary": "#00450d",
+                    "surface-tint": "#2a6b2c",
+                    "on-tertiary-container": "#bcc6d2",
+                    "surface-variant": "#dae2fd",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary-fixed": "#131d25",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "outline": "#717a6d",
+                    "on-primary-container": "#90d689",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-dim": "#d2d9f4",
+                    "secondary": "#0051d5",
+                    "on-surface-variant": "#41493e",
+                    "on-secondary-fixed": "#00174b",
+                    "surface-container-low": "#f2f3ff",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-primary-fixed": "#002203",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#acf4a4",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#fefcff",
+                    "surface-container": "#eaedff",
+                    "on-background": "#131b2e",
+                    "secondary-container": "#316bf3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin": "24px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "column_count": "12",
+                    "xl": "32px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Mobile-friendly ripple effect simulation */
+        .touch-active:active {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background antialiased overflow-x-hidden">
+<!-- TopNavBar Header (Mobile Optimized) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md h-16 bg-surface dark:bg-inverse-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg font-black text-primary truncate">IT Ops Dashboard</h1>
+</div>
+<div class="flex items-center gap-xs">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-md">
+<!-- Metrics Summary (Horizontal Scrollable) -->
+<section class="mb-lg">
+<h2 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider mb-sm">Overview</h2>
+<div class="flex overflow-x-auto gap-sm pb-sm hide-scrollbar -mx-md px-md">
+<!-- Total Metric -->
+<div class="flex-shrink-0 w-32 p-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-xs">Total</span>
+<span class="font-display text-display text-primary block">6,169</span>
+</div>
+<!-- Approved Metric -->
+<div class="flex-shrink-0 w-32 p-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-xs">Approved</span>
+<span class="font-display text-display text-primary block">4,234</span>
+</div>
+<!-- Submitted Metric -->
+<div class="flex-shrink-0 w-32 p-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-xs">Submitted</span>
+<span class="font-display text-display text-secondary block">1,235</span>
+</div>
+<!-- Draft Metric -->
+<div class="flex-shrink-0 w-32 p-md bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-xs">Draft</span>
+<span class="font-display text-display text-tertiary block">700</span>
+</div>
+</div>
+</section>
+<!-- Search & Filter Section -->
+<section class="mb-lg flex gap-sm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-12 pl-10 pr-4 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent transition-all outline-none font-body-md" placeholder="Search reports..." type="text"/>
+</div>
+<button class="w-12 h-12 flex items-center justify-center bg-surface-container-lowest border border-outline-variant rounded-xl hover:bg-surface-container-low active:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">tune</span>
+</button>
+</section>
+<!-- Vertical Report List -->
+<section class="space-y-md">
+<div class="flex justify-between items-center mb-sm px-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface">Recent Reports</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Sorted by Date</span>
+</div>
+<!-- Report Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex flex-col">
+<span class="font-code text-code text-outline uppercase tracking-tight">REP-8842-A</span>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight mt-xs">Q3 Cloud Infrastructure Audit</h3>
+</div>
+<span class="px-2 py-1 rounded bg-green-100 text-green-800 text-[10px] font-bold uppercase tracking-widest border border-green-200">Approved</span>
+</div>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate IT administrator, minimalist lighting, neutral background, modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrdU8r498alrRlas9uByS4n05MsvrY3wlDlCbL_YVui6RP9HOzlmsk3URD7Cfleg5C2-piZLQoJJUXQ7yNVADxMrl9Dt9QuRUzWdslqWYLhaV_c6LDojmJ7VkylbHfTFA6TJRr4SEKHY2kdgLvBK2VzyuwCB-mfRNtsJB7NCXOygeRlg3pLNMmKCzzEpKYdc1cB5y-6Dbrf580A5SofQAerbwb3YLG_2h9ADo30znt9xrYM8LaQsD3euLWepnqKgYwiDj40vXLeXke"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Marcus Thorne • Oct 12, 2023</span>
+</div>
+<div class="bg-surface-container-low p-sm rounded-lg border border-outline-variant/30 mb-md">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-outline text-[18px] mt-0.5">task_alt</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">Security group hardening, IAM role cleanup, and multi-region VPC peering verified...</p>
+</div>
+</div>
+<div class="flex items-center gap-sm pt-sm border-t border-outline-variant/30">
+<button class="flex-1 h-10 bg-primary text-on-primary font-label-bold text-label-bold rounded-lg flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">visibility</span> View
+                        </button>
+<button class="flex-1 h-10 border border-outline text-on-surface-variant font-label-bold text-label-bold rounded-lg flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                        </button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Report Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm transition-shadow">
+<div class="p-md">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex flex-col">
+<span class="font-code text-code text-outline uppercase tracking-tight">REP-9103-B</span>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight mt-xs">Data Center Migration Phase 2</h3>
+</div>
+<span class="px-2 py-1 rounded bg-blue-100 text-blue-800 text-[10px] font-bold uppercase tracking-widest border border-blue-200">Submitted</span>
+</div>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center overflow-hidden text-[10px] font-bold">
+                            SL
+                        </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sarah Lyons • Oct 14, 2023</span>
+</div>
+<div class="bg-surface-container-low p-sm rounded-lg border border-outline-variant/30 mb-md">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-outline text-[18px] mt-0.5">hourglass_empty</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">Physical asset tagging complete. Pending network latency validation across primary sites...</p>
+</div>
+</div>
+<div class="flex items-center gap-sm pt-sm border-t border-outline-variant/30">
+<button class="flex-1 h-10 bg-primary text-on-primary font-label-bold text-label-bold rounded-lg flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">visibility</span> View
+                        </button>
+<button class="flex-1 h-10 border border-outline text-on-surface-variant font-label-bold text-label-bold rounded-lg flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                        </button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Report Card 3 (Draft) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm transition-shadow">
+<div class="p-md opacity-80">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex flex-col">
+<span class="font-code text-code text-outline uppercase tracking-tight">REP-9950-X</span>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight mt-xs">Weekly Patch Compliance</h3>
+</div>
+<span class="px-2 py-1 rounded bg-slate-200 text-slate-700 text-[10px] font-bold uppercase tracking-widest border border-slate-300">Draft</span>
+</div>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-[14px]">person</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">System Admin • Just now</span>
+</div>
+<div class="bg-surface-container-low p-sm rounded-lg border border-outline-variant/30 mb-md">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-outline text-[18px] mt-0.5">drafts</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">Aggregating endpoint vulnerabilities from fleet telemetry. Preliminary data shows 94% compliance...</p>
+</div>
+</div>
+<div class="flex items-center gap-sm pt-sm border-t border-outline-variant/30">
+<button class="flex-[2] h-10 bg-primary text-on-primary font-label-bold text-label-bold rounded-lg flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">edit</span> Resume Drafting
+                        </button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Navigation Shell (BottomNavBar for Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-16 bg-surface-container-lowest border-t border-outline-variant shadow-[0_-2px_10px_rgba(0,0,0,0.05)] flex items-center justify-around px-sm z-50">
+<a class="flex flex-col items-center justify-center flex-1 gap-xs text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 gap-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Daily</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 gap-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 gap-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Audit</span>
+</a>
+</nav>
+<!-- Atmospheric Micro-interactions Script -->
+<script>
+        document.querySelectorAll('.hover\\:shadow-md').forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.classList.add('scale-[0.98]', 'bg-surface-container-low');
+            });
+            card.addEventListener('touchend', function() {
+                this.classList.remove('scale-[0.98]', 'bg-surface-container-low');
+            });
+        });
+
+        // Simple pull-to-refresh simulation alert
+        let touchstartY = 0;
+        let touchendY = 0;
+        
+        document.addEventListener('touchstart', e => {
+            touchstartY = e.changedTouches[0].screenY;
+        }, false);
+
+        document.addEventListener('touchend', e => {
+            touchendY = e.changedTouches[0].screenY;
+            if (touchendY > touchstartY + 150 && window.scrollY === 0) {
+                // Simulate refresh
+                const toast = document.createElement('div');
+                toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-lg py-sm rounded-full shadow-lg z-[100] transition-all transform -translate-y-10 opacity-0 font-label-md';
+                toast.textContent = 'Updating Reports...';
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.classList.remove('-translate-y-10', 'opacity-0');
+                }, 10);
+                
+                setTimeout(() => {
+                    toast.classList.add('-translate-y-10', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 2000);
+            }
+        }, false);
+    </script>
+</body></html>

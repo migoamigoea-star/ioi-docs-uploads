@@ -1,0 +1,37 @@
+{
+    "name": "testing-automation",
+    "description": "Comprehensive collection for writing tests, test automation, and test-driven development including unit tests, integration tests, and end-to-end testing strategies.",
+    "version": "1.0.0",
+    "author": {
+        "name": "Awesome Copilot Community"
+    },
+    "repository": "https://github.com/github/awesome-copilot",
+    "license": "MIT",
+    "keywords": [
+        "testing",
+        "tdd",
+        "automation",
+        "unit-tests",
+        "integration",
+        "playwright",
+        "jest",
+        "nunit"
+    ],
+    "agents": [
+        "../agents"
+    ],
+    "instructions": [
+        "../instructions/domino-migration.instructions.md",
+        "../instructions/power-apps-code-apps.instructions.md"
+    ],
+    "skills": [
+        "../skills/ai-prompt-engineering-safety-review",
+        "../skills/javascript-typescript-jest",
+        "../skills/playwright-explore-website",
+        "../skills/playwright-generate-test",
+        "../skills/power-apps-code-app-scaffold",
+        "../skills/suggest-awesome-github-copilot-skills",
+        "../skills/suggest-awesome-github-copilot-agents",
+        "../skills/suggest-awesome-github-copilot-instructions"
+    ]
+}

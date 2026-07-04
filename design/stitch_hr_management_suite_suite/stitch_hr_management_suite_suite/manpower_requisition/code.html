@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manpower Requisition - HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3035",
+                        "secondary-fixed": "#78fc9c",
+                        "primary-container": "#004f93",
+                        "on-surface": "#191c20",
+                        "on-primary-container": "#9ac2ff",
+                        "secondary": "#006d33",
+                        "outline-variant": "#c2c6d2",
+                        "background": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "surface-variant": "#e1e2e8",
+                        "surface-container": "#ededf4",
+                        "inverse-primary": "#a5c8ff",
+                        "tertiary-container": "#6d4600",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed": "#00210b",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-fixed": "#d4e3ff",
+                        "on-tertiary-container": "#ffb02f",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#4e3100",
+                        "on-secondary-container": "#007236",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#75f999",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#225fa4",
+                        "on-tertiary-fixed": "#291800",
+                        "on-surface-variant": "#424751",
+                        "on-error": "#ffffff",
+                        "primary": "#00386b",
+                        "tertiary-fixed": "#ffddb4",
+                        "surface": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#005225",
+                        "on-background": "#191c20",
+                        "surface-container-highest": "#e1e2e8",
+                        "surface-container-high": "#e7e8ee",
+                        "surface-container-low": "#f3f3fa",
+                        "secondary-fixed-dim": "#5adf82",
+                        "on-primary-fixed-variant": "#004785",
+                        "error": "#ba1a1a",
+                        "outline": "#727782",
+                        "tertiary-fixed-dim": "#ffb952",
+                        "surface-dim": "#d9dae0",
+                        "inverse-on-surface": "#f0f0f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "48px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "max-width": "1440px",
+                        "unit": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Work Sans"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Work Sans"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Work Sans"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Work Sans"],
+                        "headline-xl": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F0F5FA;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 79, 147, 0.05);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-xl">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">HR Suite</span>
+<nav class="hidden md:flex gap-lg h-full items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors h-full flex items-center" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 h-full flex items-center" href="#">Manpower</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors h-full flex items-center" href="#">Talent</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-high border-none rounded-lg font-body-sm text-on-surface focus:ring-2 focus:ring-primary w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female HR executive with a warm, confident expression. She has short dark hair and is wearing a sleek navy blue blazer. The background is a blurred corporate office setting with soft morning light filtering through large windows, maintaining a clean and professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA23hIwdkBc5TSn5zm6VDTGzq6Df-juct9KBVqXqRVfN-NF_Ec9XXnAnOOTyntI38q4RNjKHtlpO4RJUn7jZWfN1PPYx9SE6N-yHvGbN9ZzD5O2YFkcCwIU_-AaimYO4fQphdYEDMPrjIhjbfBx6ddSLggIclaDsL86rWM8a2rE5pxE4kJh2-BrbrEHFJQ9LZYLkDMIHVWzcIjsN2LsIb-0fe6u_F2w8wBpvEtjsL5hyxtsxvEYfW8JVSZp8oxzDxrzPbXOyQDuukl0"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low border-r border-outline-variant">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm p-sm">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_add</span>
+</div>
+<div>
+<h2 class="font-label-md text-label-md text-on-surface">Good Morning</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">HR Administrator</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-sm">
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span> Home
+            </a>
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-primary bg-white border-l-4 border-primary transition-all rounded-r-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_add</span> Manpower Req
+            </a>
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">fact_check</span> Approvals
+            </a>
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">exit_to_app</span> Exits
+            </a>
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">checkroom</span> Uniforms
+            </a>
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">school</span> Training
+            </a>
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">schedule</span> Attendance
+            </a>
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span> Analytics
+            </a>
+</nav>
+<div class="mt-auto px-sm border-t border-outline-variant pt-md">
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+<a class="flex items-center gap-md px-md py-3 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span> Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 p-lg">
+<div class="max-w-[1440px] mx-auto space-y-lg">
+<!-- Breadcrumbs & Header -->
+<div class="flex flex-col gap-xs">
+<nav class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant">
+<span>Manpower Management</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">New Requisition</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-primary">Manpower Requisition Form</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Submit a new request for personnel recruitment or replacement.</p>
+</div>
+<!-- Main Form Container -->
+<div class="bg-white rounded-xl card-shadow p-xl border border-outline-variant overflow-hidden relative">
+<!-- Subtle Decorative Gradient -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary-fixed/30 to-transparent -mr-32 -mt-32 rounded-full blur-3xl pointer-events-none"></div>
+<form class="relative grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Date & Requestor Section -->
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Requisition Date</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-md" type="date" value="2023-11-24"/>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Requestor Name</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-md" placeholder="Enter name" type="text" value="David Miller"/>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Department</label>
+<select class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-md">
+<option>Information Technology</option>
+<option>Human Resources</option>
+<option>Finance &amp; Accounts</option>
+<option>Operations</option>
+<option>Marketing</option>
+</select>
+</div>
+<!-- Position Details -->
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Position Title</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-md" placeholder="e.g. Senior Software Engineer" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Grade / Level</label>
+<select class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-md">
+<option>L1 - Junior Associate</option>
+<option>L2 - Associate</option>
+<option>L3 - Senior Associate</option>
+<option>L4 - Lead / Manager</option>
+<option>L5 - Director</option>
+</select>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Number of Openings</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-md" min="1" type="number" value="1"/>
+</div>
+<!-- Request Type & Priority -->
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Request Type</label>
+<div class="flex gap-md mt-2">
+<label class="flex items-center gap-sm font-body-md cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary" name="req_type" type="radio"/>
+                                New Position
+                            </label>
+<label class="flex items-center gap-sm font-body-md cursor-pointer">
+<input class="text-primary focus:ring-primary" name="req_type" type="radio"/>
+                                Replacement
+                            </label>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Priority Status</label>
+<div class="flex gap-md mt-2">
+<label class="flex items-center gap-sm font-body-md cursor-pointer">
+<input class="text-primary focus:ring-primary" name="priority" type="radio"/>
+                                Normal
+                            </label>
+<label class="flex items-center gap-sm font-body-md cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary" name="priority" type="radio"/>
+                                Urgent
+                            </label>
+</div>
+</div>
+<div class="space-y-sm">
+<!-- Spacer for Grid alignment -->
+</div>
+<!-- Justification & Comments -->
+<div class="md:col-span-3 space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Justification for Recruitment</label>
+<textarea class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-md" placeholder="Explain the business need for this role..." rows="4"></textarea>
+</div>
+<div class="md:col-span-3 space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface">Additional Comments</label>
+<textarea class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body-md" placeholder="Any other specific requirements or notes..." rows="2"></textarea>
+</div>
+<!-- Actions -->
+<div class="md:col-span-3 flex justify-end gap-md pt-lg border-t border-outline-variant mt-md">
+<button class="px-xl py-2 font-label-md text-label-md text-primary border border-primary rounded hover:bg-surface-container transition-colors" type="button">Save as Draft</button>
+<button class="px-xl py-2 font-label-md text-label-md bg-primary text-white rounded hover:bg-opacity-90 shadow-sm active:scale-95 transition-all" type="submit">Submit Requisition</button>
+</div>
+</form>
+</div>
+<!-- My Requisitions Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">history</span> My Requisitions
+                    </h2>
+<button class="font-label-md text-label-md text-primary hover:underline">View All</button>
+</div>
+<!-- Bento Grid Layout for Requisitions -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Requisition Card 1 (Draft) -->
+<div class="bg-white p-lg rounded-xl card-shadow border-l-4 border-outline-variant hover:border-primary transition-all group">
+<div class="flex justify-between items-start mb-md">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Draft</span>
+<span class="font-label-sm text-label-sm text-outline">Nov 22, 2023</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface mb-xs">Frontend Architect</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">Engineering · L4</p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">1 Opening</span>
+<button class="p-2 text-primary hover:bg-primary-fixed rounded transition-colors active:scale-90">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+<!-- Requisition Card 2 (Pending) -->
+<div class="bg-white p-lg rounded-xl card-shadow border-l-4 border-[rgba(255,170,0,1)] hover:scale-[1.02] transition-all">
+<div class="flex justify-between items-start mb-md">
+<span class="px-3 py-1 rounded-full bg-[rgba(255,170,0,0.1)] text-[#B27700] font-label-sm text-label-sm">Pending</span>
+<span class="font-label-sm text-label-sm text-outline">Nov 20, 2023</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface mb-xs">Product Manager</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">Product · L3</p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">2 Openings</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-surface-variant"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-primary-fixed"></div>
+</div>
+</div>
+</div>
+<!-- Requisition Card 3 (Approved) -->
+<div class="bg-white p-lg rounded-xl card-shadow border-l-4 border-[rgba(0,166,81,1)] hover:scale-[1.02] transition-all">
+<div class="flex justify-between items-start mb-md">
+<span class="px-3 py-1 rounded-full bg-[rgba(0,166,81,0.1)] text-[#00A651] font-label-sm text-label-sm">Approved</span>
+<span class="font-label-sm text-label-sm text-outline">Nov 15, 2023</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface mb-xs">UX Designer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">Design · L2</p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">1 Opening</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Requisition Card 4 (Rejected) -->
+<div class="bg-white p-lg rounded-xl card-shadow border-l-4 border-[#C41B1C] hover:scale-[1.02] transition-all">
+<div class="flex justify-between items-start mb-md">
+<span class="px-3 py-1 rounded-full bg-[rgba(196,27,28,0.1)] text-[#C41B1C] font-label-sm text-label-sm">Rejected</span>
+<span class="font-label-sm text-label-sm text-outline">Nov 10, 2023</span>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface mb-xs">Sales Lead</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">Sales · L4</p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">1 Opening</span>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">info</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Success ripple effect for form submission
+            const form = document.querySelector('form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerText;
+                
+                submitBtn.innerText = 'Processing...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    submitBtn.innerText = 'Submitted!';
+                    submitBtn.classList.remove('bg-primary');
+                    submitBtn.classList.add('bg-secondary');
+                    
+                    setTimeout(() => {
+                        submitBtn.innerText = originalText;
+                        submitBtn.classList.remove('bg-secondary');
+                        submitBtn.classList.add('bg-primary');
+                        submitBtn.disabled = false;
+                        form.reset();
+                    }, 2000);
+                }, 1500);
+            });
+
+            // Card hover lift effect
+            const cards = document.querySelectorAll('.card-shadow');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-2px)';
+                    card.style.boxShadow = '0px 8px 24px rgba(0, 79, 147, 0.12)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0px)';
+                    card.style.boxShadow = '0px 4px 12px rgba(0, 79, 147, 0.05)';
+                });
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Training Application - HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3035",
+                    "secondary-fixed": "#78fc9c",
+                    "primary-container": "#004f93",
+                    "on-surface": "#191c20",
+                    "on-primary-container": "#9ac2ff",
+                    "secondary": "#006d33",
+                    "outline-variant": "#c2c6d2",
+                    "background": "#f9f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "surface-variant": "#e1e2e8",
+                    "surface-container": "#ededf4",
+                    "inverse-primary": "#a5c8ff",
+                    "tertiary-container": "#6d4600",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed": "#00210b",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "on-primary-fixed": "#001c3a",
+                    "primary-fixed": "#d4e3ff",
+                    "on-tertiary-container": "#ffb02f",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#4e3100",
+                    "on-secondary-container": "#007236",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#75f999",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#225fa4",
+                    "on-tertiary-fixed": "#291800",
+                    "on-surface-variant": "#424751",
+                    "on-error": "#ffffff",
+                    "primary": "#00386b",
+                    "tertiary-fixed": "#ffddb4",
+                    "surface": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#005225",
+                    "on-background": "#191c20",
+                    "surface-container-highest": "#e1e2e8",
+                    "surface-container-high": "#e7e8ee",
+                    "surface-container-low": "#f3f3fa",
+                    "secondary-fixed-dim": "#5adf82",
+                    "on-primary-fixed-variant": "#004785",
+                    "error": "#ba1a1a",
+                    "outline": "#727782",
+                    "tertiary-fixed-dim": "#ffb952",
+                    "surface-dim": "#d9dae0",
+                    "inverse-on-surface": "#f0f0f7",
+                    "brand-green": "#00A651"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "md": "16px",
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "margin-desktop": "48px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "max-width": "1440px",
+                    "unit": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Work Sans"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Work Sans"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Work Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Work Sans"],
+                    "headline-xl": ["Work Sans"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F0F5FA;
+            color: #191c20;
+        }
+        .active-tab {
+            border-bottom: 2px solid #004f93;
+            color: #00386b;
+            font-weight: 600;
+        }
+        .custom-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 79, 147, 0.05);
+        }
+        .glass-header {
+            background: rgba(0, 166, 81, 0.95);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">HR Suite</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:block">
+<input class="bg-surface-container border-none rounded-lg px-md py-xs w-64 focus:ring-2 focus:ring-primary" placeholder="Search..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1.5 text-on-surface-variant">search</span>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<button class="material-symbols-outlined hover:bg-surface-container transition-colors p-xs rounded-full">notifications</button>
+<button class="material-symbols-outlined hover:bg-surface-container transition-colors p-xs rounded-full">help</button>
+<button class="material-symbols-outlined hover:bg-surface-container transition-colors p-xs rounded-full">settings</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional corporate headshot of a middle-aged HR executive with a warm smile, wearing a sharp navy blue suit against a clean, soft-focus office background. The lighting is bright and professional, emphasizing trust and competence. High-quality corporate photography style with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4CJBsaIjkeSbgK9MM6ym3Loo7yDE8Rq49_oLpoHv1u5X-N3q60nTiZFcoA99rxC4I9jizaLujNzl4JbGBgz-FmDSikCXXHWe6KPJ2VDvfPmUKDzPbMqixSUvLDsUFehs4GqqJmJzHrJ0Hb797Y9Hyg-h5P2D9G-v-trUrIaw9fmTQVsmDZNsIZBXmTp1xum8ZEdrtGFZ64gGK1Kdjuk-zx4GD-k5fHk_uaGfCh8z5uCyWpsJOaXBnUSASYB-IZJkmBtLgOjahfYek"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold">JD</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Good Morning</p>
+<p class="text-xs text-on-surface-variant">HR Administrator</p>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-sm rounded-lg font-label-md transition-all active:scale-95 flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Requisition
+            </button>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label-md">Manpower Req</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">exit_to_app</span>
+<span class="font-label-md">Exits</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="font-label-md">Uniforms</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-primary bg-white border-l-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md">Training</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span class="font-label-md">Resource Booking</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-md">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 mt-16 p-lg min-h-[calc(100vh-64px)]">
+<!-- Secondary Header Section -->
+<section class="mb-lg rounded-xl overflow-hidden glass-header text-white p-lg custom-shadow relative">
+<div class="absolute right-0 top-0 w-1/3 h-full opacity-10 pointer-events-none">
+
+</div>
+<div class="relative z-10">
+<h1 class="font-headline-lg text-headline-lg mb-xs">Professional Development &amp; Training</h1>
+<p class="font-body-md opacity-90 max-w-2xl">Upskill your workforce with institutional training programs. Manage applications, track progress, and evaluate learning outcomes efficiently.</p>
+</div>
+</section>
+<!-- Tab Navigation -->
+<div class="flex gap-lg border-b border-outline-variant mb-lg overflow-x-auto whitespace-nowrap scrollbar-hide">
+<button class="tab-btn pb-sm font-label-md transition-all active-tab" id="tab-new-application" onclick="switchTab('new-application')">New Application</button>
+<button class="tab-btn pb-sm font-label-md transition-all text-on-surface-variant hover:text-primary" id="tab-my-applications" onclick="switchTab('my-applications')">My Applications</button>
+<button class="tab-btn pb-sm font-label-md transition-all text-on-surface-variant hover:text-primary" id="tab-my-evaluations" onclick="switchTab('my-evaluations')">My Evaluations</button>
+</div>
+<!-- Content Area -->
+<div class="tab-content block" id="content-new-application">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Left: Application Form -->
+<div class="lg:col-span-2 bg-white rounded-xl p-lg custom-shadow">
+<h2 class="font-headline-sm text-headline-sm mb-lg flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined">edit_note</span>
+                        Training Request Form
+                    </h2>
+<form class="space-y-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Employee Name / ID</label>
+<input class="border border-outline p-md rounded-lg focus:ring-2 focus:ring-primary outline-none font-body-md" placeholder="John Doe (EMP-204)" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Training Course</label>
+<select class="border border-outline p-md rounded-lg focus:ring-2 focus:ring-primary outline-none font-body-md bg-white">
+<option>Select a course</option>
+<option>Leadership &amp; Management Essentials</option>
+<option>Advanced Python for Data Science</option>
+<option>Conflict Resolution in Workplace</option>
+<option>Cloud Architecture Fundamentals</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Preferred Start Date</label>
+<input class="border border-outline p-md rounded-lg focus:ring-2 focus:ring-primary outline-none font-body-md" type="date"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Priority Level</label>
+<div class="flex gap-md">
+<label class="flex-1 border border-outline rounded-lg p-md flex items-center justify-center gap-xs cursor-pointer hover:bg-surface-container transition-all">
+<input class="text-primary focus:ring-primary" name="priority" type="radio"/>
+<span class="font-label-md">Normal</span>
+</label>
+<label class="flex-1 border border-outline rounded-lg p-md flex items-center justify-center gap-xs cursor-pointer hover:bg-surface-container transition-all">
+<input class="text-primary focus:ring-primary" name="priority" type="radio"/>
+<span class="font-label-md">Urgent</span>
+</label>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Justification &amp; Comments</label>
+<textarea class="border border-outline p-md rounded-lg focus:ring-2 focus:ring-primary outline-none font-body-md" placeholder="Briefly describe how this training will benefit your role..." rows="4"></textarea>
+</div>
+<div class="pt-md flex gap-md">
+<button class="bg-primary text-white px-xl py-md rounded-lg font-label-md hover:bg-primary-container transition-all shadow-md active:scale-95" type="submit">Submit Application</button>
+<button class="bg-white border border-primary text-primary px-xl py-md rounded-lg font-label-md hover:bg-surface-container transition-all active:scale-95" type="reset">Cancel</button>
+</div>
+</form>
+</div>
+<!-- Right: Information Sidebar -->
+<div class="flex flex-col gap-lg">
+<div class="bg-surface-container-high rounded-xl p-lg custom-shadow">
+<h3 class="font-label-md text-primary mb-md">Upcoming Deadlines</h3>
+<div class="space-y-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-white flex flex-col items-center justify-center border border-outline-variant">
+<span class="text-[10px] font-bold text-error">OCT</span>
+<span class="text-md font-bold">12</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-sm">Leadership Certification</p>
+<p class="text-xs text-on-surface-variant">Last date for Q4 batch</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-white flex flex-col items-center justify-center border border-outline-variant">
+<span class="text-[10px] font-bold text-primary">NOV</span>
+<span class="text-md font-bold">05</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-sm">Security Compliance</p>
+<p class="text-xs text-on-surface-variant">Mandatory annual update</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-lg custom-shadow border-t-4 border-brand-green">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-label-md text-secondary">Training Credits</h3>
+<span class="material-symbols-outlined text-secondary">info</span>
+</div>
+<div class="flex items-end gap-xs mb-sm">
+<span class="text-headline-lg font-bold text-primary">24</span>
+<span class="text-body-sm text-on-surface-variant mb-1">/ 40 Annual Credits</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-brand-green h-full w-[60%] transition-all duration-1000"></div>
+</div>
+<p class="text-xs text-on-surface-variant mt-md">You need 16 more credits to meet your annual performance KPI.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="tab-content hidden" id="content-my-applications">
+<div class="bg-white rounded-xl custom-shadow overflow-hidden">
+<div class="p-lg flex justify-between items-center border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-primary">Ongoing Requests</h2>
+<div class="flex gap-sm">
+<button class="px-md py-xs rounded-lg border border-outline text-on-surface-variant hover:bg-surface-container transition-all">Filter</button>
+<button class="px-md py-xs rounded-lg border border-outline text-on-surface-variant hover:bg-surface-container transition-all">Export</button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-md text-on-surface-variant uppercase text-[11px] tracking-wider">
+<th class="px-lg py-md">Course Name</th>
+<th class="px-lg py-md">Date Requested</th>
+<th class="px-lg py-md">Type</th>
+<th class="px-lg py-md">Status</th>
+<th class="px-lg py-md">Action</th>
+</tr>
+</thead>
+<tbody class="text-body-sm">
+<tr class="border-b border-outline-variant hover:border-l-4 hover:border-primary transition-all">
+<td class="px-lg py-md">
+<div class="font-label-md">Cybersecurity Advanced Defense</div>
+<div class="text-xs text-on-surface-variant">External • 3 Days</div>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Sept 28, 2023</td>
+<td class="px-lg py-md">Technical</td>
+<td class="px-lg py-md">
+<span class="bg-[rgba(255,170,0,0.1)] text-[#B27700] px-md py-xs rounded-full font-label-md text-xs">Pending</span>
+</td>
+<td class="px-lg py-md">
+<button class="text-primary hover:underline font-label-md">Details</button>
+</td>
+</tr>
+<tr class="bg-[#F8FAFC] border-b border-outline-variant hover:border-l-4 hover:border-primary transition-all">
+<td class="px-lg py-md">
+<div class="font-label-md">Strategic Thinking for Managers</div>
+<div class="text-xs text-on-surface-variant">Internal • 1 Day</div>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Sept 15, 2023</td>
+<td class="px-lg py-md">Soft Skills</td>
+<td class="px-lg py-md">
+<span class="bg-[rgba(0,166,81,0.1)] text-[#00A651] px-md py-xs rounded-full font-label-md text-xs">Approved</span>
+</td>
+<td class="px-lg py-md">
+<button class="text-primary hover:underline font-label-md">Calendar</button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant hover:border-l-4 hover:border-primary transition-all">
+<td class="px-lg py-md">
+<div class="font-label-md">UI/UX Design Masterclass</div>
+<div class="text-xs text-on-surface-variant">Virtual • Self-paced</div>
+</td>
+<td class="px-lg py-md text-on-surface-variant">Aug 22, 2023</td>
+<td class="px-lg py-md">Creative</td>
+<td class="px-lg py-md">
+<span class="bg-[rgba(196,27,28,0.1)] text-[#C41B1C] px-md py-xs rounded-full font-label-md text-xs">Rejected</span>
+</td>
+<td class="px-lg py-md">
+<button class="text-primary hover:underline font-label-md">View Reason</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="tab-content hidden" id="content-my-evaluations">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg">
+<!-- Evaluation Card 1 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow group hover:-translate-y-1 transition-all duration-300">
+<div class="h-32 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist 3D render of a classroom with floating digital screens displaying colorful data charts. The room is modern with sleek furniture and large windows letting in soft, natural daylight. The colors are dominated by calm blues and energetic greens, creating a focused yet inspiring learning environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbCAoKnkBHB2aIKkkICwqcVw9IM9_qZGWqzTv5eqeDgNKGTL6OFymW9ZEiNLPut9T8MempZTHrxtjQAieptekbVmTMtV4bkj9iIC5pTikH373xDg78eMEH6qYZIj6ORCZ9tRc68CjoA89FQHmcF7HD_fGQCATb2fksgUjU90AgY1RgPAP2sIKT0YxPz9q4ukiRDcg4IIdY5jlOqE-oS_1QO_3_A_0mpECz0ZpFZP045CcVjFZhtCR6GK6lbKv4-RZFO5rCVMI_HW3t"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<span class="absolute bottom-md left-md text-white font-label-md bg-brand-green/80 px-sm py-1 rounded">Completed</span>
+</div>
+<div class="p-lg">
+<h3 class="font-label-md text-md mb-xs">Python for Data Analysis</h3>
+<p class="text-xs text-on-surface-variant mb-md">Course ended: Oct 02, 2023</p>
+<p class="text-body-sm text-on-surface-variant mb-lg line-clamp-2">Master data manipulation with Pandas, NumPy, and visualization libraries. Final project submitted.</p>
+<button class="w-full bg-primary text-white py-sm rounded-lg font-label-md hover:bg-primary-container transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm">assignment_turned_in</span>
+                            Complete Evaluation
+                        </button>
+</div>
+</div>
+<!-- Evaluation Card 2 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow group hover:-translate-y-1 transition-all duration-300">
+<div class="h-32 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="A highly detailed close-up of a high-tech meeting room setup. A sleek metallic microphone sits on a polished dark wood table next to an open laptop showing a video conferencing interface. The background is a soft-focus urban cityscape through glass walls. Professional lighting with subtle blue and cool white tones, cinematic professional photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh0IJovuBsNv3eEKaQOPR5ScjArXj7Xsc4vz-x7ftrdoz2R_UW8fCFQkML6Bk_LSWI4SKDpjo-9mMF_nTeahsBtPbbOiKnrw0TxLR7Zl0xdbniqMgUK0ETl54wcR01bLmZcWFB_J_ldxHicE7IqjUJUvlUa3UWDNnYA896GFfANx-PdzxB9PgOSXeF-ZQVrYwbLFWQrWuVv2525t_DKNormEgW-hh7kuWJHWF79Y_9ChoU0Lf-M8u3l9m9KgQ43Bm271k0a5040sXf"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<span class="absolute bottom-md left-md text-white font-label-md bg-brand-green/80 px-sm py-1 rounded">Completed</span>
+</div>
+<div class="p-lg">
+<h3 class="font-label-md text-md mb-xs">Effective Public Speaking</h3>
+<p class="text-xs text-on-surface-variant mb-md">Course ended: Sept 12, 2023</p>
+<p class="text-body-sm text-on-surface-variant mb-lg line-clamp-2">Confidence building, body language mastery, and audience engagement techniques for leadership.</p>
+<button class="w-full bg-primary text-white py-sm rounded-lg font-label-md hover:bg-primary-container transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm">assignment_turned_in</span>
+                            Complete Evaluation
+                        </button>
+</div>
+</div>
+<!-- Empty State Example -->
+<div class="bg-white/50 border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-xl min-h-[300px]">
+<span class="material-symbols-outlined text-outline text-6xl mb-md">history_edu</span>
+<p class="font-label-md text-on-surface-variant text-center">No more pending evaluations.</p>
+<p class="text-xs text-on-surface-variant text-center mt-xs">Completed evaluations are moved to your training history.</p>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tabId) {
+            // Update Tab UI
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('text-on-surface-variant');
+            });
+            document.getElementById('tab-' + tabId).classList.add('active-tab');
+            document.getElementById('tab-' + tabId).classList.remove('text-on-surface-variant');
+
+            // Update Content UI
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.getElementById('content-' + tabId).classList.add('block');
+        }
+
+        // Add some subtle interaction to form inputs
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+    </script>
+</body></html>

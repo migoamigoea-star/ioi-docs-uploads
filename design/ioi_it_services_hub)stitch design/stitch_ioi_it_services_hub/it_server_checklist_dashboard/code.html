@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ServerCheck Enterprise - IT Hub Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#faf8ff",
+                    "secondary-container": "#316bf3",
+                    "on-background": "#131b2e",
+                    "surface-tint": "#2a6b2c",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#dae3f0",
+                    "tertiary-container": "#49535d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#00174b",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c0c9bb",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-tertiary-fixed": "#131d25",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#323c45",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-primary-fixed": "#002203",
+                    "primary-fixed-dim": "#91d78a",
+                    "background": "#faf8ff",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-container": "#eaedff",
+                    "on-secondary-container": "#fefcff",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "inverse-surface": "#283044",
+                    "surface-dim": "#d2d9f4",
+                    "on-surface-variant": "#41493e",
+                    "surface-bright": "#faf8ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#90d689",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "on-surface": "#131b2e",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary": "#0051d5",
+                    "on-tertiary-container": "#bcc6d2",
+                    "surface-variant": "#dae2fd",
+                    "primary": "#00450d",
+                    "outline": "#717a6d",
+                    "primary-fixed": "#acf4a4",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#1b5e20",
+                    "inverse-primary": "#91d78a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "gutter": "24px",
+                    "column_count": "12",
+                    "margin": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            color: #131b2e;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .data-table-container::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .data-table-container::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        .data-table-container::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        .bento-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline flex flex-col py-lg z-50">
+<div class="px-md mb-xl">
+<h1 class="font-display text-display font-bold text-primary dark:text-primary-fixed tracking-tight">IT Hub Manager</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Enterprise Operations</p>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-md px-md py-sm border-l-4 border-primary bg-surface-container-high text-primary dark:text-primary-fixed active:scale-95 duration-100 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="event_repeat">event_repeat</span>
+<span class="font-label-md text-label-md">Daily Checks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_view_week">calendar_view_week</span>
+<span class="font-label-md text-label-md">Weekly Checks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Monthly Checks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-lg space-y-xs">
+<button class="w-full bg-primary-container text-on-primary font-label-bold text-label-bold py-md px-md rounded-lg flex items-center justify-center gap-sm hover:opacity-90 transition-opacity mb-lg">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_circle">add_circle</span>
+                Record New Check
+            </button>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 ml-[240px] flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full h-16 px-gutter bg-surface dark:bg-on-background border-b border-outline-variant dark:border-outline shadow-sm sticky top-0 z-40">
+<div class="flex items-center gap-lg">
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed">ServerCheck Enterprise</span>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:ring-2 focus:ring-secondary-container outline-none transition-all" placeholder="Search servers, sites, or personnel..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+<div class="flex items-center gap-sm pl-md border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-bold text-label-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">SysAdmin Tier 3</p>
+</div>
+<img class="w-8 h-8 rounded-full border border-primary-fixed object-cover" data-alt="A professional headshot of a senior IT administrator in a corporate setting, with soft office lighting and a neutral professional background. The image has a clean, high-key aesthetic suitable for an enterprise dashboard interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPmqxpV761ENzKNNReo0fIi73Ta0PqDlnbas5jDxr-2NzCv6HDTmdk24tmnulc5RnifLf-Up8TJ4sSe0KbceWLrwqRbFJjk2dcwtxa66fh6UEgBVc1tiLxHHesr4Sk6HIWvyL_x5ecnhh_iUnHDJ3-qqI4KOJoscoHJE8YPTDGMA7iWFZWK6gL11iHfg9AdfPaAcYZa3rCnS1AmPgg1FyYM3oTZHkVYC9vVVo-aNKpteR2nv2iRhVELYKw4YzW1JBnyNrE3xCmecwh"/>
+</div>
+</div>
+</header>
+<main class="p-gutter space-y-lg max-w-[1600px] mx-auto w-full">
+<!-- Summary Board -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Checks Due Today -->
+<div class="bento-card bg-white border border-outline-variant rounded-xl p-lg flex items-center justify-between shadow-sm">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Checks Due Today</p>
+<h2 class="font-display text-display text-on-surface">24</h2>
+<div class="mt-sm flex items-center gap-xs text-[12px] text-primary">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+<span>8% from yesterday</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-md rounded-full">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="schedule">schedule</span>
+</div>
+</div>
+<!-- Overdue -->
+<div class="bento-card bg-white border border-outline-variant rounded-xl p-lg flex items-center justify-between shadow-sm">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Overdue</p>
+<h2 class="font-display text-display text-error">03</h2>
+<div class="mt-sm flex items-center gap-xs text-[12px] text-error">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+<span>High Priority</span>
+</div>
+</div>
+<div class="bg-error-container p-md rounded-full">
+<span class="material-symbols-outlined text-error text-[32px]" data-icon="priority_high">priority_high</span>
+</div>
+</div>
+<!-- Completed Today -->
+<div class="bento-card bg-white border border-outline-variant rounded-xl p-lg flex items-center justify-between shadow-sm">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-xs">Completed Today</p>
+<h2 class="font-display text-display text-primary-container">18</h2>
+<div class="mt-sm flex items-center gap-xs text-[12px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span>75% of Daily Target</span>
+</div>
+</div>
+<div class="bg-primary-fixed p-md rounded-full">
+<span class="material-symbols-outlined text-primary-container text-[32px]" data-icon="done_all">done_all</span>
+</div>
+</div>
+</section>
+<!-- Filter & Action Header -->
+<div class="flex items-center justify-between pt-md">
+<div class="flex items-center gap-sm">
+<button class="px-md py-1.5 bg-primary text-white font-label-md text-label-md rounded-full">All Servers</button>
+<button class="px-md py-1.5 bg-white border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container transition-colors">Daily</button>
+<button class="px-md py-1.5 bg-white border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container transition-colors">Weekly</button>
+<button class="px-md py-1.5 bg-white border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container transition-colors">Monthly</button>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs text-body-sm text-on-surface-variant px-md py-2 hover:bg-surface-container rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                        Advanced Filters
+                    </button>
+<button class="flex items-center gap-xs text-body-sm text-on-surface-variant px-md py-2 hover:bg-surface-container rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- High-Density Data Grid -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Server Health Status</h3>
+<span class="text-body-sm text-on-surface-variant">Showing 24 of 142 Servers</span>
+</div>
+<div class="data-table-container overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface border-b border-outline-variant">
+<tr>
+<th class="px-lg py-4 font-label-bold text-label-bold text-on-surface-variant uppercase">Server Name</th>
+<th class="px-lg py-4 font-label-bold text-label-bold text-on-surface-variant uppercase">Site</th>
+<th class="px-lg py-4 font-label-bold text-label-bold text-on-surface-variant uppercase">Frequency</th>
+<th class="px-lg py-4 font-label-bold text-label-bold text-on-surface-variant uppercase">Last Check Date</th>
+<th class="px-lg py-4 font-label-bold text-label-bold text-on-surface-variant uppercase">Status</th>
+<th class="px-lg py-4 font-label-bold text-label-bold text-on-surface-variant uppercase">Assigned</th>
+<th class="px-lg py-4 font-label-bold text-label-bold text-on-surface-variant uppercase text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="font-label-bold text-on-surface">PROD-DB-01</span>
+</div>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">London-DC-02</td>
+<td class="px-lg py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface text-[11px] rounded-md uppercase font-bold tracking-tight">Daily</span>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">Oct 24, 2023 08:30</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-primary-fixed text-on-primary-fixed-variant text-[12px] font-medium rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                                        Healthy
+                                    </span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-sm">
+<img class="w-6 h-6 rounded-full border border-outline-variant" data-alt="A small circular avatar of a software engineer, professional and modern, isolated against a simple background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr5LxD9PjDf0EHIiNkbt6ByKv59RMUf6ucMTrHAvgaDvqqT2QA3n5H6tnbcuQBFhthNt-FwBROYa1RBMGguN2Rwjofel5z7uqxwl1z5a4pg74HFClFTsdBgfdfB163fu6BQJYzzSJiqk3ZGHX_dFXn_dxMZT-B9JI1Yekgsq7UWxWSs094eyV8-IA9dhdZG26Gx7L0NSBXUVbrqv4rva1PmpPSdFORtVnydWrFNrisdBzjzcXbi9Hsbz39u8SKZ6thQtciOeL4oyIv"/>
+<span class="font-body-sm text-on-surface">S. Jenkins</span>
+</div>
+</td>
+<td class="px-lg py-4 text-center">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-lg opacity-0 group-hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="bg-surface/50 hover:bg-blue-50/30 transition-colors group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="font-label-bold text-on-surface">WEB-APP-SEC-04</span>
+</div>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">NewYork-DC-01</td>
+<td class="px-lg py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface text-[11px] rounded-md uppercase font-bold tracking-tight">Daily</span>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">Oct 23, 2023 17:15</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-error-container text-on-error-container text-[12px] font-medium rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        Issue Found
+                                    </span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-sm">
+<img class="w-6 h-6 rounded-full border border-outline-variant" data-alt="A small circular avatar of a technical analyst, professional and modern, isolated against a simple background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGlyLB1JprjYp4XdqHgizzeD_PAVsrgpGIADSdCVys9MHA7kf7ql1iY2ZDd9U7lhHlchjwNiH5fkmztregR8FUpXPdi8_Sti97ZpSF6loI67WEQFJp_KtyF1iwAtlVUElWr9K8UIjVkQaAo0yzQfZP7YOb51Ux5GMGYytnhiAF5PQP4bddkpk-iFnsu0G1-7upJPUYKU8NDf88zKKl2gYbeAxW4ba1C2TMMbBYNVrrqiBwX7eosCyQnZtvF_rKU21G0M7fvW6xqoL-"/>
+<span class="font-body-sm text-on-surface">R. Chen</span>
+</div>
+</td>
+<td class="px-lg py-4 text-center">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-lg opacity-0 group-hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="font-label-bold text-on-surface">FILE-SRV-CORP</span>
+</div>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">Singapore-DC-05</td>
+<td class="px-lg py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface text-[11px] rounded-md uppercase font-bold tracking-tight">Weekly</span>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">Oct 17, 2023 11:00</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[12px] font-medium rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-outline-variant flex items-center justify-center text-[10px] font-bold text-on-surface-variant">UN</div>
+<span class="font-body-sm text-on-surface-variant italic">Unassigned</span>
+</div>
+</td>
+<td class="px-lg py-4 text-center">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-lg opacity-0 group-hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Multiple rows for density demonstration -->
+<tr class="bg-surface/50 hover:bg-blue-50/30 transition-colors group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="font-label-bold text-on-surface">MAIL-GW-PRIMARY</span>
+</div>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">London-DC-02</td>
+<td class="px-lg py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface text-[11px] rounded-md uppercase font-bold tracking-tight">Daily</span>
+</td>
+<td class="px-lg py-4 font-body-sm text-on-surface-variant">Oct 24, 2023 09:15</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-primary-fixed text-on-primary-fixed-variant text-[12px] font-medium rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                                        Healthy
+                                    </span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-sm">
+<img class="w-6 h-6 rounded-full border border-outline-variant" data-alt="Small avatar of a technician for row-based table data." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGskjcOF0UuhWGi3wSanx3Jl5yhCOo0yatxuZvh-3wVYCHDAjQXkD9WATVVWa1qCKY9Y_S97KJoK8EnFSOKwexZnoNzgigzY3mT-kzJEJbTfPHlVSf_vZG10CeWAtxtJB5W4C2JIQQG2-rJJreeZ4Rd57NPjxkBngR1uP-UWVmn2cI2yAgtPTzjobCJdiUMX5ABvLeOyz9-FdRSYbHxlw4nDktvsmLtiXhTXTI1lE8p5OWkYrKIsMs4UIbu296Qx5-kTx1xgn5vK5u"/>
+<span class="font-body-sm text-on-surface">M. Lopez</span>
+</div>
+</td>
+<td class="px-lg py-4 text-center">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container rounded-lg opacity-0 group-hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-lg py-3 bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<span class="text-body-sm text-on-surface-variant">Page 1 of 6</span>
+<div class="flex items-center gap-xs">
+<button class="p-1.5 text-on-surface-variant hover:bg-white border border-transparent hover:border-outline-variant rounded transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-white text-body-sm rounded">1</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white text-body-sm rounded">2</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white text-body-sm rounded">3</button>
+<button class="p-1.5 text-on-surface-variant hover:bg-white border border-transparent hover:border-outline-variant rounded transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Timeline & Site Overview -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg pb-xl">
+<!-- Site Status Map Placeholder -->
+<div class="lg:col-span-8 bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Global Site Health</h3>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="text-[11px] font-bold text-on-surface-variant uppercase">All Up</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="text-[11px] font-bold text-on-surface-variant uppercase">Degraded</span>
+</div>
+</div>
+</div>
+<div class="aspect-[21/9] bg-surface-container rounded-lg relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A stylized, clean architectural floor plan or network topology map representing a modern data center layout, with subtle green glowing nodes at server rack locations. Professional, minimalist design with a clean enterprise feel." data-location="London" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBVLPZcVUBTE8ymIxu6_J0kjw0py3ZXjMzG9G6yi3u1X6BIsQgRNsufgWf_bqsM7RblQ85wj7myu-bU4JrAY6qhOt0CCChKtsbD1u4YbzzAgno4-m2ttbkF4dN0ahPOPHmDkQx2XP7YPhoxRAvpsTr2GO9Kv5cUUJvZBMsMIkAlqyz9PTD4B8gaA2LQ70D-Qzw3Wv9jfaS-_BT9jgNVgTAgU5maEMUM50Ud_Ss7qVW6DG7PVQso-e9c0FLauF3r2LTng8jISML3HspP')"></div>
+<!-- UI Overlays for Map -->
+<div class="absolute top-4 left-4 p-3 bg-white/90 backdrop-blur-sm rounded border border-outline-variant shadow-sm">
+<p class="font-label-bold text-[11px] text-on-surface-variant">ACTIVE NODE</p>
+<p class="font-headline-md text-primary">London-DC-02</p>
+<p class="text-[12px] text-on-surface">42 Online | 0 Critical</p>
+</div>
+</div>
+</div>
+<!-- Activity Timeline -->
+<div class="lg:col-span-4 bg-white border border-outline-variant rounded-xl p-lg shadow-sm flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-lg">Recent Check Activity</h3>
+<div class="relative flex-1">
+<!-- Timeline Line -->
+<div class="absolute left-[11px] top-2 bottom-2 w-[2px] bg-outline-variant"></div>
+<div class="space-y-6 relative">
+<!-- Item 1 -->
+<div class="flex gap-md pl-[2px]">
+<div class="w-5 h-5 rounded-full bg-primary-container border-4 border-white z-10 flex-shrink-0"></div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface leading-none">Daily Check Completed</p>
+<p class="text-body-sm text-on-surface-variant mt-1">PROD-DB-01 marked as Healthy by S. Jenkins.</p>
+<p class="text-[11px] text-on-surface-variant opacity-60 mt-0.5">14 minutes ago</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-md pl-[2px]">
+<div class="w-5 h-5 rounded-full bg-secondary border-4 border-white z-10 flex-shrink-0"></div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface leading-none">Monthly Review Started</p>
+<p class="text-body-sm text-on-surface-variant mt-1">L. Hamilton started the Q3 Maintenance review for HK-CORP site.</p>
+<p class="text-[11px] text-on-surface-variant opacity-60 mt-0.5">52 minutes ago</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-md pl-[2px]">
+<div class="w-5 h-5 rounded-full bg-error border-4 border-white z-10 flex-shrink-0"></div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface leading-none">Critical Issue Logged</p>
+<p class="text-body-sm text-on-surface-variant mt-1">High CPU thermal threshold breached on WEB-APP-SEC-04.</p>
+<p class="text-[11px] text-on-surface-variant opacity-60 mt-0.5">2 hours ago</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex gap-md pl-[2px]">
+<div class="w-5 h-5 rounded-full bg-outline-variant border-4 border-white z-10 flex-shrink-0"></div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface-variant leading-none">Weekly Check Pending</p>
+<p class="text-body-sm text-on-surface-variant mt-1">STORAGE-SAN-09 awaiting manual validation.</p>
+<p class="text-[11px] text-on-surface-variant opacity-60 mt-0.5">4 hours ago</p>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-lg w-full py-2 text-primary font-label-bold text-label-bold border border-primary/20 rounded-lg hover:bg-primary-fixed transition-colors">View All Logs</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Micro-interaction for Stats -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple hover interactions for data rows
+            const rows = document.querySelectorAll('tr');
+            rows.forEach(row => {
+                row.addEventListener('mouseenter', () => {
+                    row.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 1, 'wght' 400";
+                });
+                row.addEventListener('mouseleave', () => {
+                    row.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 0, 'wght' 400";
+                });
+            });
+
+            // Console indicator
+            console.log("ServerCheck Enterprise UI Initialized.");
+        });
+    </script>
+</body></html>

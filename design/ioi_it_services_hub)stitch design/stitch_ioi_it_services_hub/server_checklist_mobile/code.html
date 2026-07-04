@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Server Checklist - IT Server Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#faf8ff",
+                    "secondary-container": "#316bf3",
+                    "on-background": "#131b2e",
+                    "surface-tint": "#2a6b2c",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#dae3f0",
+                    "tertiary-container": "#49535d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#00174b",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c0c9bb",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-tertiary-fixed": "#131d25",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#323c45",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-primary-fixed": "#002203",
+                    "primary-fixed-dim": "#91d78a",
+                    "background": "#faf8ff",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-container": "#eaedff",
+                    "on-secondary-container": "#fefcff",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "inverse-surface": "#283044",
+                    "surface-dim": "#d2d9f4",
+                    "on-surface-variant": "#41493e",
+                    "surface-bright": "#faf8ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#90d689",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "on-surface": "#131b2e",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary": "#0051d5",
+                    "on-tertiary-container": "#bcc6d2",
+                    "surface-variant": "#dae2fd",
+                    "primary": "#00450d",
+                    "outline": "#717a6d",
+                    "primary-fixed": "#acf4a4",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#1b5e20",
+                    "inverse-primary": "#91d78a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "gutter": "24px",
+                    "column_count": "12",
+                    "margin": "24px",
+                    "base": "4px"
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar for clean enterprise look */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .ios-safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-container-low shadow-sm border-b border-outline-variant dark:border-outline flex items-center justify-between px-md h-16 w-full">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="dns">dns</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed">IT Server Hub</h1>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of an IT systems administrator in a modern office, soft high-key lighting, clean minimalist background, corporate professional aesthetic, sharp focus on eyes, wearing a dark polo shirt, 4k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM1IWYFbiFWhvl8twqbPBR8cjUqfS6vLOQdPFQR43hNjlBPGRRbiU83BMoiU4tqZ5aqQsUgHylh0D55dif1ELuiC16rIqOEAuncjjphVkL2gouNaAkTffwRpWUck_G8zPEj1vmNoERCfb6Cl26v00jougqfTO6kUrAV0nRWbjYcZs2i5SKOEyDphoWp6oPhJh3mJvmecBT7gnNNRw9P5qLf4h8NRSse6OrOWw54IwCiQsC_2vsR9Z8ttxh-uI-NuSe3wX2b4OtW7Tb"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-20 px-md container mx-auto">
+<!-- Search & Filter Area -->
+<section class="mb-lg">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent transition-all outline-none text-body-md" placeholder="Search server name or rack ID..." type="text"/>
+</div>
+</section>
+<!-- Summary Header -->
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Daily Checklist</h2>
+<span class="font-label-bold text-label-bold px-sm py-1 bg-surface-container-high rounded-full">8 Pending</span>
+</div>
+<!-- Server List (Bento-style Mobile Cards) -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Server Card 1 -->
+<div class="bg-white border border-outline-variant rounded-xl p-md shadow-sm active:scale-[0.98] transition-transform duration-200">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-background">SRV-PROD-ALPHA-01</h3>
+<p class="text-on-surface-variant font-body-sm flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-sm" data-icon="grid_view">grid_view</span>
+                            Rack: R-04-A
+                        </p>
+</div>
+<span class="bg-green-100 text-green-800 text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="event_repeat" style="font-variation-settings: 'FILL' 1;">event_repeat</span>
+                        Daily
+                    </span>
+</div>
+<div class="flex items-center gap-md my-md py-md border-y border-outline-variant/30">
+<div class="flex-1">
+<div class="text-[10px] text-outline uppercase font-bold mb-1">Status</div>
+<div class="text-body-sm font-medium text-on-surface flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                            Online
+                        </div>
+</div>
+<div class="flex-1 border-l border-outline-variant/30 pl-md">
+<div class="text-[10px] text-outline uppercase font-bold mb-1">Last Check</div>
+<div class="text-body-sm font-medium text-on-surface">22h ago</div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-label-bold text-label-bold flex items-center justify-center gap-2 hover:bg-opacity-90 active:bg-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+                    Start Check
+                </button>
+</div>
+<!-- Server Card 2 -->
+<div class="bg-white border border-outline-variant rounded-xl p-md shadow-sm active:scale-[0.98] transition-transform duration-200">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-background">DB-CLUSTER-MASTER</h3>
+<p class="text-on-surface-variant font-body-sm flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-sm" data-icon="grid_view">grid_view</span>
+                            Rack: R-02-C
+                        </p>
+</div>
+<span class="bg-blue-100 text-blue-800 text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="calendar_view_week" style="font-variation-settings: 'FILL' 1;">calendar_view_week</span>
+                        Weekly
+                    </span>
+</div>
+<div class="flex items-center gap-md my-md py-md border-y border-outline-variant/30">
+<div class="flex-1">
+<div class="text-[10px] text-outline uppercase font-bold mb-1">Status</div>
+<div class="text-body-sm font-medium text-on-surface flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                            High Load
+                        </div>
+</div>
+<div class="flex-1 border-l border-outline-variant/30 pl-md">
+<div class="text-[10px] text-outline uppercase font-bold mb-1">Last Check</div>
+<div class="text-body-sm font-medium text-on-surface">6d ago</div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-label-bold text-label-bold flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+                    Start Check
+                </button>
+</div>
+<!-- Server Card 3 -->
+<div class="bg-white border border-outline-variant rounded-xl p-md shadow-sm active:scale-[0.98] transition-transform duration-200">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-background">FIREWALL-CORE-02</h3>
+<p class="text-on-surface-variant font-body-sm flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-sm" data-icon="grid_view">grid_view</span>
+                            Rack: R-01-B
+                        </p>
+</div>
+<span class="bg-green-100 text-green-800 text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="event_repeat" style="font-variation-settings: 'FILL' 1;">event_repeat</span>
+                        Daily
+                    </span>
+</div>
+<div class="flex items-center gap-md my-md py-md border-y border-outline-variant/30">
+<div class="flex-1">
+<div class="text-[10px] text-outline uppercase font-bold mb-1">Status</div>
+<div class="text-body-sm font-medium text-on-surface flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+                            Online
+                        </div>
+</div>
+<div class="flex-1 border-l border-outline-variant/30 pl-md">
+<div class="text-[10px] text-outline uppercase font-bold mb-1">Last Check</div>
+<div class="text-body-sm font-medium text-on-surface">1d ago</div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-label-bold text-label-bold flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+                    Start Check
+                </button>
+</div>
+<!-- Server Card 4 -->
+<div class="bg-white border border-outline-variant rounded-xl p-md shadow-sm active:scale-[0.98] transition-transform duration-200 opacity-60 grayscale-[0.5]">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-background">STORAGE-NAS-Z</h3>
+<p class="text-on-surface-variant font-body-sm flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-sm" data-icon="grid_view">grid_view</span>
+                            Rack: R-08-A
+                        </p>
+</div>
+<span class="bg-purple-100 text-purple-800 text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="schedule" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                        Monthly
+                    </span>
+</div>
+<div class="flex items-center gap-md my-md py-md border-y border-outline-variant/30">
+<div class="flex-1">
+<div class="text-[10px] text-outline uppercase font-bold mb-1">Status</div>
+<div class="text-body-sm font-medium text-on-surface flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            Offline
+                        </div>
+</div>
+<div class="flex-1 border-l border-outline-variant/30 pl-md">
+<div class="text-[10px] text-outline uppercase font-bold mb-1">Last Check</div>
+<div class="text-body-sm font-medium text-on-surface">28d ago</div>
+</div>
+</div>
+<button class="w-full bg-outline-variant text-on-surface-variant py-3 rounded-lg font-label-bold text-label-bold flex items-center justify-center gap-2 cursor-not-allowed">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+                    Maintenance Lock
+                </button>
+</div>
+</div>
+<!-- Sticky FAB for quick reports -->
+<button class="fixed bottom-24 right-md w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 h-20 bg-surface dark:bg-surface-container-low border-t border-outline-variant dark:border-outline flex justify-around items-center pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant group active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md mt-1">Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant group active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md mt-1">Assets</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction: Search filter placeholder animation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+
+        // Start Check Button Interaction
+        const buttons = document.querySelectorAll('button:not([disabled])');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.textContent.trim().includes('Start Check')) {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = `<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span> Initializing...`;
+                    this.classList.add('bg-secondary');
+                    this.classList.remove('bg-primary-container');
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.classList.remove('bg-secondary');
+                        this.classList.add('bg-primary-container');
+                        alert('Check initiated for ' + this.closest('.bg-white').querySelector('h3').innerText);
+                    }, 1200);
+                }
+            });
+        });
+    </script>
+</body></html>

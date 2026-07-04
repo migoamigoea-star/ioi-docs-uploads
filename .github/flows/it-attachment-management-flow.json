@@ -1,0 +1,420 @@
+{
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "metadata": {
+        "flowName": "IOI - IT Document Attachment Management",
+        "flowDescription": "Comprehensive attachment management for IT department forms. Moves attachments from MainDB_IT to IT File Gallery with organized folder structure. Supports download, view, and update operations. Replaces Domino @Attachment/@MailSend attachment patterns.",
+        "flowOwner": "IT Department",
+        "category": "Attachment Management",
+        "connectors": ["sharepointonline", "office365"],
+        "slaThreshold": "PT5M",
+        "triggerList": "MainDB_IT",
+        "targetLibrary": "IT File Gallery"
+    },
+    "parameters": {
+        "$connections": {
+            "value": {
+                "sharepointonline": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "sharepointonline",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "office365": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "office365",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_office365"
+                }
+            }
+        }
+    },
+    "triggers": {
+        "When_an_item_is_created_or_modified": {
+            "type": "OpenApiConnection",
+            "recurrence": {
+                "frequency": "Minute",
+                "interval": 5
+            },
+            "metadata": {
+                "flowSystemMetadata": {
+                    "swaggerOperationId": "GetOnUpdatedItems"
+                }
+            },
+            "runtimeConfiguration": {
+                "concurrency": {
+                    "runs": 5
+                }
+            },
+            "inputs": {
+                "host": {
+                    "connectionName": "sharepointonline",
+                    "operationId": "GetOnUpdatedItems"
+                },
+                "parameters": {
+                    "dataset": "https://ioioi.sharepoint.com/sites/ioi-portal-it",
+                    "table": "MainDB_IT"
+                },
+                "triggerConditions": [
+                    "@not(empty(triggerBody()?['Attachments']))"
+                ]
+            }
+        }
+    },
+    "actions": {
+        "Initialize_Attachment_Variables": {
+            "type": "InitializeVariable",
+            "inputs": {
+                "variables": [
+                    {
+                        "name": "ItemID",
+                        "type": "integer",
+                        "value": "@triggerBody()?['ID']"
+                    },
+                    {
+                        "name": "FormCode",
+                        "type": "string",
+                        "value": "@coalesce(triggerBody()?['FormCode']?['Value'], triggerBody()?['FormCode'], 'Unknown')"
+                    },
+                    {
+                        "name": "Department",
+                        "type": "string",
+                        "value": "IT"
+                    },
+                    {
+                        "name": "SiteUrl",
+                        "type": "string",
+                        "value": "https://ioioi.sharepoint.com/sites/ioi-portal-it"
+                    },
+                    {
+                        "name": "GalleryLibrary",
+                        "type": "string",
+                        "value": "IT File Gallery"
+                    },
+                    {
+                        "name": "TargetFolderPath",
+                        "type": "string",
+                        "value": "@{concat('/IT/', variables('FormCode'), '/', string(variables('ItemID')))}"
+                    },
+                    {
+                        "name": "ProcessedCount",
+                        "type": "integer",
+                        "value": 0
+                    },
+                    {
+                        "name": "FailedCount",
+                        "type": "integer",
+                        "value": 0
+                    },
+                    {
+                        "name": "AttachmentLog",
+                        "type": "array",
+                        "value": []
+                    },
+                    {
+                        "name": "CurrentTimestamp",
+                        "type": "string",
+                        "value": "@utcNow()"
+                    }
+                ]
+            },
+            "runAfter": {}
+        },
+        "Check_Item_Has_Attachments": {
+            "type": "If",
+            "expression": "@not(empty(triggerBody()?['Attachments']))",
+            "actions": {
+                "Try_Process_Attachments": {
+                    "type": "Scope",
+                    "actions": {
+                        "Get_List_Item_Attachments": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "method": "get",
+                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/tables/@{encodeURIComponent('MainDB_IT')}/items/@{variables('ItemID')}/attachments"
+                            },
+                            "retryPolicy": {
+                                "type": "fixed",
+                                "count": 3,
+                                "interval": "PT15S"
+                            },
+                            "runAfter": {}
+                        },
+                        "Ensure_Target_Folder_Exists": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "method": "post",
+                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/folders/@{encodeURIComponent(concat(variables('GalleryLibrary'), variables('TargetFolderPath')))}",
+                                "body": {}
+                            },
+                            "retryPolicy": {
+                                "type": "fixed",
+                                "count": 2,
+                                "interval": "PT10S"
+                            },
+                            "runAfter": {
+                                "Get_List_Item_Attachments": [
+                                    "Succeeded"
+                                ]
+                            }
+                        },
+                        "For_Each_Attachment": {
+                            "type": "Foreach",
+                            "foreach": "@body('Get_List_Item_Attachments')?['value']",
+                            "actions": {
+                                "Process_Single_Attachment": {
+                                    "type": "Scope",
+                                    "actions": {
+                                        "Get_Attachment_Content": {
+                                            "type": "ApiConnection",
+                                            "inputs": {
+                                                "host": {
+                                                    "connectionName": "sharepointonline"
+                                                },
+                                                "method": "get",
+                                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/tables/@{encodeURIComponent('MainDB_IT')}/items/@{variables('ItemID')}/attachments/@{encodeURIComponent(items('For_Each_Attachment')?['Name'])}/content"
+                                            },
+                                            "retryPolicy": {
+                                                "type": "fixed",
+                                                "count": 3,
+                                                "interval": "PT10S"
+                                            },
+                                            "runAfter": {}
+                                        },
+                                        "Create_File_In_Gallery": {
+                                            "type": "ApiConnection",
+                                            "inputs": {
+                                                "host": {
+                                                    "connectionName": "sharepointonline"
+                                                },
+                                                "method": "post",
+                                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/files",
+                                                "body": {
+                                                    "folderPath": "@{concat(variables('GalleryLibrary'), variables('TargetFolderPath'))}",
+                                                    "name": "@{items('For_Each_Attachment')?['Name']}",
+                                                    "fileContent": "@{body('Get_Attachment_Content')}"
+                                                },
+                                                "headers": {
+                                                    "Content-Type": "application/octet-stream"
+                                                }
+                                            },
+                                            "retryPolicy": {
+                                                "type": "fixed",
+                                                "count": 2,
+                                                "interval": "PT10S"
+                                            },
+                                            "runAfter": {
+                                                "Get_Attachment_Content": [
+                                                    "Succeeded"
+                                                ]
+                                            }
+                                        },
+                                        "Set_File_Metadata": {
+                                            "type": "ApiConnection",
+                                            "inputs": {
+                                                "host": {
+                                                    "connectionName": "sharepointonline"
+                                                },
+                                                "method": "patch",
+                                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/files/@{encodeURIComponent(concat(variables('GalleryLibrary'), variables('TargetFolderPath'), '/', items('For_Each_Attachment')?['Name']))}",
+                                                "body": {
+                                                    "SourceItemID": "@variables('ItemID')",
+                                                    "FormCode": "@variables('FormCode')",
+                                                    "Department": "@variables('Department')",
+                                                    "OriginalFileName": "@{items('For_Each_Attachment')?['Name']}",
+                                                    "UploadedAt": "@variables('CurrentTimestamp')",
+                                                    "FileStatus": "Active"
+                                                }
+                                            },
+                                            "runAfter": {
+                                                "Create_File_In_Gallery": [
+                                                    "Succeeded"
+                                                ]
+                                            }
+                                        },
+                                        "Append_To_Attachment_Log": {
+                                            "type": "AppendToArrayVariable",
+                                            "inputs": {
+                                                "name": "AttachmentLog",
+                                                "value": {
+                                                    "FileName": "@{items('For_Each_Attachment')?['Name']}",
+                                                    "GalleryPath": "@{concat(variables('GalleryLibrary'), variables('TargetFolderPath'), '/', items('For_Each_Attachment')?['Name'])}",
+                                                    "Size": "@{length(body('Get_Attachment_Content'))}",
+                                                    "ProcessedAt": "@variables('CurrentTimestamp')",
+                                                    "Status": "Copied"
+                                                }
+                                            },
+                                            "runAfter": {
+                                                "Set_File_Metadata": [
+                                                    "Succeeded"
+                                                ]
+                                            }
+                                        },
+                                        "Increment_Processed": {
+                                            "type": "IncrementVariable",
+                                            "inputs": {
+                                                "name": "ProcessedCount",
+                                                "value": 1
+                                            },
+                                            "runAfter": {
+                                                "Append_To_Attachment_Log": [
+                                                    "Succeeded"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "runAfter": {}
+                                },
+                                "Handle_Attachment_Error": {
+                                    "type": "Scope",
+                                    "runAfter": {
+                                        "Process_Single_Attachment": [
+                                            "Failed",
+                                            "TimedOut"
+                                        ]
+                                    },
+                                    "actions": {
+                                        "Log_Failed_Attachment": {
+                                            "type": "AppendToArrayVariable",
+                                            "inputs": {
+                                                "name": "AttachmentLog",
+                                                "value": {
+                                                    "FileName": "@{items('For_Each_Attachment')?['Name']}",
+                                                    "Status": "Failed",
+                                                    "Error": "@{result('Process_Single_Attachment')?['error']?['message']}",
+                                                    "FailedAt": "@utcNow()"
+                                                }
+                                            },
+                                            "runAfter": {}
+                                        },
+                                        "Increment_Failed": {
+                                            "type": "IncrementVariable",
+                                            "inputs": {
+                                                "name": "FailedCount",
+                                                "value": 1
+                                            },
+                                            "runAfter": {
+                                                "Log_Failed_Attachment": [
+                                                    "Succeeded"
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "runAfter": {
+                                "Ensure_Target_Folder_Exists": [
+                                    "Succeeded",
+                                    "Skipped"
+                                ]
+                            }
+                        },
+                        "Update_List_Item_With_Attachment_Metadata": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "method": "patch",
+                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/tables/@{encodeURIComponent('MainDB_IT')}/items/@{variables('ItemID')}",
+                                "body": {
+                                    "AttachmentGalleryPath": "@{concat(variables('GalleryLibrary'), variables('TargetFolderPath'))}",
+                                    "AttachmentCount": "@variables('ProcessedCount')",
+                                    "AttachmentLastProcessed": "@variables('CurrentTimestamp')",
+                                    "AttachmentStatus": "@if(equals(variables('FailedCount'), 0), 'Processed', concat('Partial: ', string(variables('FailedCount')), ' failed'))"
+                                }
+                            },
+                            "retryPolicy": {
+                                "type": "fixed",
+                                "count": 2,
+                                "interval": "PT15S"
+                            },
+                            "runAfter": {
+                                "For_Each_Attachment": [
+                                    "Succeeded"
+                                ]
+                            }
+                        }
+                    },
+                    "runAfter": {
+                        "Check_Item_Has_Attachments": [
+                            "Succeeded"
+                        ]
+                    }
+                },
+                "Handle_Processing_Failure": {
+                    "type": "Scope",
+                    "runAfter": {
+                        "Try_Process_Attachments": [
+                            "Failed",
+                            "TimedOut"
+                        ]
+                    },
+                    "actions": {
+                        "Log_Processing_Error": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "method": "post",
+                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/tables/@{encodeURIComponent('FlowErrorLog')}/items",
+                                "body": {
+                                    "Title": "IT Attachment Management - Processing Failed",
+                                    "FlowName": "@workflow().name",
+                                    "ItemID": "@variables('ItemID')",
+                                    "FormCode": "@variables('FormCode')",
+                                    "ErrorCode": "@{result('Try_Process_Attachments')?['error']?['code']}",
+                                    "ErrorMessage": "@{result('Try_Process_Attachments')?['error']?['message']}",
+                                    "Timestamp": "@utcNow()"
+                                }
+                            },
+                            "runAfter": {}
+                        },
+                        "Send_Admin_Alert": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "method": "post",
+                                "path": "/v2/Mail",
+                                "body": {
+                                    "To": "platform-admin@ioioi.onmicrosoft.com",
+                                    "Subject": "[ALERT] IT Attachment Management - Flow Failure - @{variables('FormCode')} #@{variables('ItemID')}",
+                                    "Body": "<html><body style='font-family:Segoe UI,Arial,sans-serif'><h3 style='color:#c62828'>Attachment Processing Failed</h3><table style='border-collapse:collapse;width:100%'><tr><td style='padding:8px;border:1px solid #e0e0e0;font-weight:600;width:150px'>Item ID</td><td style='padding:8px;border:1px solid #e0e0e0'>@{variables('ItemID')}</td></tr><tr><td style='padding:8px;border:1px solid #e0e0e0;font-weight:600'>Form Code</td><td style='padding:8px;border:1px solid #e0e0e0'>@{variables('FormCode')}</td></tr><tr><td style='padding:8px;border:1px solid #e0e0e0;font-weight:600'>Error</td><td style='padding:8px;border:1px solid #e0e0e0;color:#c62828'>@{result('Try_Process_Attachments')?['error']?['message']}</td></tr><tr><td style='padding:8px;border:1px solid #e0e0e0;font-weight:600'>Time</td><td style='padding:8px;border:1px solid #e0e0e0'>@utcNow()</td></tr></table></body></html>",
+                                    "IsHtml": true,
+                                    "Importance": "High"
+                                }
+                            },
+                            "runAfter": {
+                                "Log_Processing_Error": [
+                                    "Succeeded"
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "runAfter": {
+                "Initialize_Attachment_Variables": [
+                    "Succeeded"
+                ]
+            }
+        },
+        "Skip_No_Attachments": {
+            "type": "Compose",
+            "inputs": "No attachments found on item @{variables('ItemID')}. Flow execution complete.",
+            "runAfter": {
+                "Check_Item_Has_Attachments": [
+                    "Succeeded",
+                    "Skipped"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Uniform Request - HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3035",
+                        "secondary-fixed": "#78fc9c",
+                        "primary-container": "#004f93",
+                        "on-surface": "#191c20",
+                        "on-primary-container": "#9ac2ff",
+                        "secondary": "#006d33",
+                        "outline-variant": "#c2c6d2",
+                        "background": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "surface-variant": "#e1e2e8",
+                        "surface-container": "#ededf4",
+                        "inverse-primary": "#a5c8ff",
+                        "tertiary-container": "#6d4600",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed": "#00210b",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-fixed": "#d4e3ff",
+                        "on-tertiary-container": "#ffb02f",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#4e3100",
+                        "on-secondary-container": "#007236",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#75f999",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#225fa4",
+                        "on-tertiary-fixed": "#291800",
+                        "on-surface-variant": "#424751",
+                        "on-error": "#ffffff",
+                        "primary": "#00386b",
+                        "tertiary-fixed": "#ffddb4",
+                        "surface": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#005225",
+                        "on-background": "#191c20",
+                        "surface-container-highest": "#e1e2e8",
+                        "surface-container-high": "#e7e8ee",
+                        "surface-container-low": "#f3f3fa",
+                        "secondary-fixed-dim": "#5adf82",
+                        "on-primary-fixed-variant": "#004785",
+                        "error": "#ba1a1a",
+                        "outline": "#727782",
+                        "tertiary-fixed-dim": "#ffb952",
+                        "surface-dim": "#d9dae0",
+                        "inverse-on-surface": "#f0f0f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "margin-desktop": "48px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "max-width": "1440px",
+                        "unit": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Work Sans"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Work Sans"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Work Sans"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Work Sans"],
+                        "headline-xl": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .active-tab-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background-color: #004f93;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .form-card {
+            box-shadow: 0px 4px 12px rgba(0, 79, 147, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">HR Suite</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:flex items-center bg-surface-container rounded-lg px-sm py-xs">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-64" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="flex items-center gap-sm pl-md border-l border-outline-variant">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a middle-aged HR executive with a warm smile, wearing a sharp corporate blazer against a softly blurred office environment. The lighting is professional and high-key, maintaining the clean, modern aesthetic of a corporate light-mode interface with subtle blue undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQVgIEa5P_Oqju3xWelY-X5wcZKf1CtnD_OidZNCefKXp7FedhTWJZHk8d-CrFfPkQ9SjtCaPobzSoz_3rlmyWPCZVhPIkIcWlI8WiGkoPhubmAsNmZBkI8_0_xmKweSAnbN_tRv1TyxCKNcxyNPT_Vva0ctEzyM6Rvwz_0ZirohoyuSdsBYWR3BJ_cS6iBfFs1PyrW5g3fSMMRzIE42mKwUSehNW35lsDUANEH-4YNeGx1ThE33gXdenIpELb9XUUaZXCczfXkxdC"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant/10">
+<div class="px-md mb-lg">
+<div class="p-md bg-white dark:bg-primary-container rounded-xl shadow-sm mb-md">
+<p class="font-label-sm text-outline mb-xs">HR Administrator</p>
+<p class="font-label-md text-primary font-bold">Good Morning</p>
+</div>
+<button class="w-full py-md px-lg bg-primary text-on-primary rounded-lg flex items-center justify-center gap-sm transition-all duration-200 active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">add</span>
+<span class="font-label-md">New Requisition</span>
+</button>
+</div>
+<nav class="flex-1 overflow-y-auto custom-scrollbar px-sm space-y-xs">
+<a class="flex items-center gap-md px-md py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label-md">Manpower Req</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">exit_to_app</span>
+<span class="font-label-md">Exits</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-primary bg-white dark:bg-primary-container border-l-4 border-primary shadow-sm font-bold" href="#">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="font-label-md">Uniforms</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md">Training</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span class="font-label-md">Resource Booking</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto px-sm pt-md border-t border-outline-variant/10">
+<a class="flex items-center gap-md px-md py-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-error hover:bg-error-container/20 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 p-gutter h-[calc(100vh-64px)] overflow-y-auto custom-scrollbar">
+<div class="max-w-max-width mx-auto">
+<!-- Page Header & Tabs -->
+<div class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-md">Uniform Request Management</h1>
+<div class="relative flex gap-xl border-b border-outline-variant">
+<button class="pb-md px-xs font-label-md text-primary transition-colors relative z-10" id="tab-new-request" onclick="switchTab('new-request')">
+                        New Request
+                    </button>
+<button class="pb-md px-xs font-label-md text-on-surface-variant hover:text-primary transition-colors relative z-10" id="tab-my-requests" onclick="switchTab('my-requests')">
+                        My Requests
+                    </button>
+<div class="active-tab-indicator w-24" id="active-tab-bar"></div>
+</div>
+</div>
+<!-- Content Container -->
+<div class="block animate-in fade-in duration-500" id="new-request-content">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Form Section -->
+<div class="lg:col-span-2">
+<div class="bg-surface-container-lowest p-xl rounded-xl form-card">
+<h2 class="font-headline-sm text-headline-sm mb-lg text-primary">Uniform Details</h2>
+<form class="space-y-lg" onsubmit="event.preventDefault();">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-sm text-outline">Employee Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">person</span>
+<input class="w-full pl-xl pr-md py-md bg-background border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search or enter name" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-sm text-outline">Uniform Type</label>
+<select class="w-full px-md py-md bg-background border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+<option>Executive Shirt (Blue)</option>
+<option>Formal Trousers (Charcoal)</option>
+<option>Safety Vest (High-Vis)</option>
+<option>Polo Shirt (Navy)</option>
+<option>Laboratory Coat</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-sm text-outline">Size</label>
+<select class="w-full px-md py-md bg-background border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+<option>Small (S)</option>
+<option>Medium (M)</option>
+<option>Large (L)</option>
+<option>Extra Large (XL)</option>
+<option>Double XL (2XL)</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-sm text-outline">Gender</label>
+<div class="flex gap-sm h-[48px]">
+<button class="flex-1 border border-outline-variant rounded-lg font-label-md flex items-center justify-center gap-xs hover:border-primary hover:text-primary transition-all active:bg-primary-fixed" type="button">
+<span class="material-symbols-outlined">male</span> Male
+                                            </button>
+<button class="flex-1 border border-outline-variant rounded-lg font-label-md flex items-center justify-center gap-xs hover:border-primary hover:text-primary transition-all active:bg-primary-fixed" type="button">
+<span class="material-symbols-outlined">female</span> Female
+                                            </button>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-sm text-outline">Quantity</label>
+<div class="flex items-center">
+<button class="w-12 h-[48px] bg-surface-container rounded-l-lg border-y border-l border-outline-variant hover:bg-surface-container-high transition-colors" type="button">-</button>
+<input class="w-full h-[48px] text-center border-y border-outline-variant bg-background focus:ring-0" type="number" value="1"/>
+<button class="w-12 h-[48px] bg-surface-container rounded-r-lg border-y border-r border-outline-variant hover:bg-surface-container-high transition-colors" type="button">+</button>
+</div>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-sm text-outline">Reason for Request</label>
+<textarea class="w-full px-md py-md bg-background border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none" placeholder="e.g. New joining, damage replacement, size change..." rows="4"></textarea>
+</div>
+<div class="flex justify-end gap-md pt-md">
+<button class="px-xl py-md text-primary font-label-md hover:bg-primary-fixed rounded-lg transition-colors" type="button">Save as Draft</button>
+<button class="px-xl py-md bg-primary text-on-primary font-label-md rounded-lg shadow-lg shadow-primary/10 hover:shadow-xl transition-all active:scale-95" type="submit">Submit Request</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Guidelines / Summary -->
+<div class="space-y-lg">
+<div class="bg-primary-container p-xl rounded-xl text-on-primary-container shadow-lg">
+<h3 class="font-headline-sm mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">info</span> Guidelines
+                            </h3>
+<ul class="space-y-md font-body-sm opacity-90">
+<li class="flex gap-sm"><span class="material-symbols-outlined text-sm">check_circle</span> Employees are eligible for 2 sets per year.</li>
+<li class="flex gap-sm"><span class="material-symbols-outlined text-sm">check_circle</span> Replacements for damage require manager approval.</li>
+<li class="flex gap-sm"><span class="material-symbols-outlined text-sm">check_circle</span> Standard lead time is 5-7 business days.</li>
+</ul>
+</div>
+<div class="bg-surface-container-lowest p-xl rounded-xl form-card">
+<h3 class="font-label-md text-primary mb-md">Current Inventory Status</h3>
+<div class="space-y-md">
+<div class="flex justify-between items-center">
+<span class="font-body-sm">Blue Shirts (M)</span>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded text-xs font-bold uppercase">In Stock</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm">Safety Boots (All)</span>
+<span class="px-sm py-xs bg-error-container text-on-error-container rounded text-xs font-bold uppercase">Low Stock</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm">Polo Shirts (L)</span>
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded text-xs font-bold uppercase">In Stock</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- My Requests Content (Hidden initially) -->
+<div class="hidden animate-in fade-in duration-500" id="my-requests-content">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg">
+<!-- Request Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl form-card overflow-hidden border-l-4 border-secondary transition-transform hover:-translate-y-1">
+<div class="p-lg">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-sm text-outline">UR ID: #2024-8812</p>
+<h4 class="font-headline-sm text-on-surface">Executive Shirt</h4>
+</div>
+<span class="px-md py-xs bg-[rgba(0,166,81,0.1)] text-[#00A651] rounded-full text-xs font-bold">Approved</span>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div>
+<p class="font-label-sm text-outline">Size</p>
+<p class="font-body-md">Medium (M)</p>
+</div>
+<div>
+<p class="font-label-sm text-outline">Quantity</p>
+<p class="font-body-md">2 Units</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-md border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-sm">calendar_today</span>
+<span class="text-xs text-outline">Oct 12, 2023</span>
+</div>
+<button class="text-primary font-label-md flex items-center gap-xs hover:underline">
+                                    Track <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Request Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl form-card overflow-hidden border-l-4 border-tertiary transition-transform hover:-translate-y-1">
+<div class="p-lg">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-sm text-outline">UR ID: #2024-9045</p>
+<h4 class="font-headline-sm text-on-surface">Safety Boots</h4>
+</div>
+<span class="px-md py-xs bg-[rgba(255,170,0,0.1)] text-[#B27700] rounded-full text-xs font-bold">Pending</span>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div>
+<p class="font-label-sm text-outline">Size</p>
+<p class="font-body-md">UK 10</p>
+</div>
+<div>
+<p class="font-label-sm text-outline">Quantity</p>
+<p class="font-body-md">1 Unit</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-md border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-sm">calendar_today</span>
+<span class="text-xs text-outline">Today</span>
+</div>
+<button class="text-outline font-label-md flex items-center gap-xs cursor-not-allowed">
+                                    Details <span class="material-symbols-outlined text-sm">lock</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Request Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl form-card overflow-hidden border-l-4 border-primary transition-transform hover:-translate-y-1">
+<div class="p-lg">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-sm text-outline">UR ID: #2024-8700</p>
+<h4 class="font-headline-sm text-on-surface">Polo T-Shirt</h4>
+</div>
+<span class="px-md py-xs bg-surface-container-high text-on-surface-variant rounded-full text-xs font-bold">Processing</span>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div>
+<p class="font-label-sm text-outline">Size</p>
+<p class="font-body-md">Large (L)</p>
+</div>
+<div>
+<p class="font-label-sm text-outline">Quantity</p>
+<p class="font-body-md">3 Units</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-md border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-sm">calendar_today</span>
+<span class="text-xs text-outline">Sep 28, 2023</span>
+</div>
+<button class="text-primary font-label-md flex items-center gap-xs hover:underline">
+                                    Track <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tabId) {
+            const newRequestTab = document.getElementById('tab-new-request');
+            const myRequestsTab = document.getElementById('tab-my-requests');
+            const indicator = document.getElementById('active-tab-bar');
+            
+            const newRequestContent = document.getElementById('new-request-content');
+            const myRequestsContent = document.getElementById('my-requests-content');
+
+            if (tabId === 'new-request') {
+                newRequestTab.classList.add('text-primary');
+                newRequestTab.classList.remove('text-on-surface-variant');
+                myRequestsTab.classList.remove('text-primary');
+                myRequestsTab.classList.add('text-on-surface-variant');
+                
+                indicator.style.left = '0px';
+                indicator.style.width = newRequestTab.offsetWidth + 'px';
+                
+                newRequestContent.classList.remove('hidden');
+                myRequestsContent.classList.add('hidden');
+            } else {
+                myRequestsTab.classList.add('text-primary');
+                myRequestsTab.classList.remove('text-on-surface-variant');
+                newRequestTab.classList.remove('text-primary');
+                newRequestTab.classList.add('text-on-surface-variant');
+                
+                indicator.style.left = (newRequestTab.offsetWidth + 32) + 'px'; // 32 is gap-xl (2rem)
+                indicator.style.width = myRequestsTab.offsetWidth + 'px';
+                
+                myRequestsContent.classList.remove('hidden');
+                newRequestContent.classList.add('hidden');
+            }
+        }
+
+        // Initialize indicator position
+        window.onload = () => {
+            const newRequestTab = document.getElementById('tab-new-request');
+            const indicator = document.getElementById('active-tab-bar');
+            indicator.style.width = newRequestTab.offsetWidth + 'px';
+        };
+    </script>
+</body></html>

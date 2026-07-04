@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "skill-creator",
+  "pluginId": "ptah-core",
+  "version": null,
+  "sourceHash": "sha256:21d2ab556920cfd6c365cd4d3d296c0028e35c0279d4b79560acb0c1506e8ba5",
+  "clonedAt": 1781955149448,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:21d2ab556920cfd6c365cd4d3d296c0028e35c0279d4b79560acb0c1506e8ba5"
+}

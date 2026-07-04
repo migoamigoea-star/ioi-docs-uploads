@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "react-nx-patterns",
+  "pluginId": "ptah-react",
+  "version": null,
+  "sourceHash": "sha256:8a132eae7ef0218e0b919656101165f7c692687115d1754b6533ffcbaf52a605",
+  "clonedAt": 1781955153969,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:8a132eae7ef0218e0b919656101165f7c692687115d1754b6533ffcbaf52a605"
+}

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contractor Registration | HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#9ac2ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#5adf82",
+                        "inverse-primary": "#a5c8ff",
+                        "tertiary-fixed": "#ffddb4",
+                        "surface": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#005225",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#225fa4",
+                        "on-background": "#191c20",
+                        "surface-container": "#ededf4",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#78fc9c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e8ee",
+                        "primary-container": "#004f93",
+                        "inverse-surface": "#2e3035",
+                        "inverse-on-surface": "#f0f0f7",
+                        "secondary": "#006d33",
+                        "on-secondary-fixed": "#00210b",
+                        "surface-container-low": "#f3f3fa",
+                        "background": "#f9f9ff",
+                        "primary": "#00386b",
+                        "on-tertiary-fixed": "#291800",
+                        "secondary-container": "#75f999",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c3a",
+                        "on-primary-fixed-variant": "#004785",
+                        "on-tertiary-container": "#ffb02f",
+                        "on-secondary-container": "#007236",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-dim": "#d9dae0",
+                        "surface-variant": "#e1e2e8",
+                        "on-surface": "#191c20",
+                        "tertiary": "#4e3100",
+                        "on-surface-variant": "#424751",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb952",
+                        "tertiary-container": "#6d4600",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c2c6d2",
+                        "surface-container-highest": "#e1e2e8",
+                        "outline": "#727782"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1440px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Work Sans"],
+                        "headline-sm": ["Work Sans"],
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Work Sans"],
+                        "headline-lg": ["Work Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">HR Suite</span>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<nav class="flex gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Dashboard</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md" href="#">Contractors</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-md border-l border-outline-variant pl-lg">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container transition-colors p-2 rounded-full">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container transition-colors p-2 rounded-full">help</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate HR executive with a clean, focused expression, wearing a navy blue blazer. The background is a blurred high-end office interior with soft sunlight and glass partitions, maintaining a corporate and modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Xp_fgwn-KU7oFNBh73283-mZ8Rpi9vO-v0PtCf0x4b0q6wBREUwURNAKFICyJIs1nhwO7b-BrlUggnCZRGZFaZaxXg_OD1_sJIIaCZdzDFRyDYYXNRsm08mlkQ2TIgDqF2h7X4XqlNIKYPZoJ7F9NIXuNBsfYxoKflpWPplKNBuO20eeKgOkn7wMAk3vm9VhIc_6sDRQ3COjS_6bpKWv37J3_2R1G1MdXAQhD2XENYwjV7EeNTNin0KQFDAGJnSaRIeccSqTrxqN"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low dark:bg-inverse-surface">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm p-sm bg-surface-container-lowest rounded-xl mb-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Good Morning</p>
+<p class="text-[12px] text-on-surface-variant">HR Administrator</p>
+</div>
+</div>
+<button class="w-full bg-primary-container text-white py-sm rounded-lg flex items-center justify-center gap-sm transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="font-label-md">New Requisition</span>
+</button>
+</div>
+<nav class="flex-1 overflow-y-auto px-xs hide-scrollbar">
+<div class="space-y-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span> Home
+                </a>
+<a class="flex items-center gap-md px-md py-sm text-primary bg-white border-l-4 border-primary font-label-md" href="#">
+<span class="material-symbols-outlined">person_add</span> Manpower Req
+                </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">fact_check</span> Approvals
+                </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">exit_to_app</span> Exits
+                </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">checkroom</span> Uniforms
+                </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">school</span> Training
+                </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">schedule</span> Attendance
+                </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">meeting_room</span> Resource Booking
+                </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span> Analytics
+                </a>
+</div>
+</nav>
+<div class="mt-auto px-xs pt-md border-t border-outline-variant/30">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" href="#">
+<span class="material-symbols-outlined">logout</span> Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-16 min-h-screen bg-[#F0F5FA]">
+<div class="max-w-[1440px] mx-auto px-gutter py-xl">
+<!-- Breadcrumbs & Header -->
+<div class="mb-lg">
+<nav class="flex text-label-sm text-on-surface-variant mb-xs">
+<span>Manpower Management</span>
+<span class="mx-2">/</span>
+<span class="text-primary font-semibold">Contractor Registration</span>
+</nav>
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">New Contractor Registration</h1>
+<p class="text-on-surface-variant mt-xs">Complete the five-step process to onboard a new service provider.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-lg py-sm border border-primary text-primary rounded-lg font-label-md hover:bg-surface-container transition-all">Save Draft</button>
+<button class="px-lg py-sm bg-primary-container text-white rounded-lg font-label-md hover:opacity-90 shadow-md transition-all">Submit Registration</button>
+</div>
+</div>
+</div>
+<!-- Tabs Section -->
+<div class="bg-white rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] overflow-hidden">
+<div class="flex border-b border-outline-variant bg-surface-container-low">
+<button class="tab-trigger flex-1 py-lg px-md font-label-md flex items-center justify-center gap-sm border-b-2 border-primary text-primary bg-white transition-all" id="tab-btn-project" onclick="switchTab('project')">
+<span class="material-symbols-outlined">assignment</span> Project
+                    </button>
+<button class="tab-trigger flex-1 py-lg px-md font-label-md flex items-center justify-center gap-sm text-on-surface-variant hover:bg-surface-container transition-all" id="tab-btn-company" onclick="switchTab('company')">
+<span class="material-symbols-outlined">corporate_fare</span> Company
+                    </button>
+<button class="tab-trigger flex-1 py-lg px-md font-label-md flex items-center justify-center gap-sm text-on-surface-variant hover:bg-surface-container transition-all" id="tab-btn-workers" onclick="switchTab('workers')">
+<span class="material-symbols-outlined">groups</span> Workers
+                    </button>
+<button class="tab-trigger flex-1 py-lg px-md font-label-md flex items-center justify-center gap-sm text-on-surface-variant hover:bg-surface-container transition-all" id="tab-btn-checklist" onclick="switchTab('checklist')">
+<span class="material-symbols-outlined">fact_check</span> Checklist
+                    </button>
+<button class="tab-trigger flex-1 py-lg px-md font-label-md flex items-center justify-center gap-sm text-on-surface-variant hover:bg-surface-container transition-all" id="tab-btn-approval" onclick="switchTab('approval')">
+<span class="material-symbols-outlined">verified_user</span> Approval
+                    </button>
+</div>
+<div class="p-xl">
+<!-- Tab: Project -->
+<div class="tab-content active" id="project">
+<div class="grid grid-cols-12 gap-lg">
+<div class="col-span-8 space-y-lg">
+<div class="grid grid-cols-2 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Project Name</label>
+<input class="w-full border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="e.g. Phase 2 Facility Expansion" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Project Reference ID</label>
+<input class="w-full border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="PRJ-2024-001" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Project Description</label>
+<textarea class="w-full border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Briefly describe the scope of work..." rows="4"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Contract Start Date</label>
+<input class="w-full border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="date"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Expected End Date</label>
+<input class="w-full border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="date"/>
+</div>
+</div>
+</div>
+<div class="col-span-4 bg-surface-container-low rounded-xl p-lg border border-outline-variant/30">
+<h3 class="font-headline-sm text-primary mb-md">Project Summary</h3>
+<div class="space-y-md">
+<div class="flex justify-between items-center py-sm border-b border-outline-variant/50">
+<span class="text-on-surface-variant">Status</span>
+<span class="bg-warning-container text-on-warning-container px-sm py-xs rounded text-[10px] font-bold uppercase tracking-wider bg-orange-100 text-orange-700">Draft</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-outline-variant/50">
+<span class="text-on-surface-variant">Created By</span>
+<span class="text-on-surface font-medium">Admin User</span>
+</div>
+<div class="flex justify-between items-center py-sm">
+<span class="text-on-surface-variant">Last Modified</span>
+<span class="text-on-surface font-medium">Oct 24, 2023</span>
+</div>
+</div>
+<div class="mt-xl p-md bg-primary/5 rounded-lg border border-primary/10">
+<p class="text-sm text-primary font-medium flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">info</span> Guidance
+                                    </p>
+<p class="text-[12px] text-on-surface-variant mt-xs">Ensure the project timeline matches the signed Master Service Agreement (MSA) dates.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab: Company -->
+<div class="tab-content" id="company">
+<div class="grid grid-cols-1 gap-lg">
+<div class="grid grid-cols-3 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Company Legal Name</label>
+<input class="w-full border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary outline-none" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Registration Number</label>
+<input class="w-full border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary outline-none" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Industry Sector</label>
+<select class="w-full border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary outline-none">
+<option>Construction</option>
+<option>IT Services</option>
+<option>Maintenance</option>
+<option>Logistics</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Registered Office Address</label>
+<textarea class="w-full border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary outline-none" rows="3"></textarea>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface">Contact Representative</label>
+<div class="grid grid-cols-2 gap-md">
+<input class="border border-outline-variant rounded-lg p-md" placeholder="Full Name" type="text"/>
+<input class="border border-outline-variant rounded-lg p-md" placeholder="Email Address" type="email"/>
+</div>
+<input class="w-full mt-sm border border-outline-variant rounded-lg p-md" placeholder="Phone Number" type="tel"/>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-lg mt-md">
+<h3 class="font-label-md text-primary mb-md uppercase tracking-wider">Compliance Documents</h3>
+<div class="grid grid-cols-3 gap-lg">
+<div class="p-lg border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center text-center hover:border-primary transition-all cursor-pointer bg-surface">
+<span class="material-symbols-outlined text-primary text-[32px] mb-sm">upload_file</span>
+<p class="font-label-md">SSM Certificate</p>
+<p class="text-[11px] text-on-surface-variant">PDF, JPG up to 10MB</p>
+</div>
+<div class="p-lg border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center text-center hover:border-primary transition-all cursor-pointer bg-surface">
+<span class="material-symbols-outlined text-primary text-[32px] mb-sm">upload_file</span>
+<p class="font-label-md">CIDB License</p>
+<p class="text-[11px] text-on-surface-variant">PDF, JPG up to 10MB</p>
+</div>
+<div class="p-lg border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center text-center hover:border-primary transition-all cursor-pointer bg-surface">
+<span class="material-symbols-outlined text-primary text-[32px] mb-sm">upload_file</span>
+<p class="font-label-md">Company Profile</p>
+<p class="text-[11px] text-on-surface-variant">PDF, JPG up to 10MB</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab: Workers -->
+<div class="tab-content" id="workers">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-primary">Deployed Workforce <span class="text-on-surface-variant font-normal text-sm">(Max 20)</span></h3>
+<button class="flex items-center gap-xs px-md py-sm bg-secondary text-white rounded-lg font-label-md hover:bg-on-secondary-container transition-all" onclick="addRow()">
+<span class="material-symbols-outlined">person_add</span> Add Worker
+                            </button>
+</div>
+<div class="overflow-x-auto rounded-lg border border-outline-variant">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant">
+<th class="px-md py-lg font-label-md text-on-surface">#</th>
+<th class="px-md py-lg font-label-md text-on-surface">Full Name</th>
+<th class="px-md py-lg font-label-md text-on-surface">Nationality</th>
+<th class="px-md py-lg font-label-md text-on-surface">NRIC / Passport</th>
+<th class="px-md py-lg font-label-md text-on-surface">CIDB Green Card</th>
+<th class="px-md py-lg font-label-md text-on-surface">Vaccination Status</th>
+<th class="px-md py-lg font-label-md text-on-surface text-center">Action</th>
+</tr>
+</thead>
+<tbody id="worker-table-body">
+<!-- Rows injected via JS -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Tab: Checklist -->
+<div class="tab-content" id="checklist">
+<div class="max-w-4xl mx-auto space-y-lg">
+<div class="bg-surface-container-low p-lg rounded-xl">
+<h3 class="font-label-md text-primary mb-md">MANDATORY SAFETY COMPLIANCE</h3>
+<div class="space-y-md">
+<label class="flex items-start gap-md p-md bg-white rounded-lg border border-outline-variant cursor-pointer hover:shadow-sm transition-all">
+<input class="mt-1 w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-label-md text-on-surface">Personal Protective Equipment (PPE) Agreement</p>
+<p class="text-sm text-on-surface-variant">Contractor confirms all workers will be provided with approved helmet, vest, and boots.</p>
+</div>
+</label>
+<label class="flex items-start gap-md p-md bg-white rounded-lg border border-outline-variant cursor-pointer hover:shadow-sm transition-all">
+<input class="mt-1 w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-label-md text-on-surface">Safety Induction Completion</p>
+<p class="text-sm text-on-surface-variant">All workers have undergone the initial corporate safety training module.</p>
+</div>
+</label>
+<label class="flex items-start gap-md p-md bg-white rounded-lg border border-outline-variant cursor-pointer hover:shadow-sm transition-all">
+<input class="mt-1 w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-label-md text-on-surface">Risk Assessment &amp; Method Statement (RAMS)</p>
+<p class="text-sm text-on-surface-variant">Detailed RAMS document has been uploaded and approved by the Site Manager.</p>
+</div>
+</label>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl">
+<h3 class="font-label-md text-primary mb-md">ADMINISTRATIVE CHECKLIST</h3>
+<div class="space-y-md">
+<label class="flex items-start gap-md p-md bg-white rounded-lg border border-outline-variant cursor-pointer hover:shadow-sm transition-all">
+<input class="mt-1 w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-label-md text-on-surface">Valid Professional Indemnity Insurance</p>
+<p class="text-sm text-on-surface-variant">Insurance validity must exceed the project end date.</p>
+</div>
+</label>
+<label class="flex items-start gap-md p-md bg-white rounded-lg border border-outline-variant cursor-pointer hover:shadow-sm transition-all">
+<input class="mt-1 w-5 h-5 rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-label-md text-on-surface">Bank Account Verification</p>
+<p class="text-sm text-on-surface-variant">Official bank statement or header for payment processing.</p>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab: Approval -->
+<div class="tab-content" id="approval">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- HR Verification Section -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="bg-primary/5 p-lg border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">verified</span>
+<h3 class="font-headline-sm text-primary">HR Verification</h3>
+</div>
+<span class="bg-orange-100 text-orange-700 text-[10px] px-sm py-xs rounded font-bold">PENDING</span>
+</div>
+<div class="p-lg space-y-lg">
+<div class="flex items-start gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+<div>
+<p class="font-label-md">Assigned Reviewer</p>
+<p class="text-sm text-on-surface-variant">Sarah Jenkins (Senior HR Specialist)</p>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="text-sm font-medium text-on-surface-variant">Reviewer Comments</label>
+<textarea class="w-full bg-surface p-md rounded-lg border border-outline-variant text-sm italic text-on-surface-variant" disabled="" placeholder="Awaiting review..." rows="3"></textarea>
+</div>
+<div class="p-md bg-surface rounded-lg flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">history</span>
+<p class="text-[12px] text-on-surface-variant">Workflow initiated on Oct 24, 2023 at 09:15 AM</p>
+</div>
+</div>
+</div>
+<!-- SHE Approval Section -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="bg-secondary/5 p-lg border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">health_and_safety</span>
+<h3 class="font-headline-sm text-secondary">SHE Approval</h3>
+</div>
+<span class="bg-orange-100 text-orange-700 text-[10px] px-sm py-xs rounded font-bold">PENDING</span>
+</div>
+<div class="p-lg space-y-lg">
+<div class="flex items-start gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">shield_person</span>
+</div>
+<div>
+<p class="font-label-md">Safety Officer</p>
+<p class="text-sm text-on-surface-variant">David Chen (Head of Safety &amp; Environment)</p>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="text-sm font-medium text-on-surface-variant">Reviewer Comments</label>
+<textarea class="w-full bg-surface p-md rounded-lg border border-outline-variant text-sm italic text-on-surface-variant" disabled="" placeholder="Awaiting review..." rows="3"></textarea>
+</div>
+<div class="p-md bg-surface rounded-lg flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">timer</span>
+<p class="text-[12px] text-on-surface-variant">Average turnaround time: 4.5 hours</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-xl p-lg bg-surface-container-high rounded-xl text-center border border-outline-variant">
+<p class="text-on-surface-variant font-label-md">Final submission will notify both HR and SHE departments automatically.</p>
+<div class="flex justify-center gap-md mt-md">
+<button class="px-xl py-md bg-primary-container text-white rounded-lg font-bold shadow-lg transition-all active:scale-95 flex items-center gap-sm hover:brightness-110">
+<span class="material-symbols-outlined">send</span> Final Submission
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Remove active style from all buttons
+            document.querySelectorAll('.tab-trigger').forEach(btn => {
+                btn.classList.remove('text-primary', 'border-b-2', 'border-primary', 'bg-white');
+                btn.classList.add('text-on-surface-variant');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            // Add active style to selected button
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            activeBtn.classList.remove('text-on-surface-variant');
+            activeBtn.classList.add('text-primary', 'border-b-2', 'border-primary', 'bg-white');
+        }
+
+        let workerCount = 0;
+        const maxWorkers = 20;
+
+        function addRow() {
+            if (workerCount >= maxWorkers) {
+                alert("Maximum worker limit of 20 reached.");
+                return;
+            }
+            
+            workerCount++;
+            const tbody = document.getElementById('worker-table-body');
+            const row = document.createElement('tr');
+            row.className = "hover:bg-surface-container transition-all border-b border-outline-variant/30";
+            row.id = `worker-row-${workerCount}`;
+            
+            row.innerHTML = `
+                <td class="px-md py-sm font-label-md text-on-surface-variant">${workerCount}</td>
+                <td class="px-md py-sm">
+                    <input type="text" placeholder="Full Name" class="w-full border border-outline-variant rounded p-sm text-sm focus:ring-1 focus:ring-primary outline-none">
+                </td>
+                <td class="px-md py-sm">
+                    <select class="w-full border border-outline-variant rounded p-sm text-sm focus:ring-1 focus:ring-primary outline-none">
+                        <option>Local</option>
+                        <option>Foreign Worker</option>
+                    </select>
+                </td>
+                <td class="px-md py-sm">
+                    <input type="text" placeholder="ID Number" class="w-full border border-outline-variant rounded p-sm text-sm">
+                </td>
+                <td class="px-md py-sm">
+                    <input type="text" placeholder="GC1234567" class="w-full border border-outline-variant rounded p-sm text-sm">
+                </td>
+                <td class="px-md py-sm">
+                    <select class="w-full border border-outline-variant rounded p-sm text-sm">
+                        <option>Fully Vaccinated</option>
+                        <option>Not Vaccinated</option>
+                        <option>Exempted</option>
+                    </select>
+                </td>
+                <td class="px-md py-sm text-center">
+                    <button onclick="deleteRow(${workerCount})" class="text-error hover:bg-error-container p-2 rounded-full transition-all">
+                        <span class="material-symbols-outlined text-[20px]">delete</span>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        function deleteRow(id) {
+            const row = document.getElementById(`worker-row-${id}`);
+            if (row) {
+                row.remove();
+                // Simple re-index logic could be added here if needed
+            }
+        }
+
+        // Initialize with one row
+        window.onload = () => {
+            addRow();
+        };
+    </script>
+</body></html>

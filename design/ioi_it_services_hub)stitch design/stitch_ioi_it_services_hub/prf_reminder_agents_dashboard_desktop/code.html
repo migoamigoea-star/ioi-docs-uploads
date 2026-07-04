@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PRF Reminder Agents - IOI Services Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-surface-variant": "#41493e",
+                    "on-surface": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "secondary": "#0051d5",
+                    "on-primary-fixed": "#002203",
+                    "surface-dim": "#d2d9f4",
+                    "inverse-surface": "#283044",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-secondary-container": "#fefcff",
+                    "surface-tint": "#2a6b2c",
+                    "secondary-fixed": "#dbe1ff",
+                    "inverse-on-surface": "#eef0ff",
+                    "tertiary": "#323c45",
+                    "secondary-container": "#316bf3",
+                    "on-secondary-fixed": "#00174b",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#717a6d",
+                    "primary": "#00450d",
+                    "surface-container": "#eaedff",
+                    "primary-fixed-dim": "#91d78a",
+                    "surface-container-low": "#f2f3ff",
+                    "tertiary-fixed": "#dae3f0",
+                    "surface-container-highest": "#dae2fd",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "surface-variant": "#dae2fd",
+                    "surface-container-high": "#e2e7ff",
+                    "on-tertiary-fixed": "#131d25",
+                    "on-tertiary-container": "#bcc6d2",
+                    "on-secondary": "#ffffff",
+                    "surface": "#faf8ff",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#49535d",
+                    "inverse-primary": "#91d78a",
+                    "on-primary-container": "#90d689",
+                    "on-background": "#131b2e",
+                    "primary-container": "#1b5e20",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "primary-fixed": "#acf4a4",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#faf8ff",
+                    "outline-variant": "#c0c9bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "column_count": "12",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "margin": "24px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "display": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "code": ["Courier Prime"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-4 z-50 bg-surface dark:bg-on-surface border-r border-outline-variant dark:border-on-surface-variant w-[240px]">
+<div class="px-md mb-xl flex flex-col gap-xs">
+<h1 class="font-headline-md text-headline-md font-black text-primary dark:text-primary-fixed">IOI Corp</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">IT Services Hub</p>
+</div>
+<nav class="flex-1 flex flex-col gap-base">
+<!-- Active Tab: Dashboard -->
+<a class="bg-surface-container-high dark:bg-secondary-container text-primary dark:text-on-secondary-container border-l-4 border-primary dark:border-primary-fixed font-bold flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">assignment_late</span>
+<span class="font-label-md text-label-md">Requests</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings_applications</span>
+<span class="font-label-md text-label-md">SAP</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-md pb-lg flex flex-col gap-base">
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[240px] flex-1 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-lg h-16 z-40 bg-surface-container-lowest dark:bg-on-surface border-b border-outline-variant dark:border-on-surface-variant shadow-sm sticky top-0">
+<div class="flex items-center gap-md">
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed">PRF Reminder Agents</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-xl pr-md py-xs rounded bg-surface-container-low border border-outline-variant focus:ring-2 focus:ring-primary focus:outline-none text-body-sm transition-all w-64" placeholder="Search agents..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-xs rounded cursor-pointer active:opacity-80 transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-xs rounded cursor-pointer active:opacity-80 transition-colors">help</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-xs rounded cursor-pointer active:opacity-80 transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:opacity-80">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female IT administrator in her late 30s with short dark hair and glasses, wearing a business casual blazer. The background is a clean, softly blurred office setting with cool blue tones, matching a professional corporate atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxuD2pWFwUO_mf5PGK_F-WdaxOulYWz1u5T_yFVrTqFf2ArApiNat1NoRFbn1XpaGiCLVaxLEtnUsiBgEpdb5bGFN_pQnC3exdhO7p1HxXl3rpTYQ0JrOY8gzvlN5H8tYkYAn0NhQqm5RF7ZkTbVFMeuFBeaYtPnWcB49JdHoD2ZC6PFvxvuQZLq5BY8l2hMXr0tAwoNzSuMVD8B_EfjjWIanNrOmnX-Kgqc2CqrsUiGBxzpNn9cyx2Ob7WNCvd6NoyfTDOqPASNfm"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-lg space-y-lg max-w-[1400px] mx-auto">
+<!-- Breadcrumbs & Subtitle -->
+<div class="flex items-center justify-between">
+<div>
+<nav class="flex text-label-md font-label-md text-on-surface-variant mb-xs">
+<span>IT Program Request</span>
+<span class="mx-xs">/</span>
+<span class="text-primary font-bold">Reminder Agents</span>
+</nav>
+<h2 class="font-headline-md text-headline-md font-bold">[IT Department - Penang]</h2>
+</div>
+<div class="text-right">
+<p class="text-label-md font-label-md text-on-surface-variant">System Status: <span class="text-primary font-bold">Operational</span></p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Version 4.2.1-PROD</p>
+</div>
+</div>
+<!-- Agent Controls Bar -->
+<section class="bg-white border border-outline-variant rounded-lg p-md shadow-sm flex items-center justify-between">
+<div class="flex gap-md">
+<button class="bg-primary-container text-white px-lg py-sm rounded-lg font-label-bold text-label-bold flex items-center gap-sm hover:opacity-90 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                        Run All Reminders
+                    </button>
+<button class="border border-primary text-primary px-lg py-sm rounded-lg font-label-bold text-label-bold flex items-center gap-sm hover:bg-primary-fixed/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">rule_settings</span>
+                        Run Selected
+                    </button>
+<button class="border border-outline text-on-surface-variant px-lg py-sm rounded-lg font-label-bold text-label-bold flex items-center gap-sm hover:bg-surface-container-low active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                        Configure Schedule
+                    </button>
+</div>
+<div class="flex gap-xl text-right">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Last Run</p>
+<p class="text-body-md font-code text-on-surface">2026-06-28 08:00 AM</p>
+</div>
+<div class="border-l border-outline-variant h-8"></div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Next Run</p>
+<p class="text-body-md font-code text-primary font-bold">2026-06-29 08:00 AM</p>
+</div>
+</div>
+</section>
+<!-- Stage-Specific Reminder Agents (Cards) -->
+<section class="space-y-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Stage-Specific Reminder Agents</h3>
+<div class="bento-grid">
+<!-- Agent 1 -->
+<div class="bg-white border border-outline-variant rounded-lg p-md hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed/30 p-sm rounded-lg">history_edu</span>
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs truncate" title="ReminderPdgApproval">ReminderPdgApproval</h4>
+<div class="flex items-center gap-sm mb-md">
+<span class="px-sm py-0.5 rounded-full bg-yellow-100 text-yellow-800 text-label-md font-label-md">Pending Testing</span>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<p class="text-display font-display text-primary">23</p>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-tighter">Items queued</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward_ios</button>
+</div>
+</div>
+<!-- Agent 2 (Overdue/Red) -->
+<div class="bg-white border border-error/30 rounded-lg p-md hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-error bg-error-container/30 p-sm rounded-lg">gavel</span>
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs truncate" title="ReminderPdgTesting">ReminderPdgTesting</h4>
+<div class="flex items-center gap-sm mb-md">
+<span class="px-sm py-0.5 rounded-full bg-red-100 text-red-800 text-label-md font-label-md">Pending Approval</span>
+<span class="text-error font-bold text-label-md">Overdue: 5</span>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<p class="text-display font-display text-error">18</p>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-tighter">Items queued</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant group-hover:text-error transition-colors">arrow_forward_ios</button>
+</div>
+</div>
+<!-- Agent 3 -->
+<div class="bg-white border border-outline-variant rounded-lg p-md hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed/30 p-sm rounded-lg">supervisor_account</span>
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs truncate" title="ReminderPdgHOD">ReminderPdgHOD</h4>
+<div class="flex items-center gap-sm mb-md">
+<span class="px-sm py-0.5 rounded-full bg-yellow-100 text-yellow-800 text-label-md font-label-md">Pending HOD</span>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<p class="text-display font-display text-on-surface">12</p>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-tighter">Items queued</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward_ios</button>
+</div>
+</div>
+<!-- Agent 4 (Green) -->
+<div class="bg-white border border-outline-variant rounded-lg p-md hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-primary bg-primary-fixed/30 p-sm rounded-lg">edit_note</span>
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs truncate" title="ReminderPdgJustify">ReminderPdgJustify</h4>
+<div class="flex items-center gap-sm mb-md">
+<span class="px-sm py-0.5 rounded-full bg-green-100 text-green-800 text-label-md font-label-md">Pending Justify</span>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<p class="text-display font-display text-on-surface">8</p>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-tighter">Items queued</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward_ios</button>
+</div>
+</div>
+<!-- Agent 5 -->
+<div class="bg-white border border-outline-variant rounded-lg p-md hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed/30 p-sm rounded-lg">verified_user</span>
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs truncate" title="ReminderPdgAcceptance">ReminderPdgAcceptance</h4>
+<div class="flex items-center gap-sm mb-md">
+<span class="px-sm py-0.5 rounded-full bg-yellow-100 text-yellow-800 text-label-md font-label-md">Pending Acceptance</span>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<p class="text-display font-display text-on-surface">19</p>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-tighter">Items queued</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward_ios</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Agent Performance Table -->
+<section class="bg-white border border-outline-variant rounded-lg shadow-sm overflow-hidden">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-on-surface">Agent Performance</h3>
+<div class="flex gap-sm">
+<button class="material-symbols-outlined p-sm hover:bg-surface-container-high rounded transition-colors text-on-surface-variant">refresh</button>
+<button class="material-symbols-outlined p-sm hover:bg-surface-container-high rounded transition-colors text-on-surface-variant">download</button>
+<button class="material-symbols-outlined p-sm hover:bg-surface-container-high rounded transition-colors text-on-surface-variant">more_vert</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-label-md font-label-bold text-on-surface-variant uppercase tracking-wider">
+<th class="px-lg py-md border-b border-outline-variant">Agent Name</th>
+<th class="px-lg py-md border-b border-outline-variant">Last Run Time</th>
+<th class="px-lg py-md border-b border-outline-variant">Success Sent</th>
+<th class="px-lg py-md border-b border-outline-variant">Failed Attempt</th>
+<th class="px-lg py-md border-b border-outline-variant">Health Status</th>
+<th class="px-lg py-md border-b border-outline-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-lg py-md font-code text-body-md text-on-surface">ReminderPdgApproval</td>
+<td class="px-lg py-md font-code text-body-sm text-on-surface-variant">2026-06-28 08:00 AM</td>
+<td class="px-lg py-md">
+<span class="flex items-center gap-xs font-bold text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 15
+                                    </span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">0</td>
+<td class="px-lg py-md">
+<span class="px-sm py-0.5 rounded-full bg-green-100 text-green-800 text-label-md">Optimized</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-label-md font-label-bold">View Logs</button>
+</td>
+</tr>
+<!-- Row 2 (Warning) -->
+<tr class="hover:bg-primary-fixed/5 transition-colors group bg-red-50/30">
+<td class="px-lg py-md font-code text-body-md text-on-surface">ReminderPdgTesting</td>
+<td class="px-lg py-md font-code text-body-sm text-on-surface-variant">2026-06-28 08:00 AM</td>
+<td class="px-lg py-md">
+<span class="flex items-center gap-xs font-bold text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 12
+                                    </span>
+</td>
+<td class="px-lg py-md">
+<span class="flex items-center gap-xs font-bold text-error">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span> 1
+                                    </span>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-0.5 rounded-full bg-red-100 text-red-800 text-label-md">Investigation Req.</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-error hover:underline text-label-md font-label-bold">Fix Error</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-lg py-md font-code text-body-md text-on-surface">ReminderPdgHOD</td>
+<td class="px-lg py-md font-code text-body-sm text-on-surface-variant">2026-06-28 08:00 AM</td>
+<td class="px-lg py-md">
+<span class="flex items-center gap-xs font-bold text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 8
+                                    </span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">0</td>
+<td class="px-lg py-md">
+<span class="px-sm py-0.5 rounded-full bg-green-100 text-green-800 text-label-md">Optimized</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-label-md font-label-bold">View Logs</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-lg py-md font-code text-body-md text-on-surface">ReminderPdgJustify</td>
+<td class="px-lg py-md font-code text-body-sm text-on-surface-variant">2026-06-28 08:00 AM</td>
+<td class="px-lg py-md">
+<span class="flex items-center gap-xs font-bold text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 5
+                                    </span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">0</td>
+<td class="px-lg py-md">
+<span class="px-sm py-0.5 rounded-full bg-green-100 text-green-800 text-label-md">Optimized</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-label-md font-label-bold">View Logs</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-primary-fixed/5 transition-colors group">
+<td class="px-lg py-md font-code text-body-md text-on-surface">ReminderPdgAcceptance</td>
+<td class="px-lg py-md font-code text-body-sm text-on-surface-variant">2026-06-28 08:00 AM</td>
+<td class="px-lg py-md">
+<span class="flex items-center gap-xs font-bold text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 10
+                                    </span>
+</td>
+<td class="px-lg py-md text-on-surface-variant">0</td>
+<td class="px-lg py-md">
+<span class="px-sm py-0.5 rounded-full bg-green-100 text-green-800 text-label-md">Optimized</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-label-md font-label-bold">View Logs</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md border-t border-outline-variant flex justify-between items-center bg-surface-container-low">
+<p class="text-body-sm text-on-surface-variant">Showing 5 of 5 reminder agents</p>
+<div class="flex gap-sm">
+<button class="px-md py-xs border border-outline-variant rounded bg-white text-on-surface-variant hover:bg-surface-container-low disabled:opacity-50" disabled="">Previous</button>
+<button class="px-md py-xs border border-outline-variant rounded bg-white text-on-surface-variant hover:bg-surface-container-low">Next</button>
+</div>
+</div>
+</section>
+<!-- Bottom Dashboard Quick View (Extra contextual info) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="col-span-2 bg-white border border-outline-variant rounded-lg p-md">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Notification Trends</h3>
+<span class="text-label-md text-on-surface-variant">Last 7 Days</span>
+</div>
+<div class="h-40 flex items-end gap-md px-md">
+<div class="flex-1 bg-primary-fixed-dim/20 rounded-t h-[30%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">12</div>
+</div>
+<div class="flex-1 bg-primary-fixed-dim/40 rounded-t h-[45%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">18</div>
+</div>
+<div class="flex-1 bg-primary-container/60 rounded-t h-[75%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">32</div>
+</div>
+<div class="flex-1 bg-primary-container/80 rounded-t h-[60%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">26</div>
+</div>
+<div class="flex-1 bg-primary-container rounded-t h-[90%] relative group border-t-2 border-primary">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">45</div>
+</div>
+<div class="flex-1 bg-primary-container/70 rounded-t h-[50%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">22</div>
+</div>
+<div class="flex-1 bg-primary-container/40 rounded-t h-[40%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">16</div>
+</div>
+</div>
+<div class="flex justify-between mt-sm px-md text-[10px] text-on-surface-variant font-label-bold uppercase tracking-widest">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span class="text-primary">Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+<div class="bg-primary-container text-on-primary rounded-lg p-md flex flex-col justify-between shadow-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg opacity-10">
+<span class="material-symbols-outlined text-[120px]">mark_email_unread</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">Email Queue Status</h3>
+<p class="text-body-sm opacity-80">Connected to Microsoft Graph API</p>
+</div>
+<div class="mt-xl">
+<div class="flex justify-between items-end mb-xs">
+<span class="text-label-bold">Service Load</span>
+<span class="text-body-md font-bold">12%</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full w-[12%]"></div>
+</div>
+</div>
+<button class="mt-xl bg-white text-primary px-lg py-sm rounded-lg font-label-bold text-label-bold hover:bg-primary-fixed transition-colors text-center">
+                        Purge Queue
+                    </button>
+</div>
+</div>
+</div>
+<!-- System Footer -->
+<footer class="p-lg mt-xl bg-surface-container-low border-t border-outline-variant">
+<div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-black text-primary">IOI</span>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<p class="text-body-sm text-on-surface-variant">© 2026 IOI Corporation Berhad. All rights reserved.</p>
+</div>
+<div class="flex gap-lg">
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Usage Logs</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">API Documentation</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Simple micro-interaction scripts -->
+<script>
+        // Checkbox "Select All" functionality simulation
+        document.querySelector('header input[type="text"]').addEventListener('input', (e) => {
+            console.log('Searching for:', e.target.value);
+            // This would filter the table or cards in a real app
+        });
+
+        // Add a slight hover effect to cards with JS for responsiveness
+        const cards = document.querySelectorAll('.bento-grid > div');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('scale-[1.01]');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

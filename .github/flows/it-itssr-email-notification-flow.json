@@ -1,0 +1,354 @@
+{
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "metadata": {
+        "flowName": "IOI - ITSSR Email Notifications",
+        "dominoReplacement": "@MailSend(SendTo;Defcc;...), @MailSend(DocAuthor;MailingList;...), @MailSend(ITName;SendTo:Defcc;...), @MailSend(PanCenM;...), @MailSend(PanCen_COO;...) for ITSSR",
+        "emailTypes": [
+            "E1-Submitted",
+            "E3-Rejected",
+            "E5-Escalated",
+            "E7-Completed",
+            "E9-Verified"
+        ],
+        "triggerList": "MainDB_IT",
+        "triggerCondition": "@equals(triggerBody()?['FormCode'], 'ITSSR')"
+    },
+    "parameters": {
+        "$connections": {
+            "value": {
+                "sharepointonline": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "sharepointonline",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "office365": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "office365",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_office365"
+                }
+            }
+        }
+    },
+    "triggers": {
+        "When_an_item_is_created_or_modified": {
+            "type": "OpenApiConnection",
+            "inputs": {
+                "host": {
+                    "connectionName": "sharepointonline",
+                    "operationId": "GetOnUpdatedItems"
+                },
+                "parameters": {
+                    "dataset": "https://ioioi.sharepoint.com/sites/ioi-portal-it",
+                    "table": "MainDB_IT"
+                },
+                "triggerConditions": [
+                    "@equals(triggerBody()?['FormCode'], 'ITSSR')"
+                ]
+            }
+        }
+    },
+    "actions": {
+        "Initialize_variables": {
+            "type": "InitializeVariable",
+            "inputs": {
+                "variables": [
+                    {
+                        "name": "FormCode",
+                        "type": "string",
+                        "value": "@triggerBody()?['FormCode']"
+                    },
+                    {
+                        "name": "CurrentStatus",
+                        "type": "string",
+                        "value": "@triggerBody()?['CurrentStatus']"
+                    },
+                    {
+                        "name": "ItemID",
+                        "type": "integer",
+                        "value": "@triggerBody()?['ID']"
+                    },
+                    {
+                        "name": "Title",
+                        "type": "string",
+                        "value": "@triggerBody()?['Title']"
+                    },
+                    {
+                        "name": "CaseNo",
+                        "type": "string",
+                        "value": "@triggerBody()?['TicketId']"
+                    },
+                    {
+                        "name": "RequestorEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['Email']"
+                    },
+                    {
+                        "name": "RequestorName",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['DisplayName']"
+                    },
+                    {
+                        "name": "ITAssignedEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['ITAssigned']?['Email']"
+                    },
+                    {
+                        "name": "ITManagerEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['ITManager']?['Email']"
+                    },
+                    {
+                        "name": "COOEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['COO']?['Email']"
+                    },
+                    {
+                        "name": "ProblemDesc",
+                        "type": "string",
+                        "value": "@{triggerBody()?['ProblemDesc']}"
+                    },
+                    {
+                        "name": "Solution",
+                        "type": "string",
+                        "value": "@{triggerBody()?['Solution']}"
+                    },
+                    {
+                        "name": "ITRemarks",
+                        "type": "string",
+                        "value": "@{triggerBody()?['ITRemarks']}"
+                    },
+                    {
+                        "name": "DeepLink",
+                        "type": "string",
+                        "value": "@{concat('https://apps.powerapps.com/play/e/3ab52b84-ef8c-ef0d-8117-ae5b0ae39504/a/26fddd33-46a8-43ae-a1f2-e90fa3b003bf?formCode=ITSSR&itemId=', variables('ItemID'), '&action=')}"
+                    },
+                    {
+                        "name": "IsHWRequest",
+                        "type": "boolean",
+                        "value": "@equals(triggerBody()?['Category'], 'Hardware')"
+                    }
+                ]
+            },
+            "runAfter": {}
+        },
+        "Switch_on_Status": {
+            "type": "Switch",
+            "expression": "@variables('CurrentStatus')",
+            "cases": {
+                "Submitted": {
+                    "case": "Submitted",
+                    "actions": {
+                        "Get_ISG_Team_Email": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "operationId": "GetItem",
+                                "parameters": {
+                                    "dataset": "https://ioioi.sharepoint.com/sites/ioi-portal-it",
+                                    "table": "MainDB_IT_Ext_Support",
+                                    "id": "@triggerBody()?['SupportTeamLookupId']"
+                                }
+                            },
+                            "runAfter": {}
+                        },
+                        "Send_E1_Submitted": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@{outputs('Get_ISG_Team_Email')?['body/Email']}",
+                                    "CC": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] ITSSR - @{variables('CaseNo')} - Submitted",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#003366,#2c5282);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1><p style=\"margin:4px 0 0;color:#90cdf4;font-size:13px;\">IT Support &amp; Service Request</p></td></tr><tr><td style=\"padding:24px 32px;\"><p style=\"color:#2d3748;\">A new IT Support request requires your attention.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Case No</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('CaseNo')}</td></tr><tr><td style=\"padding:4px 0;color:#5C5C5C;\">Submitted by</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('RequestorName')}</td></tr><tr><td style=\"padding:4px 0;color:#5C5C5C;\">Problem</td><td style=\"padding:4px 0;color:#2d3748;\">@{variables('ProblemDesc')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Review &amp; Assign</a></p></td></tr><tr><td style=\"padding:16px 32px;background:#f7fafc;border-top:1px solid #e2e8f0;\"><p style=\"margin:0;color:#718096;font-size:12px;\">This is an automated notification from the IOI Enterprise Platform.</p></td></tr></table></body></html>",
+                                    "Importance": "High",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {
+                                "Get_ISG_Team_Email": [
+                                    "Succeeded"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "Completed": {
+                    "case": "Completed",
+                    "actions": {
+                        "Send_E7_Completed": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] ITSSR - @{variables('CaseNo')} - Completed",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#166534,#38a169);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1><p style=\"margin:4px 0 0;#9ae6b4;font-size:13px;\">Request Completed</p></td></tr><tr><td style=\"padding:24px 32px;\"><p style=\"color:#2d3748;\">Your IT Support request has been completed.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Case No</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('CaseNo')}</td></tr><tr><td style=\"padding:4px 0;color:#5C5C5C;\">Solution</td><td style=\"padding:4px 0;color:#2d3748;\">@{variables('Solution')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr><tr><td style=\"padding:16px 32px;background:#f7fafc;border-top:1px solid #e2e8f0;\"><p style=\"margin:0;color:#718096;font-size:12px;\">This is an automated notification from the IOI Enterprise Platform.</p></td></tr></table></body></html>",
+                                    "Importance": "Normal",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "Pending": {
+                    "case": "Pending",
+                    "actions": {
+                        "Send_E5_Pending": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "CC": "@variables('ITAssignedEmail')",
+                                    "Subject": "[IOI] ITSSR - @{variables('CaseNo')} - Pending",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#7B3E00,#D69E2E);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1><p style=\"margin:4px 0 0;#fbd38d;font-size:13px;\">Pending Information</p></td></tr><tr><td style=\"padding:24px 32px;\"><p style=\"color:#2d3748;\">Your IT Support request is pending additional information.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Case No</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('CaseNo')}</td></tr><tr><td style=\"padding:4px 0;color:#5C5C5C;\">IT Remarks</td><td style=\"padding:4px 0;color:#2d3748;\">@{variables('ITRemarks')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'edit')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Provide Information</a></p></td></tr></table></body></html>",
+                                    "Importance": "Normal",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "Rejected": {
+                    "case": "Rejected",
+                    "actions": {
+                        "Send_E3_Rejected": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] ITSSR - @{variables('CaseNo')} - Rejected",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#9B2F23,#E53E3E);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1><p style=\"margin:4px 0 0;#fc8181;font-size:13px;\">Request Rejected</p></td></tr><tr><td style=\"padding:24px 32px;\"><p style=\"color:#2d3748;\">Your IT Support request has been rejected.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Case No</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('CaseNo')}</td></tr><tr><td style=\"padding:4px 0;color:#5C5C5C;\">Remarks</td><td style=\"padding:4px 0;color:#2d3748;\">@{variables('ITRemarks')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'view')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">View Details</a></p></td></tr></table></body></html>",
+                                    "Importance": "Normal",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "VerifiedByIT": {
+                    "case": "VerifiedByIT",
+                    "actions": {
+                        "Condition_isHWRequest": {
+                            "type": "If",
+                            "expression": "@variables('IsHWRequest')",
+                            "actions": {
+                                "Send_E1_COO_Approval": {
+                                    "type": "ApiConnection",
+                                    "inputs": {
+                                        "host": {
+                                            "connectionName": "office365"
+                                        },
+                                        "operationId": "SendEmail",
+                                        "parameters": {
+                                            "To": "@variables('COOEmail')",
+                                            "CC": "@{variables('RequestorEmail')};@{variables('ITAssignedEmail')}",
+                                            "Subject": "[IOI] ITSSR - @{variables('CaseNo')} - COO Approval Required",
+                                            "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#003366,#2c5282);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1><p style=\"margin:4px 0 0;#90cdf4;font-size:13px;\">Hardware Request - COO Approval Required</p></td></tr><tr><td style=\"padding:24px 32px;\"><p style=\"color:#2d3748;\">An IT Support hardware request has been verified by IT and now requires COO approval.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Case No</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('CaseNo')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Review &amp; Approve</a></p></td></tr></table></body></html>",
+                                            "Importance": "High",
+                                            "IsHtml": true
+                                        }
+                                    },
+                                    "runAfter": {}
+                                }
+                            },
+                            "else": {
+                                "actions": {
+                                    "Send_E2_IT_Manager_Approved": {
+                                        "type": "ApiConnection",
+                                        "inputs": {
+                                            "host": {
+                                                "connectionName": "office365"
+                                            },
+                                            "operationId": "SendEmail",
+                                            "parameters": {
+                                                "To": "@variables('ITManagerEmail')",
+                                                "Subject": "[IOI] ITSSR - @{variables('CaseNo')} - Verified by IT",
+                                                "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#166534,#38a169);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1><p style=\"margin:4px 0 0;#9ae6b4;font-size:13px;\">Verified by IT</p></td></tr><tr><td style=\"padding:24px 32px;\"><p style=\"color:#2d3748;\">An IT Support request has been verified by IT and is ready for IT Manager approval.</p><table style=\"background:#FAFAFA;border:1px solid #e2e8f0;border-radius:8px;padding:16px;width:100%;\"><tr><td style=\"padding:4px 0;color:#5C5C5C;width:120px;\">Case No</td><td style=\"padding:4px 0;color:#2d3748;font-weight:600;\">@{variables('CaseNo')}</td></tr></table><p style=\"text-align:center;margin-top:24px;\"><a href=\"@{concat(variables('DeepLink'), 'approve')}\" style=\"display:inline-block;padding:12px 32px;background:#2b6cb0;color:#fff;text-decoration:none;border-radius:6px;\">Approve</a></p></td></tr></table></body></html>",
+                                                "Importance": "High",
+                                                "IsHtml": true
+                                            }
+                                        },
+                                        "runAfter": {}
+                                    }
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "Accepted": {
+                    "case": "Accepted",
+                    "actions": {
+                        "Send_E2_Accepted": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('ITAssignedEmail')",
+                                    "Subject": "[IOI] ITSSR - @{variables('CaseNo')} - Accepted by Requestor",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#166534,#38a169);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1><p style=\"margin:4px 0 0;#9ae6b4;font-size:13px;\">Request Accepted</p></td></tr><tr><td style=\"padding:24px 32px;\"><p style=\"color:#2d3748;\">Your resolution for Case @{variables('CaseNo')} has been accepted by the requestor.</p></td></tr></table></body></html>",
+                                    "Importance": "Normal",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "RejectedByRequestor": {
+                    "case": "RejectedByRequestor",
+                    "actions": {
+                        "Send_E3_RejectedByRequestor": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('ITAssignedEmail')",
+                                    "Subject": "[IOI] ITSSR - @{variables('CaseNo')} - Rejected by Requestor",
+                                    "Body": "<!DOCTYPE html><html><body style=\"font-family:'Segoe UI',Arial,sans-serif;background:#f4f5f7;padding:24px;\"><table width=\"600\" style=\"background:#fff;border-radius:8px;padding:32px;\"><tr><td style=\"background:linear-gradient(135deg,#9B2F23,#E53E3E);padding:32px 32px 16px;\"><h1 style=\"margin:0;color:#fff;font-size:20px;\">IOI Enterprise Platform</h1><p style=\"margin:4px 0 0;#fc8181;font-size:13px;\">Solution Rejected</p></td></tr><tr><td style=\"padding:24px 32px;\"><p style=\"color:#2d3748;\">Your resolution for Case @{variables('CaseNo')} has been rejected by the requestor. Please review and provide an alternative solution.</p></td></tr></table></body></html>",
+                                    "Importance": "High",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                }
+            },
+            "default": {
+                "actions": {}
+            },
+            "runAfter": {
+                "Initialize_variables": [
+                    "Succeeded"
+                ]
+            }
+        }
+    }
+}

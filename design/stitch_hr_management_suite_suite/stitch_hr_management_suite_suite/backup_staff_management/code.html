@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Backup Staff Management | HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #004f93;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#9ac2ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#5adf82",
+                        "inverse-primary": "#a5c8ff",
+                        "tertiary-fixed": "#ffddb4",
+                        "surface": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#005225",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#225fa4",
+                        "on-background": "#191c20",
+                        "surface-container": "#ededf4",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#78fc9c",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e8ee",
+                        "primary-container": "#004f93",
+                        "inverse-surface": "#2e3035",
+                        "inverse-on-surface": "#f0f0f7",
+                        "secondary": "#006d33",
+                        "on-secondary-fixed": "#00210b",
+                        "surface-container-low": "#f3f3fa",
+                        "background": "#f9f9ff",
+                        "primary": "#00386b",
+                        "on-tertiary-fixed": "#291800",
+                        "secondary-container": "#75f999",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c3a",
+                        "on-primary-fixed-variant": "#004785",
+                        "on-tertiary-container": "#ffb02f",
+                        "on-secondary-container": "#007236",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-dim": "#d9dae0",
+                        "surface-variant": "#e1e2e8",
+                        "on-surface": "#191c20",
+                        "tertiary": "#4e3100",
+                        "on-surface-variant": "#424751",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb952",
+                        "tertiary-container": "#6d4600",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c2c6d2",
+                        "surface-container-highest": "#e1e2e8",
+                        "outline": "#727782"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1440px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Work Sans"],
+                        "headline-sm": ["Work Sans"],
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Work Sans"],
+                        "headline-lg": ["Work Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">HR Suite</span>
+<nav class="hidden md:flex items-center gap-lg ml-xl">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Home</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md" href="#">Manpower Req</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container border-none rounded-lg px-4 py-2 w-64 focus:ring-2 focus:ring-primary text-body-sm" placeholder="Search records..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-on-surface-variant">search</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary">help</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary-fixed ml-sm">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged HR executive in business attire, clean lighting, corporate office background, high resolution photography, professional corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9_9Ujmbov7O2PuxYd9FjXXb_aEPzobxCCpY6wRmjzZBP-tZepHcPSRnbVektjve4XS6_oyt3k9AbpOmmooF5x4SfCiBJzEhtUsaAOwoeB74ISvf5RVYOMVE9dwtSqX2cWWUOQnigqlzYH_pKMDsIVtQRpTqTk7AufhAvinGewdhg8gRwT4mUikrXwRvs1to5xDygiVGak6-nv-KlcSL0JHoCy5Trnchws0MrOQO0Z18axb5QhiuDVq1bEaGbRqhoKLhG1K23xhr03"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 bg-surface-container-low flex flex-col py-md border-r border-outline-variant/30">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm p-sm bg-white rounded-xl shadow-sm border border-outline-variant/20">
+<img class="h-10 w-10 rounded-full object-cover" data-alt="A small circular avatar of a professional woman with glasses, smiling warmly, soft studio lighting, corporate professional style, blue and white color palette to match the HR Suite theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADdEsEfnGLyTb9nVwkduuPoIFrCAFH5adGcW_uxfBb65frXK33KxXQFXZKlZq22RVOes1A-zS-qHkSCqafM8FMW-lBMQ_NQ5CrXJ_rHh1VEWihWEZiZCkf-na7Cy7DpaGagbfzaOUivwNCSzJHQqvzfcbQiRJWdjRk-L9o7xd9-Mpda3egMa6Qo7PFciTV7WYbAMZBoZUDePV0MKSJSbc6wbcbas3DkLJyVvTlIwGDjkSzJk2Qhg0guxsG92aU945iKg1vMb2D__uL"/>
+<div class="flex flex-col">
+<span class="text-label-md text-primary">Good Morning</span>
+<span class="text-[11px] text-on-surface-variant uppercase tracking-wider font-bold">HR Administrator</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto px-sm space-y-1">
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-primary bg-white border-l-4 border-primary rounded-r-lg shadow-sm font-semibold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_add</span>
+<span class="text-label-md">Manpower Req</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">exit_to_app</span>
+<span class="text-label-md">Exits</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="text-label-md">Uniforms</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-label-md">Training</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span class="text-label-md">Resource Booking</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md">Analytics</span>
+</a>
+</nav>
+<div class="px-sm mt-auto space-y-1">
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-error hover:bg-error-container/20 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-lg min-h-[calc(100vh-64px)]">
+<header class="mb-lg">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Backup Staff Management</h1>
+<p class="text-on-surface-variant text-body-md mt-1">Organize and approve redundancy personnel across departments.</p>
+</div>
+<button class="bg-primary text-white px-lg py-3 rounded-xl font-label-md flex items-center gap-sm shadow-md hover:translate-y-[-2px] transition-all">
+<span class="material-symbols-outlined">add</span>
+                    Quick New Request
+                </button>
+</div>
+</header>
+<!-- Dynamic Tabs -->
+<div class="mb-lg border-b border-outline-variant relative">
+<div class="flex gap-xl overflow-x-auto no-scrollbar">
+<button class="tab-btn px-xs py-md font-label-md text-primary border-b-2 border-primary transition-all relative" id="tab-new-request" onclick="switchTab('new-request')">
+                    New Request
+                </button>
+<button class="tab-btn px-xs py-md font-label-md text-on-surface-variant hover:text-primary transition-all relative" id="tab-my-records" onclick="switchTab('my-records')">
+                    My Records
+                </button>
+<button class="tab-btn px-xs py-md font-label-md text-on-surface-variant hover:text-primary transition-all relative" id="tab-pending-approval" onclick="switchTab('pending-approval')">
+                    Pending Approval
+                </button>
+</div>
+</div>
+<!-- Content Area -->
+<div class="relative" id="tab-content">
+<!-- New Request Form Section -->
+<section class="tab-section block" id="section-new-request">
+<div class="bento-grid">
+<!-- Left: Main Form -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-outline-variant/20">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">person_pin</span>
+                                Person In Charge (PIC)
+                            </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Full Name</label>
+<input class="border border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md transition-all" placeholder="Enter PIC Name" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Designation</label>
+<select class="border border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md transition-all">
+<option>Senior Operations Manager</option>
+<option>Department Head</option>
+<option>Project Lead</option>
+</select>
+</div>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-outline-variant/20">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined">groups</span>
+                                    Backup Staff Details
+                                </h2>
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full text-label-sm">3 Slots Available</span>
+</div>
+<!-- Backup Slots -->
+<div class="space-y-lg">
+<!-- Slot 1 -->
+<div class="p-md rounded-xl bg-surface-container-low border border-dashed border-primary/30">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">1</div>
+<span class="font-bold text-primary">Primary Backup Staff</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Staff Name</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md" placeholder="Full Name" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Designation</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md" placeholder="Current Role" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Key Responsibilities</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md" placeholder="e.g. Payroll Review" type="text"/>
+</div>
+</div>
+</div>
+<!-- Slot 2 -->
+<div class="p-md rounded-xl bg-surface-container-low border border-dashed border-outline-variant">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-8 h-8 rounded-full bg-outline text-white flex items-center justify-center font-bold text-sm">2</div>
+<span class="font-bold text-on-surface-variant">Secondary Backup Staff</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md opacity-70">
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Staff Name</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md" placeholder="Full Name" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Designation</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md" placeholder="Current Role" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Key Responsibilities</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md" placeholder="e.g. Vendor Liaison" type="text"/>
+</div>
+</div>
+</div>
+<!-- Slot 3 -->
+<div class="p-md rounded-xl bg-surface-container-low border border-dashed border-outline-variant">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-8 h-8 rounded-full bg-outline text-white flex items-center justify-center font-bold text-sm">3</div>
+<span class="font-bold text-on-surface-variant">Tertiary Backup Staff</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md opacity-70">
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Staff Name</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md" placeholder="Full Name" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Designation</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md" placeholder="Current Role" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-semibold text-on-surface-variant">Key Responsibilities</label>
+<input class="border border-outline-variant rounded-lg p-2.5 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-body-md" placeholder="e.g. Incident Support" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-lg flex justify-end gap-md">
+<button class="px-lg py-2.5 border border-primary text-primary rounded-lg font-label-md hover:bg-primary/5 transition-all">Save Draft</button>
+<button class="px-lg py-2.5 bg-primary text-white rounded-lg font-label-md shadow-lg hover:shadow-primary/20 transition-all">Submit for HOD Approval</button>
+</div>
+</div>
+</div>
+<!-- Right: Guidelines/Recent activity -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<div class="bg-surface-container-high p-lg rounded-xl border border-outline-variant/30">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Submission Rules</h3>
+<ul class="space-y-sm text-body-sm text-on-surface-variant">
+<li class="flex gap-sm">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+                                    Backup staff must have same or higher pay grade than PIC.
+                                </li>
+<li class="flex gap-sm">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+                                    Minimum 2 backups are required for critical operations.
+                                </li>
+<li class="flex gap-sm">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+                                    Wait time for HOD review is typically 48 working hours.
+                                </li>
+</ul>
+</div>
+<div class="bg-white p-lg rounded-xl border border-outline-variant/30 shadow-sm">
+<h3 class="font-label-md text-on-surface-variant mb-md uppercase tracking-widest">Global Status</h3>
+<div class="space-y-md">
+<div class="flex justify-between items-center">
+<span class="text-body-sm">Total Active Backups</span>
+<span class="font-bold text-primary">124</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary w-[75%] h-full rounded-full"></div>
+</div>
+<div class="flex justify-between items-center pt-sm">
+<span class="text-body-sm">Department Redundancy</span>
+<span class="text-secondary font-semibold">92%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- My Records (Gallery) Section -->
+<section class="tab-section hidden" id="section-my-records">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Record Card 1 -->
+<div class="bg-white rounded-xl overflow-hidden shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-outline-variant hover:border-primary transition-all group">
+<div class="h-32 bg-primary-container p-md relative">
+<div class="absolute top-4 right-4 bg-secondary text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase">Approved</div>
+<h4 class="text-white font-bold text-lg">Operations Redundancy</h4>
+<p class="text-on-primary-container text-body-sm">Requested on 12 Oct 2023</p>
+</div>
+<div class="p-lg space-y-md">
+<div class="flex items-center gap-md">
+<img class="w-12 h-12 rounded-full border-2 border-surface" data-alt="A small profile photo of a professional corporate employee with a friendly smile, professional neutral lighting, blue corporate branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNWDu4w7ccFvRSV35fwqAhsyvfQea9rM1BxWYCkfOUvCAdsIqm37pV7WBoQrneQOe3Lg2AbPCdJzht0vhXOZRwIInCFLFQwIHPP5N60SyGjqattdHaTT8SsktVRo6WkNa8SAppLAiMnjcvGbRyIHz2rkPDLIDz7aExQSEahnwCnOAc4M0SXOrI_aT_QMbVo1tQQYiFRVLrEMHZtNAIG0Td62NRaUcJd4SYoZxrx4l0luxd5lIpGTcNysR-z8P0y1Hva-jsZk-URf3j"/>
+<div>
+<p class="text-label-sm text-on-surface-variant">PIC</p>
+<p class="font-bold text-on-surface">Marcus Thorne</p>
+</div>
+</div>
+<div class="flex justify-between border-t border-outline-variant/30 pt-md">
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Backups</p>
+<p class="font-headline-sm text-primary">3</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Efficiency</p>
+<p class="font-headline-sm text-secondary">High</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Expires</p>
+<p class="font-headline-sm text-error">30d</p>
+</div>
+</div>
+<button class="w-full py-2 bg-surface-container hover:bg-primary hover:text-white transition-all rounded-lg font-label-md text-primary">View Full Details</button>
+</div>
+</div>
+<!-- Record Card 2 -->
+<div class="bg-white rounded-xl overflow-hidden shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-outline-variant hover:border-primary transition-all group">
+<div class="h-32 bg-tertiary-container p-md relative">
+<div class="absolute top-4 right-4 bg-on-tertiary-container text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase">Pending</div>
+<h4 class="text-white font-bold text-lg">Financial Audit Team</h4>
+<p class="text-on-tertiary-container/80 text-body-sm">Requested on 18 Oct 2023</p>
+</div>
+<div class="p-lg space-y-md">
+<div class="flex items-center gap-md">
+<img class="w-12 h-12 rounded-full border-2 border-surface" data-alt="A portrait of a financial officer in a professional setting, looking sharp and confident, wearing business casual attire, office environment background with soft bokeh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-Nk6ti9hfprNbPdFEOHJCx327yTaw4tihh_oPH2ePmo2zFB4lUCbdunHstrTjn57M2iZtb4i5uY_rtfZNWAOC5-W6Lp1dQnqOhFILXYGt82eS-zz5ShUMnXJIemleUsLvF1k1lfoPSeFX04FlkPieiXfciDtwSuO66_KHhed5EGPHK7dQu2YifrZoaQ1rQ7kljmLqRkEvBkRgu0bE_AiYYrsh0z73ael6I3GMNHhXQKNyr-ZEdxm91YOHlM78QtmvuWpQbQSWb8w1"/>
+<div>
+<p class="text-label-sm text-on-surface-variant">PIC</p>
+<p class="font-bold text-on-surface">Sarah Jenkins</p>
+</div>
+</div>
+<div class="flex justify-between border-t border-outline-variant/30 pt-md">
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Backups</p>
+<p class="font-headline-sm text-primary">2</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Efficiency</p>
+<p class="font-headline-sm text-tertiary">Mid</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Expires</p>
+<p class="font-headline-sm text-on-surface-variant">90d</p>
+</div>
+</div>
+<button class="w-full py-2 bg-surface-container hover:bg-primary hover:text-white transition-all rounded-lg font-label-md text-primary">View Full Details</button>
+</div>
+</div>
+<!-- Add New Card -->
+<div class="bg-surface-container-low rounded-xl border-2 border-dashed border-outline-variant flex flex-col items-center justify-center gap-md cursor-pointer hover:bg-surface-container-high transition-all p-lg group" onclick="switchTab('new-request')">
+<div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">add</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-primary">Create New Record</p>
+<p class="text-body-sm text-on-surface-variant">Start a redundancy request</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pending Approval Section -->
+<section class="tab-section hidden" id="section-pending-approval">
+<div class="bg-white rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] overflow-hidden border border-outline-variant/30">
+<div class="p-lg bg-surface-container-lowest flex justify-between items-center border-b border-outline-variant/30">
+<h3 class="font-headline-sm text-headline-sm text-primary">Review Portal</h3>
+<div class="flex gap-md">
+<button class="text-body-sm px-4 py-2 bg-surface hover:bg-surface-container transition-all rounded-lg border border-outline-variant">Filter By Dept</button>
+<button class="text-body-sm px-4 py-2 bg-primary text-white rounded-lg shadow-sm">Approve Selected (0)</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant">
+<th class="px-lg py-md text-label-md">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</th>
+<th class="px-lg py-md text-label-md">Request ID</th>
+<th class="px-lg py-md text-label-md">PIC Name</th>
+<th class="px-lg py-md text-label-md">Dept</th>
+<th class="px-lg py-md text-label-md">Backups</th>
+<th class="px-lg py-md text-label-md">Status</th>
+<th class="px-lg py-md text-label-md">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-primary-fixed/10 transition-all border-l-4 border-transparent hover:border-primary">
+<td class="px-lg py-md"><input class="rounded" type="checkbox"/></td>
+<td class="px-lg py-md font-mono text-xs">#BU-2023-0045</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full" data-alt="A portrait of a professional corporate woman, friendly expression, well-lit, corporate headshot, modern business environment background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeXlObHEQDQlZpHCD2ifQ0fRC0LL_VgZlXJ3zP856lE5XlbV4-LQbHfrrYiYjSg5hcJbj3aF_m2W0eHCoHu1XMqwYbWBk9AIM9npHH4mYv9AQy9omTnvEioIo9fRCPpg0qazg9mXVeXtdg-88KgVzqF6kH4avupv914jxxz-z4tetcTyX5L5LS3cnRbLKW9-zsCbvORXZsYh7SZ_z-KkJDj-RjJxUN2Cdq-YOunMTjCpbrO7QKVbNMVhETVEiIaUMoZV7XarmAYFVv"/>
+<span class="font-semibold">Elena Rodriguez</span>
+</div>
+</td>
+<td class="px-lg py-md text-body-sm">Human Resources</td>
+<td class="px-lg py-md">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-white bg-slate-200"></div>
+<div class="w-6 h-6 rounded-full border border-white bg-slate-300"></div>
+<div class="w-6 h-6 rounded-full border border-white bg-primary text-[8px] flex items-center justify-center text-white">+1</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase">Awaiting HOD</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex gap-sm">
+<button class="p-1.5 text-secondary hover:bg-secondary-container/20 rounded transition-all"><span class="material-symbols-outlined text-xl">check_circle</span></button>
+<button class="p-1.5 text-error hover:bg-error-container/20 rounded transition-all"><span class="material-symbols-outlined text-xl">cancel</span></button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded transition-all"><span class="material-symbols-outlined text-xl">visibility</span></button>
+</div>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-primary-fixed/10 transition-all border-l-4 border-transparent hover:border-primary">
+<td class="px-lg py-md"><input class="rounded" type="checkbox"/></td>
+<td class="px-lg py-md font-mono text-xs">#BU-2023-0042</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full" data-alt="A professional male employee in a white dress shirt, modern corporate aesthetic, clean lighting, blurred office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSEwfhpLM4Ejh9_cV-7tEU6gBh8nypDr0pf0iQmBGmnF-gcnzIl1w-UwdL15tnFEinl2gnY05KwrvwKEUD1z5L8R555nLsBCbWNpyDvw0lZd6KoqHHvcPpUTu4vVhxQfWRkF8YAd2NNb0mNT5818aCogZMfYQcylIj2pevuvWtTNR-zuHpvjTqHKzuTUtt6GestFByhrr1-e4Fy05bidD5RhKElKqYgE2TQH8cI917qLo8_oomtv8Vy6e0vZyEnEJKB9IUx84DnPN6"/>
+<span class="font-semibold">Kevin Zhang</span>
+</div>
+</td>
+<td class="px-lg py-md text-body-sm">IT Infrastructure</td>
+<td class="px-lg py-md">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-white bg-slate-200"></div>
+<div class="w-6 h-6 rounded-full border border-white bg-slate-300"></div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase">Awaiting HOD</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex gap-sm">
+<button class="p-1.5 text-secondary hover:bg-secondary-container/20 rounded transition-all"><span class="material-symbols-outlined text-xl">check_circle</span></button>
+<button class="p-1.5 text-error hover:bg-error-container/20 rounded transition-all"><span class="material-symbols-outlined text-xl">cancel</span></button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded transition-all"><span class="material-symbols-outlined text-xl">visibility</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+        function switchTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.tab-section').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+            });
+
+            // Show target section
+            const targetSection = document.getElementById('section-' + tabId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('block');
+            }
+
+            // Update tab button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                btn.classList.add('text-on-surface-variant');
+            });
+
+            const activeBtn = document.getElementById('tab-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-on-surface-variant');
+                activeBtn.classList.add('text-primary', 'border-b-2', 'border-primary');
+            }
+        }
+
+        // Initialize micro-interactions
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+    </script>
+</body></html>

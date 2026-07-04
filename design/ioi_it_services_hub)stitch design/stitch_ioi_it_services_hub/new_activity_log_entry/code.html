@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Activity Log Entry - IOI Corp IT Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary": "#0051d5",
+                        "surface-variant": "#dae2fd",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "outline-variant": "#c0c9bb",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eaedff",
+                        "primary": "#00450d",
+                        "on-error-container": "#93000a",
+                        "on-background": "#131b2e",
+                        "on-tertiary-container": "#bcc6d2",
+                        "on-surface-variant": "#41493e",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#90d689",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "on-secondary-container": "#fefcff",
+                        "outline": "#717a6d",
+                        "tertiary-container": "#49535d",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d2d9f4",
+                        "inverse-primary": "#91d78a",
+                        "background": "#faf8ff",
+                        "surface-tint": "#2a6b2c",
+                        "inverse-surface": "#283044",
+                        "primary-container": "#1b5e20",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-primary-fixed": "#002203",
+                        "surface-container-high": "#e2e7ff",
+                        "on-secondary-fixed": "#00174b",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#dae3f0",
+                        "tertiary": "#323c45",
+                        "on-surface": "#131b2e",
+                        "surface": "#faf8ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "primary-fixed": "#acf4a4",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-tertiary-fixed": "#131d25"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "md": "16px",
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "column_count": "12",
+                        "margin": "24px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-bold": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+                        "headline-md": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+                        "display": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "headline-lg": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "code": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .form-input {
+            @apply w-full bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-md py-sm font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-all;
+        }
+        .form-label {
+            @apply block font-label-md text-label-md text-on-surface-variant mb-xs;
+        }
+        .required-asterisk {
+            @apply text-error ml-1;
+        }
+        .section-card {
+            @apply bg-surface-container-lowest rounded-lg border border-outline-variant p-lg shadow-sm flex flex-col gap-lg mb-lg;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md text-body-md">
+<!-- Form Canvas Layout (Navigation Suppressed for Task Focus) -->
+<main class="max-w-5xl mx-auto px-margin py-xl flex flex-col gap-lg">
+<!-- Header -->
+<header class="flex items-center justify-between pb-md border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-sm rounded-full hover:bg-surface-container-high" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">New Activity Log Entry</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Record IT operational activities, access logs, and technical interventions.</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm rounded-full border border-outline font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors" type="button">
+                    Cancel
+                </button>
+<button class="px-md py-sm rounded-full border border-primary-container text-primary-container font-label-md text-label-md hover:bg-surface-container transition-colors" type="button">
+                    Save Draft
+                </button>
+<button class="px-md py-sm rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-xs shadow-sm" form="activity-log-form" type="submit">
+<span class="material-symbols-outlined text-[18px]">done</span>
+                    Submit Log
+                </button>
+</div>
+</header>
+<!-- Form Layout -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Step Navigation / Index (Sidebar) -->
+<aside class="col-span-3 sticky top-lg hidden md:block">
+<nav class="flex flex-col gap-xs">
+<a class="font-label-md text-label-md text-primary bg-surface-container-high px-md py-sm rounded-DEFAULT border-l-2 border-primary" href="#section-general">1. General Details</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container px-md py-sm rounded-DEFAULT border-l-2 border-transparent transition-colors" href="#section-timing">2. Timing &amp; Duration</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container px-md py-sm rounded-DEFAULT border-l-2 border-transparent transition-colors" href="#section-personnel">3. Personnel Details</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container px-md py-sm rounded-DEFAULT border-l-2 border-transparent transition-colors" href="#section-technical">4. Technical Specifications</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container px-md py-sm rounded-DEFAULT border-l-2 border-transparent transition-colors" href="#section-attachments">5. Attachments</a>
+</nav>
+</aside>
+<!-- Main Form Canvas -->
+<form class="col-span-12 md:col-span-9 flex flex-col" id="activity-log-form">
+<!-- Section 1: General Details -->
+<section class="section-card" id="section-general">
+<h2 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-sm">General Details</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<label class="form-label">Activity Type<span class="required-asterisk">*</span></label>
+<div class="relative">
+<select class="form-input appearance-none">
+<option disabled="" selected="" value="">Select activity type</option>
+<option value="data-restoration">Data Restoration</option>
+<option value="dc-access">Data Center Access</option>
+<option value="hardware-maintenance">Hardware Maintenance</option>
+<option value="network-troubleshooting">Network Troubleshooting</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div>
+<label class="form-label">Site Location<span class="required-asterisk">*</span></label>
+<div class="relative">
+<select class="form-input appearance-none">
+<option disabled="" selected="" value="">Select primary site</option>
+<option value="hq-alpha">HQ Alpha Campus</option>
+<option value="dr-site-bravo">DR Site Bravo</option>
+<option value="edge-node-1">Edge Node 01</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div>
+<label class="form-label">Server Room / Zone</label>
+<input class="form-input" placeholder="e.g., Zone A, Rack 12" type="text"/>
+</div>
+<div>
+<label class="form-label">Server / Equipment Name</label>
+<input class="form-input" placeholder="e.g., SRV-DB-001" type="text"/>
+</div>
+</div>
+</section>
+<!-- Section 2: Timing & Duration -->
+<section class="section-card" id="section-timing">
+<h2 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-sm">Timing &amp; Duration</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div>
+<label class="form-label">Date/Time In<span class="required-asterisk">*</span></label>
+<input class="form-input" type="datetime-local"/>
+</div>
+<div>
+<label class="form-label">System Down Time (Optional)</label>
+<input class="form-input text-on-surface-variant" type="datetime-local"/>
+</div>
+<div>
+<label class="form-label">System Up Time (Optional)</label>
+<input class="form-input text-on-surface-variant" type="datetime-local"/>
+</div>
+</div>
+</section>
+<!-- Section 3: Personnel -->
+<section class="section-card" id="section-personnel">
+<h2 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-sm">Personnel Details</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<label class="form-label">Visitor / Technician Name</label>
+<input class="form-input" placeholder="Full name" type="text"/>
+</div>
+<div>
+<label class="form-label">Company / Vendor</label>
+<input class="form-input" placeholder="Organization name" type="text"/>
+</div>
+<div>
+<label class="form-label">Person in Charge (PIC)<span class="required-asterisk">*</span></label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">person</span>
+<input class="form-input pl-xl" placeholder="Search internal directory..." type="text"/>
+</div>
+</div>
+<div>
+<label class="form-label">Requestor / Ticket ID</label>
+<input class="form-input font-code text-code" placeholder="e.g., TKT-89921" type="text"/>
+</div>
+</div>
+</section>
+<!-- Section 4: Technical Specifications -->
+<section class="section-card" id="section-technical">
+<h2 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-sm">Technical Specifications</h2>
+<div class="flex flex-col gap-gutter">
+<div>
+<label class="form-label">Reason / Activity Description<span class="required-asterisk">*</span></label>
+<textarea class="form-input min-h-[100px] resize-y" placeholder="Detail the exact operations performed..."></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<label class="form-label">Affected File Path / Directory</label>
+<input class="form-input font-code text-code text-on-surface-variant" placeholder="/var/log/syslog or D:\Data\" type="text"/>
+</div>
+<div>
+<label class="form-label">Specific File Name(s)</label>
+<input class="form-input font-code text-code text-on-surface-variant" placeholder="e.g., backup_2023.bak" type="text"/>
+</div>
+</div>
+<div>
+<label class="form-label">Media Used (if applicable)</label>
+<input class="form-input" placeholder="e.g., Encrypted USB Drive, External SSD" type="text"/>
+</div>
+</div>
+</section>
+<!-- Section 5: Attachments -->
+<section class="section-card" id="section-attachments">
+<h2 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-sm">Attachments</h2>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-xl flex flex-col items-center justify-center text-center bg-surface hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant group-hover:text-primary transition-colors mb-sm">upload_file</span>
+<p class="font-headline-md text-headline-md text-on-surface mb-xs">Drag and drop files here</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Support for PDF, DOCX, JPG, PNG up to 10MB.</p>
+<button class="mt-md px-md py-sm rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors border border-outline-variant" type="button">
+                            Browse Files
+                        </button>
+</div>
+</section>
+</form>
+</div>
+</main>
+</body></html>

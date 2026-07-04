@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ITSSR Detail Review Board</title>
+    <style>
+      :root {
+        --bg: #dde3ea;
+        --shell: #0f2d4e;
+        --panel: #ffffff;
+        --border: #cfd8dc;
+        --text: #1a2733;
+        --muted: #546e7a;
+        --accent: #1e88e5;
+        --sidebar: #7dcde6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      header {
+        background: var(--shell);
+        color: #fff;
+        padding: 16px 24px;
+      }
+
+      header h1 {
+        margin: 0 0 6px;
+        font-size: 20px;
+      }
+
+      header p {
+        margin: 0;
+        color: #c7d6e7;
+        font-size: 13px;
+      }
+
+      main {
+        padding: 24px;
+        display: grid;
+        gap: 20px;
+      }
+
+      .summary {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+      }
+
+      .summary h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+
+      .summary p,
+      .summary li {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .summary ul {
+        margin: 10px 0 0;
+        padding-left: 18px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .card .meta {
+        padding: 14px 16px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e3f2fd;
+        color: #0f5fa8;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: #eef3f8;
+      }
+
+      footer {
+        padding: 0 24px 24px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ITSSR Detail Screen Review Board</h1>
+      <p>
+        Consolidated Stitch handoff for the production target
+        <strong>`1131_IT_ITSSR_Detail.pa.yaml`</strong>
+      </p>
+    </header>
+    <main>
+      <section class="summary">
+        <h2>Selected design direction</h2>
+        <p>
+          The production detail screen serves multiple workflow states. This
+          review board keeps one primary Stitch shell and two supporting
+          variants so the final Canvas screen can preserve the real ITSSR
+          formulas while aligning the visual structure to the Stitch outputs.
+        </p>
+        <ul>
+          <li>
+            Primary shell: <code>ITWorkScreen_Clean</code> for the shared detail
+            workspace, evidence area, and action panel structure.
+          </li>
+          <li>
+            Supporting state: <code>UserAcceptance_Enhanced</code> for
+            requestor-rating and acceptance treatment.
+          </li>
+          <li>
+            Supporting state: <code>JohorApproval_EnhancedStructural</code> for
+            manager or approval-stage visual rhythm.
+          </li>
+        </ul>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="meta">
+            <div class="eyebrow">Primary</div>
+            <h3>IT work shell</h3>
+            <p>
+              Base composition for the production detail redesign: left app
+              rail, top shell, dark workspace cards, evidence strip, and main
+              action form.
+            </p>
+          </div>
+          <img
+            src="screenshot_ITSSR_ITWorkScreen_Clean.png"
+            alt="ITSSR IT work screen clean Stitch screenshot"
+          />
+        </article>
+
+        <article class="card">
+          <div class="meta">
+            <div class="eyebrow">Supporting</div>
+            <h3>Requestor acceptance state</h3>
+            <p>
+              Rating slider, additional comments, and right-rail summary layout
+              used to guide the acceptance mode inside the same production
+              screen.
+            </p>
+          </div>
+          <img
+            src="screenshot_ITSSR_UserAcceptance_Enhanced.png"
+            alt="ITSSR user acceptance Stitch screenshot"
+          />
+        </article>
+
+        <article class="card">
+          <div class="meta">
+            <div class="eyebrow">Supporting</div>
+            <h3>Approval-stage structure</h3>
+            <p>
+              Manager and approval-state variant used to retain step emphasis,
+              review framing, and action-button spacing for routed approvals.
+            </p>
+          </div>
+          <img
+            src="screenshot_ITSSR_JohorApproval_EnhancedStructural.png"
+            alt="ITSSR approval Stitch screenshot"
+          />
+        </article>
+      </section>
+    </main>
+    <footer>
+      Source HTML references already available in this folder:
+      <a href="html_ITSSR_ITWorkScreen_Clean.html">ITWorkScreen_Clean</a>,
+      <a href="html_ITSSR_UserAcceptance_Enhanced.html"
+        >UserAcceptance_Enhanced</a
+      >,
+      <a href="html_ITSSR_JohorApproval_EnhancedStructural.html"
+        >JohorApproval_EnhancedStructural</a
+      >.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "ddd-architecture",
+  "pluginId": "ptah-core",
+  "version": null,
+  "sourceHash": "sha256:b1e6cfad5dd9993dfd945a715a4d89e491b4770339a2000b0ce0267126ca9000",
+  "clonedAt": 1781955148444,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:b1e6cfad5dd9993dfd945a715a4d89e491b4770339a2000b0ce0267126ca9000"
+}

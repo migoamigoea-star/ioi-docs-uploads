@@ -1,0 +1,221 @@
+{
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "metadata": {
+        "flowName": "IOI - {Dept} {FormCode} Email Notifications",
+        "description": "Generic email notification flow template replacing Domino @MailSend patterns",
+        "dominoReplacement": "@MailSend pattern: {recipient_field}; CC; NULL; subject; body; doclink",
+        "emailTypes": [
+            "E1-Submitted",
+            "E2-Approved",
+            "E3-Rejected",
+            "E4-Returned",
+            "E7-Completed"
+        ],
+        "templateInstructions": "Replace {Dept}, {FormCode}, {SiteUrl}, {ListName}, and field names with actual values"
+    },
+    "parameters": {
+        "$connections": {
+            "value": {
+                "sharepointonline": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "sharepointonline",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "office365": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "office365",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_office365"
+                }
+            }
+        }
+    },
+    "triggers": {
+        "When_an_item_is_created_or_modified": {
+            "type": "OpenApiConnection",
+            "inputs": {
+                "host": {
+                    "connectionName": "sharepointonline",
+                    "operationId": "GetOnUpdatedItems"
+                },
+                "parameters": {
+                    "dataset": "{SiteUrl}",
+                    "table": "{ListName}"
+                },
+                "triggerConditions": [
+                    "@equals(triggerBody()?['FormCode'], '{FormCode}')"
+                ]
+            }
+        }
+    },
+    "actions": {
+        "Initialize_variables": {
+            "type": "InitializeVariable",
+            "inputs": {
+                "variables": [
+                    {
+                        "name": "FormCode",
+                        "type": "string",
+                        "value": "@triggerBody()?['FormCode']"
+                    },
+                    {
+                        "name": "CurrentStatus",
+                        "type": "string",
+                        "value": "@triggerBody()?['CurrentStatus']"
+                    },
+                    {
+                        "name": "ItemID",
+                        "type": "integer",
+                        "value": "@triggerBody()?['ID']"
+                    },
+                    {
+                        "name": "Title",
+                        "type": "string",
+                        "value": "@triggerBody()?['Title']"
+                    },
+                    {
+                        "name": "TicketId",
+                        "type": "string",
+                        "value": "@triggerBody()?['TicketId']"
+                    },
+                    {
+                        "name": "RequestorEmail",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['Email']"
+                    },
+                    {
+                        "name": "RequestorName",
+                        "type": "string",
+                        "value": "@triggerBody()?['Author']?['DisplayName']"
+                    }
+                ]
+            },
+            "runAfter": {}
+        },
+        "Switch_on_Status": {
+            "type": "Switch",
+            "expression": "@variables('CurrentStatus')",
+            "cases": {
+                "Submitted": {
+                    "case": "Submitted",
+                    "actions": {
+                        "Send_E1_Submitted": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@triggerBody()?['{ApproverEmailField}']",
+                                    "CC": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] Action Required: {FormCode} - @{variables('Title')}",
+                                    "Body": "{E1_HTML_BODY_WITH_DEEPLINK}",
+                                    "Importance": "High",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "Approved": {
+                    "case": "Approved",
+                    "actions": {
+                        "Send_E2_Approved": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] {FormCode} - @{variables('Title')} - Approved",
+                                    "Body": "{E2_HTML_BODY_WITH_DEEPLINK}",
+                                    "Importance": "Normal",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "Rejected": {
+                    "case": "Rejected",
+                    "actions": {
+                        "Send_E3_Rejected": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] {FormCode} - @{variables('Title')} - Rejected",
+                                    "Body": "{E3_HTML_BODY_WITH_DEEPLINK}",
+                                    "Importance": "Normal",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "Returned": {
+                    "case": "Returned",
+                    "actions": {
+                        "Send_E4_Returned": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] {FormCode} - @{variables('Title')} - Returned for Revision",
+                                    "Body": "{E4_HTML_BODY_WITH_DEEPLINK}",
+                                    "Importance": "Normal",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "Completed": {
+                    "case": "Completed",
+                    "actions": {
+                        "Send_E7_Completed": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "office365"
+                                },
+                                "operationId": "SendEmail",
+                                "parameters": {
+                                    "To": "@variables('RequestorEmail')",
+                                    "Subject": "[IOI] {FormCode} - @{variables('Title')} - Completed",
+                                    "Body": "{E7_HTML_BODY_WITH_DEEPLINK}",
+                                    "Importance": "Low",
+                                    "IsHtml": true
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                }
+            },
+            "default": {
+                "actions": {}
+            },
+            "runAfter": {
+                "Initialize_variables": [
+                    "Succeeded"
+                ]
+            }
+        }
+    }
+}

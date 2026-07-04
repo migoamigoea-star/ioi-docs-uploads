@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IT Policy Detail - IOI Service Hub</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#faf8ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "on-surface-variant": "#41493e",
+                        "on-secondary-fixed": "#00174b",
+                        "error": "#ba1a1a",
+                        "on-surface": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-background": "#131b2e",
+                        "surface-container-high": "#e2e7ff",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "on-tertiary-container": "#bcc6d2",
+                        "tertiary": "#323c45",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c0c9bb",
+                        "tertiary-fixed": "#dae3f0",
+                        "surface-tint": "#2a6b2c",
+                        "on-tertiary-fixed": "#131d25",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed": "#acf4a4",
+                        "primary": "#00450d",
+                        "outline": "#717a6d",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "secondary": "#0051d5",
+                        "inverse-surface": "#283044",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-variant": "#dae2fd",
+                        "background": "#faf8ff",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "primary-container": "#1b5e20",
+                        "on-primary-container": "#90d689",
+                        "inverse-primary": "#91d78a",
+                        "tertiary-container": "#49535d",
+                        "secondary-container": "#316bf3",
+                        "on-primary-fixed": "#002203",
+                        "inverse-on-surface": "#eef0ff",
+                        "surface-dim": "#d2d9f4",
+                        "surface-container-highest": "#dae2fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "margin": "24px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "column_count": "12",
+                        "xl": "32px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "code": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex h-screen w-full">
+<!-- SideNavBar Shared Component -->
+<aside class="bg-surface docked h-screen w-60 left-0 border-r border-outline-variant flat no shadows fixed left-0 top-0 h-full flex flex-col py-lg z-40">
+<div class="px-md mb-xl flex items-center gap-md">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary font-headline-md">
+                    I
+                </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">IOI Corp</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">IT Operations</p>
+</div>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full bg-primary text-on-primary font-label-bold text-label-bold rounded-lg py-sm px-md flex items-center justify-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Request
+                </button>
+</div>
+<nav class="flex-1 flex flex-col gap-xs px-sm font-label-md text-label-md">
+<a class="text-on-surface-variant flex items-center px-md py-sm hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">dashboard</span>
+                    Dashboard
+                </a>
+<a class="text-on-surface-variant flex items-center px-md py-sm hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">assignment</span>
+                    Requests
+                </a>
+<a class="text-on-surface-variant flex items-center px-md py-sm hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">inventory_2</span>
+                    Inventory
+                </a>
+<a class="text-on-surface-variant flex items-center px-md py-sm hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">sync_alt</span>
+                    SAP
+                </a>
+<!-- Active Navigation Item based on context -->
+<a class="bg-surface-container-low text-primary border-l-4 border-primary font-bold flex items-center px-md py-sm hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 rounded-r-lg" href="#">
+<span class="material-symbols-outlined mr-md text-[20px] fill">description</span>
+                    Documents
+                </a>
+</nav>
+<div class="mt-auto px-sm flex flex-col gap-xs font-label-md text-label-md">
+<a class="text-on-surface-variant flex items-center px-md py-sm hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">contact_support</span>
+                    Support
+                </a>
+<a class="text-on-surface-variant flex items-center px-md py-sm hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 rounded-lg" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">logout</span>
+                    Sign Out
+                </a>
+</div>
+</aside>
+<!-- Main Content Wrapper (offset for fixed sidebar) -->
+<div class="flex-1 flex flex-col ml-60 h-screen overflow-hidden">
+<!-- TopNavBar Shared Component -->
+<header class="bg-surface-container-highest docked full-width top-0 border-b border-outline-variant flat no shadows flex justify-between items-center w-full px-lg h-16 z-50">
+<div class="flex items-center gap-md font-headline-md text-headline-md text-primary">
+<!-- Search Bar on Left -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-sm text-on-surface-variant">search</span>
+<input class="pl-xl pr-md py-xs rounded-lg border-none bg-surface-container-lowest focus:ring-2 focus:ring-primary text-body-sm font-body-sm w-64 shadow-sm text-on-surface" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 p-sm rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 p-sm rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer active:opacity-80 p-sm rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full ml-sm overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate IT user in a brightly lit modern office environment, slight smile, high-quality resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzMx-FlqibigUZQILRs7vcvDL2m8UD2m1xy0cxGtKjB_57PLEWi9ell9AlN7JLVQg0qiOFVKlZiN7oNBDGxazAg2zQoyR3sup2Fs9x8jg8iTTbVr5U_Ao-aKNz743oF3Zk9HkI2ClJEJQ7KulwiIELMMGFD1ot2Ya4mdshAYyJsituW7dgX92QxJGz5bljbTO8lviTSXGX_SVADkPNdpU1lqH7sRuPdHAeImyCkdrmyYZ6WZHK50pg5ciqwTow1UOVmZhPLKRE2SbL"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<main class="flex-1 overflow-y-auto bg-background pb-xl">
+<!-- Page Breadcrumbs & Sub-nav -->
+<div class="border-b border-outline-variant bg-surface px-lg py-sm flex items-center justify-between sticky top-0 z-30">
+<div class="flex items-center gap-sm font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors flex items-center gap-xs" href="#">
+<span class="material-symbols-outlined text-[16px]">folder</span>
+                            IT Governance
+                        </a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Information Security</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-label-bold">POL-SEC-2023-014</span>
+</div>
+<div class="flex gap-sm">
+<button class="text-on-surface-variant hover:text-primary font-label-md text-label-md flex items-center gap-xs px-sm py-xs rounded hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                            View Audit Log
+                        </button>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="max-w-[1600px] mx-auto px-lg mt-lg grid grid-cols-12 gap-gutter">
+<!-- LEFT COLUMN: Main Content Canvas -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-lg">
+<!-- Header Section -->
+<div class="flex flex-col gap-sm">
+<div class="flex items-start justify-between gap-md">
+<div>
+<h2 class="font-display text-display text-on-surface mb-xs">Data Classification and Handling Policy</h2>
+<div class="flex items-center gap-md font-body-sm text-body-sm text-on-surface-variant">
+<span class="font-code bg-surface-container px-sm py-[2px] rounded text-on-surface">POL-SEC-2023-014</span>
+<span class="bg-[#dcfce7] text-[#166534] px-sm py-[2px] rounded-full font-label-bold flex items-center gap-xs border border-[#bbf7d0]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                            Active
+                                        </span>
+<span class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                                            Public (Internal)
+                                        </span>
+</div>
+</div>
+<div class="flex items-center gap-sm shrink-0">
+<button class="border border-outline-variant text-on-surface bg-surface-container-lowest hover:bg-surface-container-low transition-colors font-label-bold text-label-bold px-md py-sm rounded-lg flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                                        Share
+                                    </button>
+<button class="border border-outline-variant text-on-surface bg-surface-container-lowest hover:bg-surface-container-low transition-colors font-label-bold text-label-bold p-sm rounded-lg flex items-center justify-center shadow-sm" title="Download PDF">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</button>
+<button class="bg-primary text-on-primary hover:opacity-90 transition-opacity font-label-bold text-label-bold px-md py-sm rounded-lg flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">edit_document</span>
+                                        Edit Policy
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Policy Document Body Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm flex flex-col">
+<!-- Document Subject/Abstract -->
+<div class="p-lg border-b border-outline-variant bg-surface-bright rounded-t-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">1. Purpose and Subject</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                    This policy establishes a framework for classifying data based on its sensitivity, value, and criticality to IOI Corp. It defines the baseline security controls required to protect each classification level against unauthorized access, disclosure, or destruction.
+                                </p>
+</div>
+<!-- Rich Text Body Preview -->
+<div class="p-lg font-body-md text-body-md text-on-surface flex flex-col gap-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mt-sm">2. Classification Levels</h3>
+<p>
+                                    All information assets owned or managed by the organization must be assigned to one of the following four classification tiers. Data owners are responsible for ensuring accurate initial classification and periodic review.
+                                </p>
+<div class="ml-md border-l-2 border-primary-fixed-dim pl-md py-sm my-xs bg-surface-container-low rounded-r-lg">
+<p class="font-body-sm italic text-on-surface-variant">
+<strong>Note:</strong> If an asset contains mixed data types, it must be classified at the highest level of sensitivity present within the dataset.
+                                    </p>
+</div>
+<ul class="list-none flex flex-col gap-sm mt-sm">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-error text-[20px] mt-[2px]">lock</span>
+<div>
+<strong class="font-label-bold text-on-surface block">Restricted (Level 4)</strong>
+<span class="text-on-surface-variant font-body-sm">Highly sensitive data. Compromise would cause severe financial, legal, or reputational damage. Examples: Source code, unreleased financials, PII/PHI.</span>
+</div>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-[#ca8a04] text-[20px] mt-[2px]">warning</span>
+<div>
+<strong class="font-label-bold text-on-surface block">Confidential (Level 3)</strong>
+<span class="text-on-surface-variant font-body-sm">Sensitive business data intended for specific internal groups. Examples: Vendor contracts, strategic plans, internal audit reports.</span>
+</div>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-[2px]">visibility_off</span>
+<div>
+<strong class="font-label-bold text-on-surface block">Internal (Level 2)</strong>
+<span class="text-on-surface-variant font-body-sm">Default classification. Information intended for all employees but not for external release. Examples: Employee directories, internal memos.</span>
+</div>
+</li>
+</ul>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-md">3. Handling Guidelines</h3>
+<p>
+                                    Refer to <em>Appendix A: Control Matrix</em> for specific technical controls regarding encryption at rest, encryption in transit, and access control models required for Level 3 and Level 4 assets.
+                                </p>
+</div>
+</div>
+<!-- Distribution / Applicability -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Applicability & Distribution</h3>
+<div class="flex flex-wrap gap-sm">
+<span class="bg-surface-container border border-outline-variant text-on-surface px-sm py-xs rounded-full font-body-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">groups</span> All Employees
+                                </span>
+<span class="bg-surface-container border border-outline-variant text-on-surface px-sm py-xs rounded-full font-body-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">handshake</span> Contractors
+                                </span>
+<span class="bg-surface-container border border-outline-variant text-on-surface px-sm py-xs rounded-full font-body-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">domain</span> Third-Party Vendors
+                                </span>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Metadata & Workflow Sidebar -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-lg">
+<!-- Metadata Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container-low border-b border-outline-variant px-lg py-md flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Document Details</h3>
+<span class="font-label-bold text-secondary bg-secondary-fixed-dim/30 px-xs py-[2px] rounded text-[11px] uppercase tracking-wider">v2.4</span>
+</div>
+<div class="p-lg flex flex-col gap-md">
+<!-- Owner -->
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-sm uppercase tracking-wider">Policy Owner</span>
+<div class="flex items-center gap-sm bg-surface p-sm rounded-lg border border-surface-container-highest">
+<img alt="Owner Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot of a serious female corporate security officer in a well-lit modern glass office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlFjNRexhbjCiXqZaAdqCtz0ga6sqad1tLZPuZt6IVTpvCg26Y3gcW4Az6ESf4M3knerAck3PuV6oZNyetq7CMWeQ5WJYia4CXC8LWRdVBIgDOtLMp_PgLLUTpNBS4KfzdkhN5wiuQbUa6dEU8vUMLydyuIyvW5PO_u__cvDbQFqDqC_VJTwQd6YVnkoizj8zlyrLuTSAeo9S3_OoRET5t_8ESoTdiqjM1biqyzBVFDgZL3QzFStycZQfKl4JYzsa79LkThi0xykIB"/>
+<div>
+<p class="font-label-bold text-on-surface">Sarah Jenkins</p>
+<p class="font-body-sm text-on-surface-variant">Chief Information Security Officer</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-xs">Issue Date</span>
+<p class="font-body-md text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">calendar_today</span>
+                                            Oct 12, 2023
+                                        </p>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-xs">Next Review</span>
+<p class="font-body-md text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-error">event</span>
+                                            Oct 12, 2024
+                                        </p>
+</div>
+</div>
+<div class="pt-sm border-t border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-sm uppercase tracking-wider">Attachments (2)</span>
+<div class="flex flex-col gap-xs">
+<a class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded-lg group border border-transparent hover:border-outline-variant" href="#">
+<div class="flex items-center gap-sm overflow-hidden">
+<span class="material-symbols-outlined text-tertiary-container">table</span>
+<span class="font-body-sm text-on-surface truncate">Classification_Matrix_v2.xlsx</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity text-[18px]">download</span>
+</a>
+<a class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded-lg group border border-transparent hover:border-outline-variant" href="#">
+<div class="flex items-center gap-sm overflow-hidden">
+<span class="material-symbols-outlined text-error">picture_as_pdf</span>
+<span class="font-body-sm text-on-surface truncate">Exception_Form_Template.pdf</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity text-[18px]">download</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Workflow & History Timeline -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="bg-surface-container-low border-b border-outline-variant px-lg py-md flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Revision History</h3>
+<button class="text-secondary font-label-md hover:underline">View All</button>
+</div>
+<div class="p-lg flex-1">
+<div class="relative border-l-2 border-outline-variant ml-sm space-y-lg pb-md">
+<!-- Timeline Item 1 -->
+<div class="relative pl-lg">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-primary border-2 border-surface-container-lowest"></div>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-bold text-on-surface">v2.4 Published</span>
+<span class="font-body-sm text-on-surface-variant">Oct 12</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Approved by IT Steering Committee. Annual review completed.</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-lg">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-surface-container-highest border-2 border-outline-variant"></div>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-bold text-on-surface">Review Initiated</span>
+<span class="font-body-sm text-on-surface-variant">Sep 28</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Draft v2.4 submitted for technical review by <span class="font-label-bold text-on-surface">M. Chen</span>.</p>
+<div class="bg-surface p-sm rounded border border-outline-variant mt-xs relative">
+<div class="absolute -left-2 top-3 w-0 h-0 border-t-[6px] border-t-transparent border-r-[8px] border-r-outline-variant border-b-[6px] border-b-transparent"></div>
+<div class="absolute -left-[7px] top-3 w-0 h-0 border-t-[6px] border-t-transparent border-r-[8px] border-r-surface border-b-[6px] border-b-transparent"></div>
+<p class="font-body-sm text-on-surface italic text-[12px]">"Updated section 3 to reflect new cloud storage encryption mandates."</p>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-lg">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-surface-container-highest border-2 border-outline-variant"></div>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-bold text-on-surface text-on-surface-variant">v2.3 Published</span>
+<span class="font-body-sm text-on-surface-variant">Oct 10, 2022</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-md border-t border-outline-variant bg-surface-bright">
+<button class="w-full border border-outline-variant text-on-surface font-label-bold text-label-bold py-sm rounded-lg hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+                                    Archive Policy
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

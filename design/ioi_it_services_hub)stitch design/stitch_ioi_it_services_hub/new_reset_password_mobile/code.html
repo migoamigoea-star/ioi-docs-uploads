@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Request - Reset Password / Unlock ID</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-container": "#fefcff",
+                        "primary-container": "#1b5e20",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "background": "#faf8ff",
+                        "surface-variant": "#dae2fd",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "surface-dim": "#d2d9f4",
+                        "tertiary": "#323c45",
+                        "surface-container-highest": "#dae2fd",
+                        "primary-fixed": "#acf4a4",
+                        "on-background": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#002203",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "inverse-surface": "#283044",
+                        "on-primary": "#ffffff",
+                        "secondary": "#0051d5",
+                        "surface-container": "#eaedff",
+                        "secondary-container": "#316bf3",
+                        "on-surface-variant": "#41493e",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf8ff",
+                        "on-tertiary-container": "#bcc6d2",
+                        "primary-fixed-dim": "#91d78a",
+                        "outline": "#717a6d",
+                        "on-primary-container": "#90d689",
+                        "surface-container-low": "#f2f3ff",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#00174b",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#91d78a",
+                        "tertiary-fixed": "#dae3f0",
+                        "outline-variant": "#c0c9bb",
+                        "on-tertiary-fixed": "#131d25",
+                        "surface-container-high": "#e2e7ff",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#49535d",
+                        "surface-tint": "#2a6b2c",
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-surface": "#131b2e",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "primary": "#00450d"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        xl: "32px",
+                        base: "4px",
+                        md: "16px",
+                        gutter: "24px",
+                        margin: "24px",
+                        column_count: "12",
+                        sm: "8px",
+                        xs: "4px",
+                        lg: "24px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "label-bold": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "display": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "code": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "headline-md": ["16px", { lineHeight: "24px", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface h-screen flex flex-col antialiased">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between px-md h-16 bg-surface-container-lowest border-b border-outline-variant shadow-sm z-10 shrink-0">
+<button class="p-2 text-on-surface hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface flex-1 text-center pr-10">New Request</h1>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto px-md py-lg space-y-lg">
+<!-- Header Information -->
+<div class="mb-sm">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Reset Password / Unlock ID</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Please fill out the details below to submit your request.</p>
+</div>
+<!-- User Information Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md pb-sm border-b border-outline-variant">User Information</h3>
+<div class="space-y-md">
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-sm" for="employeeName">Employee Name <span class="text-error">*</span></label>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-DEFAULT px-md py-sm font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-shadow" id="employeeName" name="employeeName" placeholder="Search employee..." type="text"/>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-sm" for="client">Client / Department</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-DEFAULT px-md py-sm font-body-md text-body-md text-on-surface-variant outline-none" id="client" name="client" readonly="" type="text" value="IOI Corp - Enterprise IT"/>
+</div>
+</div>
+</section>
+<!-- Request Details Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md pb-sm border-b border-outline-variant">Request Details</h3>
+<div class="space-y-md">
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-sm" for="requestType">Request Type <span class="text-error">*</span></label>
+<select class="w-full bg-surface-bright border border-outline-variant rounded-DEFAULT px-md py-sm font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-shadow appearance-none" id="requestType" name="requestType">
+<option disabled="" selected="" value="">Select request type...</option>
+<option value="reset_password">Reset Password</option>
+<option value="unlock_id">Unlock ID</option>
+<option value="both">Both (Reset Password &amp; Unlock ID)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-sm" for="justification">Justification <span class="text-error">*</span></label>
+<textarea class="w-full bg-surface-bright border border-outline-variant rounded-DEFAULT px-md py-sm font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-shadow resize-none" id="justification" name="justification" placeholder="Provide reason for request..." rows="4"></textarea>
+</div>
+</div>
+</section>
+<!-- Bottom spacing for sticky button -->
+<div class="h-xl"></div>
+</main>
+<!-- Sticky Bottom Action -->
+<div class="bg-surface-container-lowest border-t border-outline-variant p-md shadow-[0_-4px_12px_rgba(0,0,0,0.05)] shrink-0 z-10 pb-[env(safe-area-inset-bottom)]">
+<button class="w-full bg-[#1B5E20] hover:bg-[#0c5216] text-on-primary font-headline-md text-headline-md py-sm px-md rounded-lg flex items-center justify-center gap-2 transition-colors active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="send">send</span>
+            Send Request
+        </button>
+</div>
+</body></html>

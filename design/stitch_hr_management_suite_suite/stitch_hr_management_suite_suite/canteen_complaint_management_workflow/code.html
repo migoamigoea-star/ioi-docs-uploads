@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Canteen Complaint Management - HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e1e2e8",
+                    "on-surface": "#191c20",
+                    "primary": "#00386b",
+                    "surface-container-high": "#e7e8ee",
+                    "background": "#f9f9ff",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#a5c8ff",
+                    "on-tertiary-fixed": "#291800",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#225fa4",
+                    "on-tertiary-container": "#ffb02f",
+                    "surface-variant": "#e1e2e8",
+                    "surface-bright": "#f9f9ff",
+                    "error": "#ba1a1a",
+                    "surface": "#f9f9ff",
+                    "tertiary-fixed": "#ffddb4",
+                    "primary-container": "#004f93",
+                    "outline-variant": "#c2c6d2",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#6d4600",
+                    "tertiary-fixed-dim": "#ffb952",
+                    "secondary-fixed-dim": "#5adf82",
+                    "tertiary": "#4e3100",
+                    "inverse-surface": "#2e3035",
+                    "surface-container": "#ededf4",
+                    "on-secondary-container": "#007236",
+                    "on-background": "#191c20",
+                    "secondary-container": "#75f999",
+                    "on-secondary-fixed-variant": "#005225",
+                    "secondary-fixed": "#78fc9c",
+                    "on-primary-fixed-variant": "#004785",
+                    "on-secondary": "#ffffff",
+                    "outline": "#727782",
+                    "on-primary-container": "#9ac2ff",
+                    "surface-dim": "#d9dae0",
+                    "secondary": "#006d33",
+                    "on-surface-variant": "#424751",
+                    "on-secondary-fixed": "#00210b",
+                    "surface-container-low": "#f3f3fa",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "on-primary-fixed": "#001c3a",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#d4e3ff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f0f0f7",
+                    "complaint-accent": "#C41B1C"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "margin-desktop": "48px",
+                    "unit": "4px",
+                    "max-width": "1440px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Work Sans"],
+                    "label-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Work Sans"],
+                    "headline-sm": ["Work Sans"],
+                    "body-md": ["Inter"],
+                    "headline-xl": ["Work Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Work Sans"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .stepper-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background-color: #e1e2e8;
+            z-index: -1;
+        }
+        .stepper-line-active::after {
+            background-color: #00386b;
+        }
+        .active-tab-border {
+            border-bottom: 3px solid #00386b;
+        }
+        .complaint-border {
+            border-left: 4px solid #C41B1C;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-headline-md">restaurant</span>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">HR Suite</h1>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:flex items-center">
+<input class="bg-surface-container border-none rounded-lg px-md py-xs w-64 focus:ring-2 focus:ring-primary" placeholder="Search workflow..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 text-outline">search</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs hover:bg-surface-container rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-xs hover:bg-surface-container rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate HR professional in their late 30s, wearing a dark navy blazer and white shirt. The lighting is soft and natural, against a blurred office background with subtle blue accents. The image represents institutional trust and modern professionalism in a high-stakes environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOKG9666Q98iiDnMQZdc9y9Q11_DhmTYq4Ll--UjpOpqWLOKNXoDu3C0OgeDADqH3asRMK1AcqqjLXW3DPMa_Zim9d15J1XoR78-48nLssElGi85kQYebYxTEL8Ur-UxoGRJp1p9FI9oxci3dZx39UGDnqnKAFlAFQT07_3IQiRcTxJKNwEZKbdRWJL9_PhJi0xVtfM_vo7J-UM6YWCyt1L2djfbYFVM_rhMMi3otYxA2_urISgYmZStVWzv8FWMCLgTM3HmTVRh9I"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low dark:bg-inverse-surface">
+<div class="px-md mb-lg">
+<div class="flex flex-col gap-xs mb-md">
+<span class="font-label-md text-on-surface-variant">Good Morning</span>
+<span class="font-headline-sm text-primary">HR Administrator</span>
+</div>
+<button class="w-full py-sm bg-primary text-white rounded-lg font-label-md transition-all hover:bg-primary-container active:scale-95">
+                New Requisition
+            </button>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-primary bg-white border-l-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-label-md">Canteen Complaints</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md">Analytics</span>
+</a>
+</nav>
+<div class="px-md pt-md border-t border-outline-variant">
+<a class="flex items-center gap-md py-sm text-on-surface-variant hover:text-primary" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md py-sm text-on-surface-variant hover:text-error" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-[#F0F5FA] p-gutter">
+<div class="max-w-max-width mx-auto">
+<!-- Page Header -->
+<div class="flex justify-between items-center mb-lg">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="bg-error/10 text-error px-sm py-1 rounded text-label-sm font-bold">URGENT</span>
+<span class="text-on-surface-variant font-label-md">Case ID: #CC-2024-089</span>
+</div>
+<h2 class="font-headline-lg text-on-surface">Canteen Complaint Management</h2>
+</div>
+<div class="flex gap-md">
+<button class="px-lg py-sm border border-primary text-primary font-label-md rounded-lg hover:bg-primary/5 transition-all">Save Draft</button>
+<button class="px-lg py-sm bg-primary text-white font-label-md rounded-lg shadow-sm hover:bg-primary-container transition-all">Submit Review</button>
+</div>
+</div>
+<!-- 7-Stage Stepper -->
+<div class="bg-white rounded-xl p-lg shadow-[0px_4px_12px_rgba(0,79,147,0.05)] mb-lg overflow-x-auto">
+<div class="flex items-start min-w-[800px]">
+<!-- Stage 1 -->
+<div class="flex-1 flex flex-col items-center relative stepper-line stepper-line-active">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold mb-sm z-10">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+<span class="text-label-sm text-primary text-center">Request</span>
+</div>
+<!-- Stage 2 -->
+<div class="flex-1 flex flex-col items-center relative stepper-line stepper-line-active">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold mb-sm z-10">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+<span class="text-label-sm text-primary text-center">Submitted</span>
+</div>
+<!-- Stage 3 -->
+<div class="flex-1 flex flex-col items-center relative stepper-line stepper-line-active">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold mb-sm z-10">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+<span class="text-label-sm text-primary text-center">CIC-Approved</span>
+</div>
+<!-- Stage 4 (Active) -->
+<div class="flex-1 flex flex-col items-center relative stepper-line">
+<div class="w-10 h-10 -mt-1 rounded-full bg-primary border-4 border-primary-fixed-dim text-white flex items-center justify-center font-bold mb-sm z-10">
+                            4
+                        </div>
+<span class="text-label-sm font-bold text-primary text-center">Action-Submitted</span>
+</div>
+<!-- Stage 5 -->
+<div class="flex-1 flex flex-col items-center relative stepper-line">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold mb-sm z-10">
+                            5
+                        </div>
+<span class="text-label-sm text-on-surface-variant text-center">PIC-Approved</span>
+</div>
+<!-- Stage 6 -->
+<div class="flex-1 flex flex-col items-center relative stepper-line">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold mb-sm z-10">
+                            6
+                        </div>
+<span class="text-label-sm text-on-surface-variant text-center">Verified</span>
+</div>
+<!-- Stage 7 -->
+<div class="flex-1 flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold mb-sm z-10">
+                            7
+                        </div>
+<span class="text-label-sm text-on-surface-variant text-center">Completed</span>
+</div>
+</div>
+</div>
+<!-- Main Form Card -->
+<div class="bg-white rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] overflow-hidden">
+<!-- Tab Navigation -->
+<div class="flex border-b border-outline-variant bg-surface-container-low">
+<button class="px-xl py-md font-label-md text-on-surface-variant hover:text-primary transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">info</span>
+                        Complaint Details
+                    </button>
+<button class="px-xl py-md font-label-md text-primary active-tab-border bg-white flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">pending_actions</span>
+                        Action Plan
+                    </button>
+<button class="px-xl py-md font-label-md text-on-surface-variant hover:text-primary transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+                        Review &amp; Approvals
+                    </button>
+</div>
+<div class="p-xl">
+<div class="grid grid-cols-12 gap-lg">
+<!-- Left Column: Action Form -->
+<div class="col-span-12 lg:col-span-8">
+<h3 class="font-headline-sm text-on-surface mb-lg flex items-center gap-sm">
+<span class="w-2 h-8 bg-primary rounded-full"></span>
+                                Correction &amp; Corrective Actions
+                            </h3>
+<form class="space-y-lg">
+<div class="grid grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant">Correction Taken</label>
+<input class="w-full p-md border border-outline rounded-lg focus:ring-2 focus:ring-primary" placeholder="Enter immediate action taken" type="text" value="Immediate cleaning of service area"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant">Target Date</label>
+<div class="relative">
+<input class="w-full p-md border border-outline rounded-lg focus:ring-2 focus:ring-primary" type="date" value="2024-05-28"/>
+</div>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant">Root Cause Analysis</label>
+<textarea class="w-full p-md border border-outline rounded-lg focus:ring-2 focus:ring-primary" placeholder="Identify the underlying reason for the complaint..." rows="3">Staff negligence during peak transition hours; lack of oversight on the secondary serving station.</textarea>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant">Corrective Action Plan</label>
+<textarea class="w-full p-md border border-outline rounded-lg focus:ring-2 focus:ring-primary" placeholder="Plan to prevent recurrence..." rows="4">Implementation of a 15-minute verification check before every lunch shift. New checklist sign-off for the Lead Supervisor. Weekly hygiene awareness workshops for canteen vendors.</textarea>
+</div>
+<div class="flex gap-md pt-md">
+<button class="flex items-center gap-sm px-lg py-sm bg-surface-container-high text-on-surface-variant font-label-md rounded-lg hover:bg-surface-container-highest transition-all" type="button">
+<span class="material-symbols-outlined">attach_file</span>
+                                        Add Supporting Documents
+                                    </button>
+</div>
+</form>
+</div>
+<!-- Right Column: Context/Reference (Complaint Summary) -->
+<div class="col-span-12 lg:col-span-4">
+<div class="bg-surface-container-low rounded-xl p-lg border-l-4 border-complaint-accent">
+<h4 class="font-label-md text-complaint-accent uppercase tracking-wider mb-md">Original Complaint</h4>
+<div class="space-y-lg">
+<div>
+<span class="text-label-sm text-on-surface-variant block mb-xs">Type</span>
+<span class="font-body-md font-semibold">Hygiene &amp; Safety</span>
+</div>
+<div>
+<span class="text-label-sm text-on-surface-variant block mb-xs">Description</span>
+<p class="font-body-sm text-on-surface">Unclean serving utensils found at the main buffet line during lunch hours. Visible debris on multiple trays.</p>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<span class="text-label-sm text-on-surface-variant block mb-xs">Department</span>
+<span class="font-body-sm">Production (B-Shift)</span>
+</div>
+<div>
+<span class="text-label-sm text-on-surface-variant block mb-xs">Reported On</span>
+<span class="font-body-sm">May 24, 2024</span>
+</div>
+</div>
+<div>
+<span class="text-label-sm text-on-surface-variant block mb-xs">Attachments</span>
+<div class="flex flex-wrap gap-xs">
+<div class="w-16 h-16 rounded-lg bg-white border border-outline-variant overflow-hidden cursor-zoom-in group relative">
+<img class="w-full h-full object-cover" data-alt="A clear, clinical close-up photograph showing a stainless steel cafeteria tray with visible food stains and water spots, lit by bright fluorescent lights. The style is documentary and realistic, used as evidence in a corporate complaint process. The background is a slightly out-of-focus industrial kitchen environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3o-HSM6Vn9Emdw2mYxCSRMG7XL2jhwV7kmudfP_OfglKdxYbOqOYwJcPudWzAQL_4O0lyAAi2-Jcct7PLqjIOtXthxchpBXPd-gZWi9gAfv4Ah0fP6ScJe2KNlIuSMdLnx9TafUrImc9YMmgG6AhAuq2ubMfW8Mo9c20TNClWNbMPyEm5DumYicK1XvOb024QaakRwKbqlKmWCYXAlgIl2k50lPjDevtExa5NLgTurfJzKJ4J2bSB10bzw-n3SHswgaLVmNOxGi0v"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">visibility</span>
+</div>
+</div>
+<div class="w-16 h-16 rounded-lg bg-white border border-outline-variant overflow-hidden cursor-zoom-in group relative">
+<img class="w-full h-full object-cover" data-alt="A detailed digital photograph showing serving tongs resting on a metal surface in a commercial canteen. The tongs have visible residue on the grip. The image is captured in a high-key, modern lighting style typical of a professional inspection report. The environment is clean but the focus remains on the contamination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuykIYRuMfSZUj5LVAORkzxm4g5xY_Do3TxUOVSL-ldVYAAxTfozvMidiwaICse3fSpCi8bstsXPF3hhfHI01ezYsgGGwJcWk-u-wp62hZacVtfudAdFMFGhnBDKZTW-T8gkH_CYbXEAtc4xkZE7T3ZCH6qe2QpkyJuQO9cNVbHt5LfokOCONJk29LlGJWIwes3vb957bhr7e4w0XSh6pIVvbW9lsp0GvsIr7gVD5m6nCURIxmS1tZ3pSk_HyOX2q6uefTw0-_LyV1"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">visibility</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-lg bg-primary/5 rounded-xl p-lg border border-primary/20">
+<h4 class="font-label-md text-primary mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">history</span>
+                                    Recent Activity
+                                </h4>
+<div class="space-y-md">
+<div class="flex gap-md">
+<div class="w-2 h-2 rounded-full bg-primary mt-2"></div>
+<div>
+<p class="font-body-sm"><span class="font-semibold text-primary">CIC Approved</span> the initial request</p>
+<span class="text-label-sm text-on-surface-variant">Today, 09:15 AM</span>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="w-2 h-2 rounded-full bg-outline-variant mt-2"></div>
+<div>
+<p class="font-body-sm"><span class="font-semibold">Operator</span> assigned to action plan</p>
+<span class="text-label-sm text-on-surface-variant">Today, 08:30 AM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="px-xl py-lg bg-surface-container border-t border-outline-variant flex justify-end gap-md items-center">
+<span class="font-label-md text-on-surface-variant mr-auto italic">Auto-saved 2 minutes ago</span>
+<button class="px-lg py-sm text-on-surface-variant font-label-md hover:text-primary transition-all">Cancel Task</button>
+<button class="px-lg py-sm bg-primary-container text-on-primary-container font-label-md rounded-lg flex items-center gap-sm hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                        Submit Action Plan
+                    </button>
+</div>
+</div>
+<!-- Bento Statistics (Contextual) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg mt-lg">
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-b-4 border-primary">
+<span class="text-label-sm text-on-surface-variant">Total Category Complaints</span>
+<div class="flex items-end justify-between mt-xs">
+<span class="text-headline-lg font-headline-lg text-primary">14</span>
+<span class="text-secondary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_down</span> 12%
+                        </span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-b-4 border-secondary">
+<span class="text-label-sm text-on-surface-variant">Avg. Response Time</span>
+<div class="flex items-end justify-between mt-xs">
+<span class="text-headline-lg font-headline-lg text-primary">3.2h</span>
+<span class="text-secondary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_down</span> 0.5h
+                        </span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-b-4 border-tertiary-fixed-dim">
+<span class="text-label-sm text-on-surface-variant">Compliance Rate</span>
+<div class="flex items-end justify-between mt-xs">
+<span class="text-headline-lg font-headline-lg text-primary">98%</span>
+<span class="text-secondary font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 2%
+                        </span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-b-4 border-complaint-accent">
+<span class="text-label-sm text-on-surface-variant">High Priority Pending</span>
+<div class="flex items-end justify-between mt-xs">
+<span class="text-headline-lg font-headline-lg text-complaint-accent">02</span>
+<span class="text-error font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 1
+                        </span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Add ripple effect or scale feedback
+                this.classList.add('active:scale-95');
+                setTimeout(() => this.classList.remove('active:scale-95'), 150);
+            });
+        });
+
+        // Simple Tab Switching Logic (Visual only for this demo)
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('active-tab-border', 'text-primary', 'bg-white');
+                    t.classList.add('text-on-surface-variant');
+                });
+                tab.classList.add('active-tab-border', 'text-primary', 'bg-white');
+                tab.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

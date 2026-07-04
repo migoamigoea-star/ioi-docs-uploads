@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "tribunal",
+  "pluginId": "ptah-core",
+  "version": null,
+  "sourceHash": "sha256:c20ef4c7ce5e240d0363edd8676c72709f42ea65c7382da04202f3006712c379",
+  "clonedAt": 1782848019428,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:c20ef4c7ce5e240d0363edd8676c72709f42ea65c7382da04202f3006712c379"
+}

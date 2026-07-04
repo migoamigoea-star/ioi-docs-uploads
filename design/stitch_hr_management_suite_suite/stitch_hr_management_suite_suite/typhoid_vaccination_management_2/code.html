@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Typhoid Vaccination Management | HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e1e2e8",
+                        "on-surface": "#191c20",
+                        "primary": "#00386b",
+                        "surface-container-high": "#e7e8ee",
+                        "background": "#f9f9ff",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#a5c8ff",
+                        "on-tertiary-fixed": "#291800",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#225fa4",
+                        "on-tertiary-container": "#ffb02f",
+                        "surface-variant": "#e1e2e8",
+                        "surface-bright": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9ff",
+                        "tertiary-fixed": "#ffddb4",
+                        "primary-container": "#004f93",
+                        "outline-variant": "#c2c6d2",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#6d4600",
+                        "tertiary-fixed-dim": "#ffb952",
+                        "secondary-fixed-dim": "#5adf82",
+                        "tertiary": "#4e3100",
+                        "inverse-surface": "#2e3035",
+                        "surface-container": "#ededf4",
+                        "on-secondary-container": "#007236",
+                        "on-background": "#191c20",
+                        "secondary-container": "#75f999",
+                        "on-secondary-fixed-variant": "#005225",
+                        "secondary-fixed": "#78fc9c",
+                        "on-primary-fixed-variant": "#004785",
+                        "on-secondary": "#ffffff",
+                        "outline": "#727782",
+                        "on-primary-container": "#9ac2ff",
+                        "surface-dim": "#d9dae0",
+                        "secondary": "#006d33",
+                        "on-surface-variant": "#424751",
+                        "on-secondary-fixed": "#00210b",
+                        "surface-container-low": "#f3f3fa",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary-fixed": "#001c3a",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f0f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "max-width": "1440px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Work Sans"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Work Sans"],
+                        "headline-sm": ["Work Sans"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Work Sans"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-active { background: rgba(0, 166, 81, 0.1); color: #00A651; }
+        .status-inactive { background: rgba(255, 170, 0, 0.1); color: #B27700; }
+        .status-archive { background: rgba(0, 0, 0, 0.05); color: #666; }
+        .row-warning { border-left: 4px solid #ba1a1a; background-color: #fff8f8; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        
+        @media (max-width: 768px) {
+            .sidebar-collapsed { width: 0; transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md transition-colors duration-300">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary lg:hidden" onclick="toggleSidebar()">menu</span>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim uppercase tracking-tight">HR Suite</h1>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:flex items-center bg-surface-container px-md py-xs rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-64" placeholder="Search records..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container p-sm rounded-full transition-all duration-200">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container p-sm rounded-full transition-all duration-200">help</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container p-sm rounded-full transition-all duration-200">settings</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs border border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female HR administrator in a well-lit modern corporate office environment. She is smiling confidently, wearing professional attire. The background shows soft-focus office elements like glass walls and green plants, reinforcing a stable and trust-oriented atmosphere. The lighting is soft and natural, emphasizing clarity and professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGXrQYN9VTMJ0-3kRnwEce84-ARJKafms7M50DfmhuNlJK5cBhp1cR5UsjgRAsbiSvOm2-khVNau13RASGhVzWFMwYFA-16dSX0RB1wgyy6kTlSf-YPx3bxlN31yfxM2kkyuh9nStGVy1ykkGpPd2BCHULOPq7ohXunLWyoutny78mDW-d9JYZowkDe9V73FptAXVd72aEv3gs1LzZvO04VnXpsoBQMVGWmt-UwFdcY3_cUjFFHkVEdUN2MRnwSVDWYe0sfIAuLyY3"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant transition-transform duration-300" id="sidebar">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-md p-md bg-white dark:bg-surface-container rounded-xl shadow-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">person</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Good Morning</p>
+<p class="text-xs text-on-surface-variant">HR Administrator</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-sm space-y-xs custom-scrollbar">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary dark:text-primary-fixed-dim bg-white dark:bg-primary-container border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined">health_and_safety</span>
+<span class="font-label-md text-label-md">Typhoid Management</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label-md text-label-md">Manpower Req</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="font-label-md text-label-md">Uniforms</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">Training</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</div>
+<div class="px-md pt-md border-t border-outline-variant space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-error hover:bg-error-container/10" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-0 md:ml-64 pt-16 min-h-screen">
+<div class="max-w-max-width mx-auto p-gutter">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-xl gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Typhoid Vaccination Management</h2>
+<p class="text-on-surface-variant font-body-sm">Monitor and manage employee food handler compliance and health safety records.</p>
+</div>
+<button class="bg-primary text-white flex items-center gap-sm px-lg py-md rounded-lg shadow-md hover:bg-primary/90 transition-all active:scale-95" onclick="toggleModal('recordModal')">
+<span class="material-symbols-outlined">add</span>
+<span class="font-label-md">Add Record</span>
+</button>
+</div>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-xl">
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-l-4 border-primary">
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Total Records</p>
+<p class="font-headline-lg text-headline-lg mt-xs">1,284</p>
+<div class="flex items-center gap-xs text-secondary mt-sm">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs font-semibold">+12% from last month</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-l-4 border-secondary">
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Compliant</p>
+<p class="font-headline-lg text-headline-lg mt-xs">1,156</p>
+<p class="text-xs text-on-surface-variant mt-sm">90.1% adherence rate</p>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-l-4 border-error">
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Expiring (30d)</p>
+<p class="font-headline-lg text-headline-lg mt-xs text-error">42</p>
+<p class="text-xs text-error mt-sm">Requires urgent action</p>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-l-4 border-tertiary">
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Pending Training</p>
+<p class="font-headline-lg text-headline-lg mt-xs text-tertiary">18</p>
+<p class="text-xs text-on-surface-variant mt-sm">Food handling certs</p>
+</div>
+</div>
+<!-- Database & Search -->
+<div class="bg-white rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] overflow-hidden border border-outline-variant">
+<!-- Table Controls -->
+<div class="p-md bg-surface-container-low flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-md w-full md:w-auto">
+<div class="relative flex-1 md:w-80">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-md py-sm rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-body-sm" placeholder="Search by name, Emp No, or Dept..." type="text"/>
+</div>
+<button class="flex items-center gap-xs px-md py-sm border border-outline-variant rounded-lg text-body-sm hover:bg-white transition-all">
+<span class="material-symbols-outlined text-md">filter_list</span>
+<span>Filters</span>
+</button>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm hover:bg-surface-container-high rounded-lg transition-all text-on-surface-variant"><span class="material-symbols-outlined">download</span></button>
+<button class="p-sm hover:bg-surface-container-high rounded-lg transition-all text-on-surface-variant"><span class="material-symbols-outlined">print</span></button>
+<button class="p-sm hover:bg-surface-container-high rounded-lg transition-all text-on-surface-variant"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container text-left text-on-surface-variant border-b border-outline-variant">
+<th class="p-md font-label-md text-label-md">Employee Info</th>
+<th class="p-md font-label-md text-label-md">Dept / HOD</th>
+<th class="p-md font-label-md text-label-md">Vaccination Detail</th>
+<th class="p-md font-label-md text-label-md">DOE</th>
+<th class="p-md font-label-md text-label-md">Food Training</th>
+<th class="p-md font-label-md text-label-md">Status</th>
+<th class="p-md font-label-md text-label-md text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- High Risk Row -->
+<tr class="row-warning hover:bg-surface-container-low transition-all">
+<td class="p-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male worker in a clean white canteen uniform, focused and professional. The background is a slightly blurred, sterile industrial kitchen setting. The image uses bright, high-key lighting to emphasize cleanliness and health compliance. A sense of systematic order and corporate safety is conveyed through his posture and the surroundings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9KKbaRh_Woe-mhX8x_WZpyGTSWHS6dm7LiEDVO3mo1x58ZKiSqr1hNlCutpDcg8Rdl7EAP8Nk30M6A8maWgw5iM2u9fCuiFSqxNYs6chaHq8F35HugzwL1jw9mG6Ek5rXJzLE_78OIQ5wW_P_ViJ7_M5X6vLtxtDOd9WkWAJmdB8RdBo0A9_a67p7f8q76vSm0TwThhheW76BbT0cuFINDiai-s_vdjhxEMERVTgdynGlHJo1YbwA_qow-JKvyPY5z9wvzEqORfZl"/>
+</div>
+<div>
+<p class="font-label-md text-label-md">Ahmad bin Razak</p>
+<p class="text-xs text-on-surface-variant uppercase">EMP-8821 • CANTEEN</p>
+</div>
+</div>
+</td>
+<td class="p-md">
+<p class="text-body-sm">Facilities Management</p>
+<p class="text-xs text-outline">Tan Sri Ibrahim</p>
+</td>
+<td class="p-md">
+<p class="text-body-sm">KPJ Clinic Subang</p>
+<p class="text-xs text-outline">Shot: 12 Oct 2021</p>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-xs text-error font-bold">
+<span class="material-symbols-outlined text-md">warning</span>
+<span class="text-body-sm">11 Oct 2024</span>
+</div>
+<p class="text-[10px] text-error uppercase font-bold">Expires in 2 days</p>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">verified</span>
+<span class="text-body-sm">05 Jan 2023</span>
+</div>
+</td>
+<td class="p-md">
+<span class="status-badge status-active">ACTIVE</span>
+</td>
+<td class="p-md text-center">
+<button class="text-primary hover:bg-primary/10 p-xs rounded transition-all"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-outline hover:bg-surface-container p-xs rounded transition-all"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<!-- Normal Row -->
+<tr class="bg-white hover:bg-surface-container-low transition-all">
+<td class="p-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a smiling female employee in a modern corporate uniform. The aesthetic is clean and bright, with a minimalist office background featuring blue and neutral tones. The lighting is soft and even, highlighting her professional demeanor. The composition reflects the modern corporate and systematic HR environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhckrVW0X-lZVBPw9JktjHXDwI1qd3b9Y4cTOcSvC4qEtuOLCnlUHI3XUzB56piW3HIfpEVfzLzTaOCQkc8NW7ZSBJhAwWE0b7PyUke5UpeXof-e562E9IAO1Us6SeEq_nWSvpWiuYMtIr6Hx67n1SvzCUn5LlwfAud6KYlfEb86A-JgolfqECuzl2NXg4aMAwukUviFAfKb9ZVBcHU4K84DcpYEbJmq0rzbmFTRFp2YTDfnfkx6w0r27GImM51Cm9ALPZ-joxFYYl"/>
+</div>
+<div>
+<p class="font-label-md text-label-md">Sarah Jenkins</p>
+<p class="text-xs text-on-surface-variant uppercase">EMP-9034 • EMPLOYEE</p>
+</div>
+</div>
+</td>
+<td class="p-md">
+<p class="text-body-sm">Human Resources</p>
+<p class="text-xs text-outline">Linda Matthews</p>
+</td>
+<td class="p-md">
+<p class="text-body-sm">LifeCare Diagnostic</p>
+<p class="text-xs text-outline">Shot: 15 Mar 2024</p>
+</td>
+<td class="p-md">
+<p class="text-body-sm">14 Mar 2027</p>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">verified</span>
+<span class="text-body-sm">20 Mar 2024</span>
+</div>
+</td>
+<td class="p-md">
+<span class="status-badge status-active">ACTIVE</span>
+</td>
+<td class="p-md text-center">
+<button class="text-primary hover:bg-primary/10 p-xs rounded transition-all"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-outline hover:bg-surface-container p-xs rounded transition-all"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<!-- Outsource Pending Row -->
+<tr class="bg-[#F8FAFC] hover:bg-surface-container-low transition-all">
+<td class="p-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">person</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">M. Subramaniam</p>
+<p class="text-xs text-on-surface-variant uppercase">OUT-1122 • OUTSOURCE</p>
+</div>
+</div>
+</td>
+<td class="p-md">
+<p class="text-body-sm">Maintenance (Vendor)</p>
+<p class="text-xs text-outline">Contractor Supervisor</p>
+</td>
+<td class="p-md">
+<p class="text-body-sm">Sunway Medical</p>
+<p class="text-xs text-outline">Shot: 01 Nov 2022</p>
+</td>
+<td class="p-md">
+<p class="text-body-sm font-semibold text-tertiary">31 Oct 2025</p>
+<p class="text-[10px] text-tertiary uppercase font-bold">Expires in 1 year</p>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-error">pending_actions</span>
+<span class="text-body-sm text-error">Not Trained</span>
+</div>
+</td>
+<td class="p-md">
+<span class="status-badge status-inactive">PENDING</span>
+</td>
+<td class="p-md text-center">
+<button class="text-primary hover:bg-primary/10 p-xs rounded transition-all"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-outline hover:bg-surface-container p-xs rounded transition-all"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-md flex justify-between items-center bg-white border-t border-outline-variant">
+<p class="text-body-sm text-on-surface-variant">Showing 1-10 of 1,284 records</p>
+<div class="flex items-center gap-xs">
+<button class="p-sm rounded-lg border border-outline-variant disabled:opacity-30" disabled=""><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="px-md py-sm rounded-lg bg-primary text-white text-body-sm font-bold">1</button>
+<button class="px-md py-sm rounded-lg hover:bg-surface-container-high text-body-sm">2</button>
+<button class="px-md py-sm rounded-lg hover:bg-surface-container-high text-body-sm">3</button>
+<button class="p-sm rounded-lg border border-outline-variant"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal: Add Record -->
+<div class="fixed inset-0 z-[100] hidden" id="recordModal">
+<div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleModal('recordModal')"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl bg-white rounded-xl shadow-[0px_8px_24px_rgba(0,0,0,0.12)] max-h-[921px] overflow-y-auto custom-scrollbar">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center sticky top-0 bg-white z-10">
+<h3 class="font-headline-md text-headline-md text-primary">New Vaccination Record</h3>
+<button class="material-symbols-outlined p-sm hover:bg-surface-container rounded-full" onclick="toggleModal('recordModal')">close</button>
+</div>
+<div class="p-lg space-y-xl">
+<!-- Section 1: Basic Info -->
+<div class="space-y-md">
+<h4 class="text-label-md font-bold text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-md">person</span>
+                        BASIC INFORMATION
+                    </h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Company</label>
+<select class="w-full rounded border-outline-variant text-body-sm focus:border-primary">
+<option>Main HQ Canteen</option>
+<option>Warehouse Facility</option>
+<option>Retail Block A</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Worker Type</label>
+<div class="flex gap-sm">
+<label class="flex-1 flex flex-col items-center p-sm border border-outline-variant rounded-lg hover:border-primary cursor-pointer transition-all">
+<input class="text-primary focus:ring-primary mb-xs" name="worker_type" type="radio"/>
+<span class="text-[10px] font-bold">Canteen</span>
+</label>
+<label class="flex-1 flex flex-col items-center p-sm border border-outline-variant rounded-lg hover:border-primary cursor-pointer transition-all">
+<input class="text-primary focus:ring-primary mb-xs" name="worker_type" type="radio"/>
+<span class="text-[10px] font-bold">Employee</span>
+</label>
+<label class="flex-1 flex flex-col items-center p-sm border border-outline-variant rounded-lg hover:border-primary cursor-pointer transition-all">
+<input class="text-primary focus:ring-primary mb-xs" name="worker_type" type="radio"/>
+<span class="text-[10px] font-bold">Outsource</span>
+</label>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Status</label>
+<select class="w-full rounded border-outline-variant text-body-sm">
+<option>Active</option>
+<option>Inactive</option>
+<option>Archive</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Employee Name</label>
+<input class="w-full rounded border-outline-variant text-body-sm" placeholder="Full Name" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Employee No.</label>
+<input class="w-full rounded border-outline-variant text-body-sm" placeholder="e.g. EMP-1234" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">NRIC / Passport</label>
+<input class="w-full rounded border-outline-variant text-body-sm" placeholder="XXXXXX-XX-XXXX" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Gender</label>
+<select class="w-full rounded border-outline-variant text-body-sm">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Department</label>
+<input class="w-full rounded border-outline-variant text-body-sm" placeholder="e.g. Food Safety" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Head of Dept (HOD)</label>
+<input class="w-full rounded border-outline-variant text-body-sm" placeholder="Approving Manager" type="text"/>
+</div>
+</div>
+</div>
+<!-- Section 2: Vaccination & Training -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div class="space-y-md p-md bg-surface-container-low rounded-lg">
+<h4 class="text-label-md font-bold text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-md">vaccines</span>
+                            VACCINATION DETAIL
+                        </h4>
+<div class="space-y-sm">
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Clinic Name</label>
+<input class="w-full rounded border-outline-variant text-body-sm" placeholder="Medical Center Name" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Date of Vaccine</label>
+<input class="w-full rounded border-outline-variant text-body-sm" type="date"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Expiry Date (DOE)</label>
+<input class="w-full rounded border-outline-variant text-body-sm border-error" type="date"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Medicine Expiry (DoME)</label>
+<input class="w-full rounded border-outline-variant text-body-sm" type="date"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Attachment (Book/Record)</label>
+<div class="border-2 border-dashed border-outline-variant p-md rounded-lg text-center hover:border-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined text-outline">upload_file</span>
+<p class="text-xs text-on-surface-variant">Drag or click to upload PDF/JPG</p>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-md p-md bg-surface-container-low rounded-lg">
+<h4 class="text-label-md font-bold text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-md">school</span>
+                            TRAINING DETAIL
+                        </h4>
+<div class="space-y-sm">
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Food Handlers Training Date</label>
+<input class="w-full rounded border-outline-variant text-body-sm" type="date"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Training Body / Provider</label>
+<input class="w-full rounded border-outline-variant text-body-sm" placeholder="MOH Accredited Provider" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm text-on-surface-variant">Certificate Upload</label>
+<div class="border-2 border-dashed border-outline-variant p-md rounded-lg text-center hover:border-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined text-outline">verified</span>
+<p class="text-xs text-on-surface-variant">Drag or click to upload certificate</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-lg border-t border-outline-variant flex justify-end gap-md bg-surface sticky bottom-0">
+<button class="px-lg py-md border border-outline-variant rounded-lg font-label-md hover:bg-surface-container transition-all" onclick="toggleModal('recordModal')">Cancel</button>
+<button class="px-xl py-md bg-primary text-white rounded-lg font-label-md shadow-md hover:bg-primary/90 transition-all">Save Record</button>
+</div>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                document.body.style.overflow</script></body></html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITSSR My Requests - Enhanced Sidebar</title>
+  <style>
+    :root {
+      --navy: #0f2d4e;
+      --navy-deep: #0d2540;
+      --sky: #1e88e5;
+      --sidebar: #7dcde6;
+      --sidebar-top: #67c1db;
+      --page: #dde3ea;
+      --surface: #ffffff;
+      --surface-alt: #f4f6f8;
+      --border: #cfd8dc;
+      --text: #1a2733;
+      --sub: #546e7a;
+      --blue-soft: #e3f2fd;
+      --amber: #e65100;
+      --amber-soft: #fff3e0;
+      --green: #2e7d32;
+      --green-soft: #e8f5e9;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .shell {
+      width: 1200px;
+      margin: 28px auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 10px 28px rgba(15, 45, 78, 0.12);
+    }
+
+    .topbar {
+      height: 46px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .topbar-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #d9e4ee;
+      font-size: 11px;
+    }
+
+    .avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #00838f;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .workspace {
+      display: flex;
+      min-height: 620px;
+      background: var(--surface-alt);
+    }
+
+    .sidebar {
+      width: 220px;
+      background: var(--sidebar);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-brand {
+      height: 72px;
+      background: var(--sidebar-top);
+      color: #f8fbff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+    }
+
+    .sidebar-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .sidebar-brand-title {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 10px;
+      opacity: 0.92;
+    }
+
+    .nav {
+      padding: 12px 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .nav-item {
+      height: 40px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      color: #f5fcff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.94);
+      color: #1565c0;
+    }
+
+    .nav-footer {
+      padding: 0 20px 18px;
+      color: #f5fcff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-alt);
+    }
+
+    .hero {
+      height: 88px;
+      background: var(--navy);
+      padding: 18px 22px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 11px;
+      color: #b0bec5;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      height: 34px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    .btn-light {
+      background: #edf7ff;
+      color: #0d2540;
+    }
+
+    .content {
+      display: flex;
+      gap: 16px;
+      padding: 16px;
+      flex: 1;
+    }
+
+    .center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .tabs {
+      height: 40px;
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 7px 8px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tab {
+      height: 26px;
+      padding: 0 12px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cfd8dc;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: #fff;
+      color: #1565c0;
+    }
+
+    .filters {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 0.8fr;
+      gap: 10px;
+    }
+
+    .input,
+    .select {
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 12px;
+      background: #fff;
+      color: var(--sub);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+    }
+
+    .tickets {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ticket {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 92px;
+    }
+
+    .ticket.highlight {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.14);
+    }
+
+    .ticket-id {
+      width: 56px;
+      height: 52px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: #1565c0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .ticket-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ticket-meta {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 4px;
+    }
+
+    .ticket-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticket-sub {
+      font-size: 11px;
+      color: var(--sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticket-status {
+      min-width: 108px;
+      height: 26px;
+      border-radius: 14px;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+    }
+
+    .status-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .status-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .status-blue {
+      background: var(--blue-soft);
+      color: #1565c0;
+    }
+
+    .rail {
+      width: 276px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .card-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+
+    .metric-value {
+      font-weight: 800;
+      color: #1565c0;
+    }
+
+    .notice {
+      background: #fff9c4;
+      border-color: #f9a825;
+      color: #5d4037;
+    }
+
+    .notice .card-title {
+      color: #5d4037;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-icon">IT</div>
+        <div>IOI Enterprise Suite</div>
+      </div>
+      <div class="user-chip">
+        <div class="avatar">AA</div>
+        Ahmad Ali · Penang
+      </div>
+    </div>
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">IOI</div>
+          <div>
+            <div class="sidebar-brand-title">IOI Oleochemical</div>
+            <div class="sidebar-brand-sub">Operations Portal</div>
+          </div>
+        </div>
+        <div class="nav">
+          <div class="nav-item">Dashboard</div>
+          <div class="nav-item active">Service Requests</div>
+          <div class="nav-item">Safety Approvals</div>
+          <div class="nav-item">Asset Management</div>
+          <div class="nav-item">Reports</div>
+        </div>
+        <div class="nav-footer">
+          <div>Help Center</div>
+          <div>Logout</div>
+        </div>
+      </aside>
+      <main class="main">
+        <section class="hero">
+          <div>
+            <h1 class="hero-title">My Requests</h1>
+            <p class="hero-sub">Manage and track your IT service tickets and support requests.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-light">Export</button>
+            <button class="btn btn-light">+ New Request</button>
+          </div>
+        </section>
+        <section class="content">
+          <div class="center">
+            <div class="tabs">
+              <div class="tab active">All (12)</div>
+              <div class="tab">Pending IT (4)</div>
+              <div class="tab">In Progress (3)</div>
+              <div class="tab">Completed (5)</div>
+              <div class="tab">Denied (0)</div>
+            </div>
+            <div class="filters">
+              <div class="input">Search requests, requestor, owner</div>
+              <div class="select">All statuses</div>
+              <div class="select">All types</div>
+              <div class="select">All owners</div>
+            </div>
+            <div class="tickets">
+              <div class="ticket">
+                <div class="ticket-id">SSR<br>0041</div>
+                <div class="ticket-body">
+                  <div class="ticket-meta">18 Jun 2026 · SOFTWARE / APPLICATION</div>
+                  <div class="ticket-title">SAP S4/HANA - SD-Marketing module login issue</div>
+                  <div class="ticket-sub">Assigned to Lim Kai · Pending notification to requestor</div>
+                </div>
+                <div class="ticket-status status-amber">NOTIFIED</div>
+              </div>
+              <div class="ticket">
+                <div class="ticket-id">SSR<br>0038</div>
+                <div class="ticket-body">
+                  <div class="ticket-meta">15 Jun 2026 · HARDWARE / LAPTOP</div>
+                  <div class="ticket-title">Laptop keyboard not responding after update</div>
+                  <div class="ticket-sub">Resolution scheduled · User awaiting technician confirmation</div>
+                </div>
+                <div class="ticket-status status-green">ACCEPTED</div>
+              </div>
+              <div class="ticket highlight">
+                <div class="ticket-id">SSR<br>0052</div>
+                <div class="ticket-body">
+                  <div class="ticket-meta">21 Jun 2026 · HARDWARE / PRINTER</div>
+                  <div class="ticket-title">Printer offline - unable to print from workstation</div>
+                  <div class="ticket-sub">Pending IT response · Submitter updated with latest failure screenshot</div>
+                </div>
+                <div class="ticket-status status-blue">SUBMITTED</div>
+              </div>
+            </div>
+          </div>
+          <aside class="rail">
+            <div class="card">
+              <div class="card-title">SUPPORT METRICS</div>
+              <div class="metric">
+                <span>Pending IT</span>
+                <span class="metric-value">4</span>
+              </div>
+              <div class="metric">
+                <span>In Progress</span>
+                <span class="metric-value">3</span>
+              </div>
+              <div class="metric">
+                <span>Completed</span>
+                <span class="metric-value">5</span>
+              </div>
+              <div class="metric">
+                <span>Escalated</span>
+                <span class="metric-value">0</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">SYSTEM STATUS</div>
+              <div class="metric">
+                <span>SAP S4/HANA Cloud</span>
+                <span class="metric-value">Healthy</span>
+              </div>
+              <div class="metric">
+                <span>M365 Tenant</span>
+                <span class="metric-value">Stable</span>
+              </div>
+            </div>
+            <div class="card notice">
+              <div class="card-title">Maintenance Notice</div>
+              <div style="font-size:11px; line-height:1.6;">
+                The SAP MM module will undergo scheduled maintenance this Sunday from 07:30 to 06:00 MYT. Access may be limited during the maintenance window.
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

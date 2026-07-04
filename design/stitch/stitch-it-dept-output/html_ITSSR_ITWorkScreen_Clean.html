@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IT Resolution Work Screen | IOI Enterprise Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-secondary": "#00315b", "border-subtle": "#CFD8DC", "annotation-yellow": "#FFF9C4", "on-secondary-fixed": "#001c38", "tertiary-fixed-dim": "#75d5e2", "primary-fixed-dim": "#aec8f1", surface: "#00161e", "surface-container": "#05232d", "surface-container-low": "#021f29", "on-surface": "#cbe7f5", primary: "#aec8f1", "on-primary": "#143152", "primary-container": "#0f2d4e", "on-primary-fixed": "#001c39", "it-blue": "#1565C0", danger: "#C62828", "tertiary-container": "#003237", "secondary-container": "#3394f1", "inverse-primary": "#466083", "surface-container-lowest": "#001017", "surface-dim": "#00161e", warning: "#E65100", "outline-variant": "#43474e", fog: "#F4F6F8", "on-tertiary-fixed": "#001f23", "inverse-surface": "#cbe7f5", "on-primary-container": "#7b95bc", "on-error-container": "#ffdad6", "on-primary-fixed-variant": "#2d486a", "secondary-fixed-dim": "#a2c9ff", "on-tertiary-fixed-variant": "#004f56", "primary-fixed": "#d3e3ff", "inverse-on-surface": "#19343e", success: "#2E7D32", "tertiary-fixed": "#92f1fe", "on-error": "#690005", "surface-tint": "#aec8f1", "surface-container-highest": "#1e3843", error: "#ffb4ab", "secondary-fixed": "#d3e4ff", secondary: "#a2c9ff", outline: "#8d9199", slate: "#37474F", "on-tertiary": "#00363c", "surface-container-high": "#122d38", "she-teal": "#00838F", mist: "#ECEFF1", "on-tertiary-container": "#3ba1ad", "on-secondary-container": "#002b50", "on-surface-variant": "#c4c6cf", "surface-variant": "#1e3843", tertiary: "#75d5e2", "surface-bright": "#233d47", "on-secondary-fixed-variant": "#004881", "on-background": "#cbe7f5", ice: "#E3F2FD", "error-container": "#93000a", background: "#00161e"}, borderRadius: {DEFAULT: "0.5rem", lg: "1rem", xl: "1.5rem", full: "9999px"}, spacing: {"field-column-gap": "10px", "grid-gutter": "28px", "container-padding-y": "28px", "section-gap": "24px", "field-row-gap": "12px", base: "4px", "container-padding-x": "32px"}, fontFamily: {"headline-md": ["Hanken Grotesk"], "headline-lg": ["Hanken Grotesk"], "label-sm": ["Hanken Grotesk"], "label-md": ["Hanken Grotesk"], micro: ["Hanken Grotesk"], "headline-sm": ["Hanken Grotesk"], "code-id": ["jetbrainsMono"], "body-sm": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], headline: ["Open Sans"], display: ["Open Sans"], body: ["Open Sans"], label: ["Open Sans"]}, fontSize: {"headline-md": ["16px", {lineHeight: "24px", fontWeight: "600"}], "headline-lg": ["18px", {lineHeight: "24px", fontWeight: "700"}], "label-sm": ["10px", {lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700"}], "label-md": ["11px", {lineHeight: "16px", fontWeight: "600"}], micro: ["9px", {lineHeight: "12px", fontWeight: "700"}], "headline-sm": ["14px", {lineHeight: "20px", fontWeight: "700"}], "code-id": ["11px", {lineHeight: "16px", fontWeight: "700"}], "body-sm": ["12px", {lineHeight: "18px", fontWeight: "600"}], "body-md": ["13px", {lineHeight: "20px", fontWeight: "400"}]}}}};</script>
+<style>
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #DDE3EA; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(207, 216, 220, 0.5);
+    }
+    .pane-shadow { box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+  </style>
+</head>
+<body class="text-on-background bg-background min-h-screen">
+<!-- TopNavBar (Fixed Header) -->
+<header class="flex justify-between items-center h-[44px] px-container-padding-x w-full fixed top-0 z-50 bg-primary dark:bg-primary-container text-on-primary font-headline-sm text-headline-sm shadow-md">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg text-headline-lg font-bold text-on-primary">IOI Enterprise Suite</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-4">
+<span class="text-on-primary border-b-2 border-secondary-container cursor-pointer active:opacity-80 transition-colors">Operations</span>
+<span class="text-on-primary-container hover:bg-primary-container transition-colors cursor-pointer active:opacity-80 px-2">Service Desk</span>
+<span class="text-on-primary-container hover:bg-primary-container transition-colors cursor-pointer active:opacity-80 px-2">Analytics</span>
+</div>
+<div class="flex items-center gap-3 ml-4">
+<span class="material-symbols-outlined cursor-pointer text-on-primary">location_on</span>
+<span class="material-symbols-outlined cursor-pointer text-on-primary">notifications</span>
+<span class="material-symbols-outlined cursor-pointer text-on-primary">settings</span>
+<div class="w-7 h-7 rounded-full bg-secondary-container flex items-center justify-center text-[10px] font-bold">LK</div>
+</div>
+</div>
+</header>
+<!-- Main Shell Layout -->
+<div class="flex h-screen pt-[44px]">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-[44px] bottom-0 flex flex-col py-4 w-64 border-r border-border-subtle bg-slate dark:bg-tertiary text-secondary-container transition-all duration-300">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center text-white font-bold text-headline-lg">IOI</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-primary leading-tight">IOI Oleochemical</div>
+<div class="text-[9px] text-mist uppercase tracking-wider">Operations Portal</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-4 py-2 text-mist hover:text-white hover:bg-primary-container/50 transition-all cursor-pointer scale-98 active:scale-95">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 bg-ice text-secondary font-bold rounded-l-full ml-2 px-4 py-2 scale-98 active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Service Requests</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-mist hover:text-white hover:bg-primary-container/50 transition-all cursor-pointer scale-98 active:scale-95">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-md text-label-md">Safety Approvals</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-mist hover:text-white hover:bg-primary-container/50 transition-all cursor-pointer scale-98 active:scale-95">
+<span class="material-symbols-outlined">factory</span>
+<span class="font-label-md text-label-md">Asset Management</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-mist hover:text-white hover:bg-primary-container/50 transition-all cursor-pointer scale-98 active:scale-95">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</div>
+</nav>
+<div class="mt-auto pt-4 border-t border-white/10">
+<div class="flex items-center gap-3 px-4 py-2 text-mist hover:text-white hover:bg-primary-container/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-mist hover:text-white hover:bg-primary-container/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 overflow-y-auto bg-[#DDE3EA] p-grid-gutter">
+<div class="max-w-[1400px] mx-auto space-y-section-gap">
+<!-- App Container Surface -->
+<div class="bg-surface-container-lowest rounded-xl pane-shadow overflow-hidden border border-border-subtle flex flex-col">
+<!-- Screen Header: Gradient Summary -->
+<div class="bg-gradient-to-br from-primary via-primary to-it-blue p-container-padding-x py-6 flex flex-wrap justify-between items-start gap-6">
+<div class="space-y-3">
+<div class="flex items-center gap-4">
+<span class="font-code-id text-code-id text-on-primary-container tracking-[2px] bg-white/10 px-3 py-1 rounded">SSR 2026/06/0052</span>
+<span class="bg-ice text-it-blue font-label-sm text-label-sm px-3 py-1 rounded-full uppercase">Software/Application</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 bg-surface-container/20 text-white px-3 py-1 rounded border border-white/10">
+<span class="material-symbols-outlined text-sm">database</span>
+<span class="font-label-md text-label-md uppercase">SAP S4/HANA</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container/20 text-white px-3 py-1 rounded border border-white/10">
+<span class="material-symbols-outlined text-sm">location_city</span>
+<span class="font-label-md text-label-md uppercase">Penang</span>
+</div>
+</div>
+<div class="text-mist font-body-sm text-body-sm opacity-80">Submitted 21 Jun 2026 • 0 business days open</div>
+</div>
+<div class="flex items-center gap-4 bg-white/5 p-4 rounded-xl border border-white/10 backdrop-blur-sm">
+<div class="text-right">
+<div class="text-mist font-label-sm text-label-sm uppercase opacity-70">Requestor</div>
+<div class="text-on-primary font-headline-md text-headline-md">Ahmad Ali</div>
+<div class="text-on-primary-container font-body-sm text-body-sm">Finance • Ext 4221</div>
+</div>
+<div class="w-12 h-12 rounded-full bg-she-teal flex items-center justify-center text-white font-bold text-lg border-2 border-white/20">AA</div>
+</div>
+</div>
+<!-- Problem Summary Section -->
+<div class="p-container-padding-x py-grid-gutter">
+<div class="bg-surface-container-high border-l-4 border-danger rounded-r-lg p-6 flex gap-6 shadow-sm">
+<div class="text-danger">
+<span class="material-symbols-outlined text-3xl">report_problem</span>
+</div>
+<div class="space-y-2 flex-1">
+<div class="flex items-center justify-between">
+<h3 class="text-it-blue font-headline-sm text-headline-sm uppercase tracking-wider">Problem Description</h3>
+<span class="bg-danger text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-widest animate-pulse">Urgent</span>
+</div>
+<p class="text-slate font-headline-md text-headline-md leading-relaxed">
+      Unable to access Goods Receipt screen in MM-Purchasing. Error: "Authorization object M_MSEG_BWA missing". Issue started after last SAP role refresh on 19 Jun.
+    </p>
+</div>
+</div>
+</div>
+<!-- IT Response Form Section -->
+<div class="flex-1 p-container-padding-x space-y-grid-gutter"><div class="border border-border-subtle rounded-lg overflow-hidden mb-grid-gutter" data-has-attachments="true">
+<div class="bg-primary px-4 py-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white text-sm">attach_file</span>
+<h2 class="text-white font-headline-sm text-headline-sm uppercase">Evidence &amp; Attachments</h2>
+</div>
+<span class="text-on-primary-container text-micro uppercase">2 Files Attached</span>
+</div>
+<div class="p-4 bg-surface-container-low grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center justify-between p-3 bg-white rounded border border-border-subtle hover:border-it-blue transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-it-blue">image</span>
+<div>
+<div class="font-label-md text-label-md text-slate">error_screenshot.png</div>
+<div class="text-[10px] text-slate/50">1.2 MB • Uploaded 21 Jun</div>
+</div>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:bg-ice rounded text-it-blue"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="p-1 hover:bg-ice rounded text-it-blue"><span class="material-symbols-outlined text-sm">download</span></button>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-white rounded border border-border-subtle hover:border-it-blue transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate">description</span>
+<div>
+<div class="font-label-md text-label-md text-slate">log_export.txt</div>
+<div class="text-[10px] text-slate/50">45 KB • Uploaded 21 Jun</div>
+</div>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:bg-ice rounded text-it-blue"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="p-1 hover:bg-ice rounded text-it-blue"><span class="material-symbols-outlined text-sm">download</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="border border-border-subtle rounded-lg overflow-hidden">
+<div class="bg-primary px-4 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-white text-sm">terminal</span>
+<h2 class="text-white font-headline-sm text-headline-sm uppercase">IT Response Form</h2>
+</div>
+<div class="p-6 bg-surface space-y-6 overflow-visible">
+<!-- Row 1: Date & Category -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-grid-gutter">
+<div class="space-y-2">
+<label class="font-headline-sm text-headline-sm text-slate flex items-center gap-1">
+                      Date Started <span class="text-danger">*</span>
+</label>
+<div class="relative">
+<input class="w-full bg-fog border-border-subtle rounded px-4 py-2 font-body-md text-body-md focus:ring-2 focus:ring-it-blue outline-none" readonly="" type="text" value="21 Jun 2026"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-slate/50">calendar_today</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-headline-sm text-headline-sm text-slate">
+                      Problem Category <span class="text-danger">*</span>
+</label>
+<select class="w-full bg-white border border-border-subtle rounded px-4 py-2 font-body-md text-body-md focus:ring-2 focus:ring-it-blue outline-none cursor-pointer truncate">
+<option>Access Rights</option>
+<option>Software Bug</option>
+<option>Network Issue</option>
+<option>Hardware Failure</option>
+</select>
+</div>
+</div>
+<!-- Row 2: Support Type & Classification -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-grid-gutter">
+<div class="space-y-3">
+<label class="font-headline-sm text-headline-sm text-slate">Support Type</label>
+<div class="flex flex-wrap gap-3">
+<label class="flex items-center gap-2 px-4 py-2 border border-border-subtle rounded-full cursor-pointer hover:bg-mist transition-colors">
+<input class="text-it-blue focus:ring-it-blue" name="support" type="radio"/>
+<span class="font-label-md text-label-md">On Site</span>
+</label>
+<label class="flex items-center gap-2 px-4 py-2 border border-border-subtle rounded-full cursor-pointer hover:bg-mist transition-colors">
+<input class="text-it-blue focus:ring-it-blue" name="support" type="radio"/>
+<span class="font-label-md text-label-md">Phone</span>
+</label>
+<label class="flex items-center gap-2 px-4 py-2 border-it-blue bg-ice text-it-blue font-bold rounded-full cursor-pointer transition-colors border-2">
+<input checked="" class="text-it-blue focus:ring-it-blue" name="support" type="radio"/>
+<span class="font-label-md text-label-md">Remote Desktop</span>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-headline-sm text-headline-sm text-slate">Classification</label>
+<select class="w-full bg-white border border-border-subtle rounded px-4 py-2 font-body-md text-body-md focus:ring-2 focus:ring-it-blue outline-none cursor-pointer truncate">
+<option>IS1wkd</option>
+<option>IS2wkd</option>
+<option>Normal Priority</option>
+</select>
+</div>
+</div>
+<!-- Row 3: Solution -->
+<div class="space-y-2">
+<label class="font-headline-sm text-headline-sm text-slate flex items-center gap-1">
+                    Solution <span class="text-danger">*</span>
+</label>
+<textarea class="w-full bg-white border border-border-subtle rounded px-4 py-3 font-body-md text-body-md focus:ring-2 focus:ring-it-blue outline-none min-h-[120px] transition-all" placeholder="Describe the solution applied..." rows="4"></textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<footer class="mt-auto border-t border-border-subtle p-6 bg-white flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="px-4 py-1.5 bg-ice border border-secondary-container text-it-blue font-headline-sm text-[12px] rounded-full uppercase tracking-widest flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-it-blue animate-pulse"></span>
+                Status: Submitted
+              </div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-6 py-2.5 bg-warning hover:bg-orange-700 text-white font-headline-sm text-headline-sm rounded-lg transition-all transform active:scale-95 shadow-sm">
+<span class="material-symbols-outlined">pause_circle</span>
+                Pending
+              </button>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-danger hover:bg-red-800 text-white font-headline-sm text-headline-sm rounded-lg transition-all transform active:scale-95 shadow-sm">
+<span class="material-symbols-outlined">close</span>
+                Reject
+              </button>
+<button class="flex items-center gap-2 px-8 py-2.5 bg-success hover:bg-green-800 text-white font-headline-sm text-headline-sm rounded-lg transition-all transform active:scale-95 shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                Mark Completed
+              </button>
+</div>
+</footer>
+</div>
+<!-- Annotation / Tech Detail (Utility Layer) -->
+<div class="glass-card p-4 rounded-lg flex items-center gap-3 max-w-fit border-l-4 border-annotation-yellow">
+<span class="material-symbols-outlined text-slate">info</span>
+<p class="font-micro text-micro text-slate uppercase tracking-wider">
+            Enterprise Resolution System • PowerApps Connector v2.4 • Penang Data Center • User Session: l.kai.loon
+          </p>
+</div>
+</div>
+</main>
+</div>
+<script>
+    // Micro-interactions for form inputs
+    const inputs = document.querySelectorAll('textarea, select');
+    inputs.forEach(input => {
+      input.addEventListener('focus', () => {
+        input.parentElement.classList.add('scale-[1.01]');
+        input.style.transition = 'all 0.2s ease-in-out';
+      });
+      input.addEventListener('blur', () => {
+        input.parentElement.classList.remove('scale-[1.01]');
+      });
+    });
+
+    // Sidebar hover states logic if needed
+    const navItems = document.querySelectorAll('nav > div');
+    navItems.forEach(item => {
+      if (!item.classList.contains('bg-ice')) {
+        item.addEventListener('mouseenter', () => {
+          item.classList.add('pl-6');
+        });
+        item.addEventListener('mouseleave', () => {
+          item.classList.remove('pl-6');
+        });
+      }
+    });
+  </script>
+</body></html>

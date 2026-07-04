@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New Report Entry - IOI Corp IT Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .m365-shadow {
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#0051d5",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "secondary-container": "#316bf3",
+                        "primary": "#00450d",
+                        "on-surface": "#131b2e",
+                        "primary-fixed-dim": "#91d78a",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary-fixed": "#131d25",
+                        "on-tertiary-container": "#bcc6d2",
+                        "surface-bright": "#faf8ff",
+                        "surface-variant": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "surface-container": "#eaedff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#90d689",
+                        "on-background": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-container-low": "#f2f3ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#fefcff",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "inverse-primary": "#91d78a",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#acf4a4",
+                        "surface": "#faf8ff",
+                        "on-surface-variant": "#41493e",
+                        "surface-container-highest": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "tertiary-fixed": "#dae3f0",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "primary-container": "#1b5e20",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d2d9f4",
+                        "outline": "#717a6d",
+                        "background": "#faf8ff",
+                        "surface-tint": "#2a6b2c",
+                        "inverse-surface": "#283044",
+                        "outline-variant": "#c0c9bb",
+                        "tertiary-container": "#49535d",
+                        "tertiary": "#323c45",
+                        "on-primary-fixed": "#002203"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "margin": "24px",
+                        "column_count": "12",
+                        "xs": "4px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-surface selection:bg-primary-fixed-dim">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-md h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-sm">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-90">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-display text-display text-primary">New Report</h1>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-outline p-2">help</span>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<img class="w-full h-full rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a corporate IT employee, lit with soft office lighting, set against a neutral corporate background. The style is crisp and professional, reflecting the reliable and efficient nature of the IOI Corp IT department, with subtle green tones in the background to match the brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABxPHLgSfr5YSOEoT5oBmU_GBxMZmoZxssmzJiwH2UPFXdzQuDc89QJGECBWzgjuG36yrOOgDL75aRABqaOiu7LS7PX0-Zfne6QdU5dkzlvuu8kmVISvpop8Wf1LN9cb7uKSxnW8AyR7PN8GAQ3ylkMsHA7w1uPXV__DTan-LH57eVSZYaIpmTUJ5AJW43bgRuPRQmFPHviJIlalO8EDBXhVKYgr8raWfPNUXaOBsEuA6u-IHviPxvY3LVAmU949c3IiJyTKuSHMjR"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-16 pb-24 px-md">
+<form class="flex flex-col gap-lg mt-md" id="reportForm">
+<!-- Section 1: Basic Info -->
+<section class="flex flex-col gap-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container text-body-lg" style="font-variation-settings: 'FILL' 1;">info</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Basic Info</h2>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant m365-shadow flex flex-col gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase tracking-wider">Report Type *</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all">
+<option>Monthly Performance Report</option>
+<option>Incident Summary</option>
+<option>Asset Audit Report</option>
+<option>Security Compliance</option>
+</select>
+</div>
+<div class="grid grid-cols-1 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase tracking-wider">Date *</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" type="date" value="2023-10-24"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase tracking-wider">Employee Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-body-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none" placeholder="Search employee..." type="text" value="Alexander Vance"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase tracking-wider">Month</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-body-md">
+<option>October</option>
+<option>November</option>
+<option>December</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase tracking-wider">Year</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-body-md">
+<option>2023</option>
+<option>2024</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Task Details -->
+<section class="flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container text-body-lg" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Task Details</h2>
+</div>
+<span class="text-label-md text-outline">2 Tasks Added</span>
+</div>
+<div class="flex flex-col gap-md" id="taskList">
+<!-- Task Card 1 -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant m365-shadow flex flex-col gap-md relative">
+<div class="flex items-center justify-between mb-xs">
+<span class="text-label-bold font-label-bold text-primary bg-primary-fixed px-2 py-1 rounded">Task #1</span>
+<button class="text-error hover:bg-error-container p-1 rounded-full transition-colors" type="button">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<div class="flex flex-col gap-xs">
+<input class="w-full border-b-2 border-outline-variant focus:border-primary bg-transparent py-2 text-headline-md font-headline-md outline-none transition-all" placeholder="Task Name" type="text" value="Infrastructure Upgrade - Phase 1"/>
+</div>
+<div class="flex flex-col gap-xs">
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-body-sm focus:ring-2 focus:ring-secondary outline-none" placeholder="Description" rows="2">Implementation of new server cluster and load balancing protocols for regional hub.</textarea>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase">Priority</label>
+<div class="flex gap-xs">
+<span class="flex-1 text-center py-1 rounded bg-error-container text-error text-label-md font-bold">High</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase">Hours Spent</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-2 text-body-md text-center" type="number" value="12"/>
+</div>
+</div>
+<div class="mt-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase block mb-md">Timeline Status</label>
+<div class="relative pl-6 border-l-2 border-outline-variant flex flex-col gap-4">
+<div class="relative flex items-center gap-sm">
+<div class="absolute -left-[33px] w-4 h-4 rounded-full bg-primary ring-4 ring-surface-container-lowest"></div>
+<span class="text-body-sm font-label-bold text-primary">In Progress</span>
+</div>
+<div class="relative flex items-center gap-sm">
+<div class="absolute -left-[33px] w-4 h-4 rounded-full bg-outline-variant ring-4 ring-surface-container-lowest"></div>
+<span class="text-body-sm text-outline">Review Pending</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card 2 -->
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant m365-shadow flex flex-col gap-md opacity-90">
+<div class="flex items-center justify-between mb-xs">
+<span class="text-label-bold font-label-bold text-primary bg-primary-fixed px-2 py-1 rounded">Task #2</span>
+<button class="text-error hover:bg-error-container p-1 rounded-full transition-colors" type="button">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<input class="w-full border-b-2 border-outline-variant focus:border-primary bg-transparent py-2 text-headline-md font-headline-md outline-none" placeholder="Task Name" type="text" value="Weekly Patching Cycle"/>
+<div class="grid grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase">Status</label>
+<span class="bg-secondary-container text-on-secondary-container text-center py-1 rounded text-label-md">Completed</span>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-outline uppercase">Hours Spent</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-2 text-body-md text-center" type="number" value="4"/>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-4 rounded-xl border-2 border-dashed border-outline-variant text-outline hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-sm active:scale-95" type="button">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-headline-md text-headline-md">Add Task</span>
+</button>
+</section>
+<!-- Section 3: Comments -->
+<section class="flex flex-col gap-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-container text-body-lg" style="font-variation-settings: 'FILL' 1;">forum</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Additional Comments</h2>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant m365-shadow">
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-body-md focus:ring-2 focus:ring-secondary outline-none resize-none" placeholder="Type your observations or additional notes here..." rows="4"></textarea>
+</div>
+</section>
+</form>
+</main>
+<!-- Sticky Footer -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant px-md py-4 flex gap-md z-50">
+<button class="flex-1 py-3 rounded-lg border border-outline text-outline font-headline-md text-headline-md hover:bg-surface-container transition-colors active:scale-95">
+            Cancel
+        </button>
+<button class="flex-[2] py-3 rounded-lg bg-primary-container text-white font-headline-md text-headline-md shadow-lg shadow-primary-container/20 hover:opacity-90 transition-all active:scale-95 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">send</span>
+            Submit Report
+        </button>
+</footer>
+<!-- Micro-interaction for form feedback -->
+<script>
+        document.querySelector('button.bg-primary-container').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Submitting...`;
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> Sent!`;
+                btn.classList.replace('bg-primary-container', 'bg-secondary');
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.replace('bg-secondary', 'bg-primary-container');
+                    btn.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+
+        // Toggle focus state on task inputs for better mobile visibility
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.closest('.bg-surface-container-lowest').classList.add('ring-2', 'ring-primary-fixed-dim');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.closest('.bg-surface-container-lowest').classList.remove('ring-2', 'ring-primary-fixed-dim');
+            });
+        });
+    </script>
+</body></html>

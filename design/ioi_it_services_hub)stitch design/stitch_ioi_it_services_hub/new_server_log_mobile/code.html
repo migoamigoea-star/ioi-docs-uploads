@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>New Server Log - IT Server Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#faf8ff",
+                    "secondary-container": "#316bf3",
+                    "on-background": "#131b2e",
+                    "surface-tint": "#2a6b2c",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#dae3f0",
+                    "tertiary-container": "#49535d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#00174b",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c0c9bb",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-tertiary-fixed": "#131d25",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#323c45",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-primary-fixed": "#002203",
+                    "primary-fixed-dim": "#91d78a",
+                    "background": "#faf8ff",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-container": "#eaedff",
+                    "on-secondary-container": "#fefcff",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "inverse-surface": "#283044",
+                    "surface-dim": "#d2d9f4",
+                    "on-surface-variant": "#41493e",
+                    "surface-bright": "#faf8ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#90d689",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "on-surface": "#131b2e",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary": "#0051d5",
+                    "on-tertiary-container": "#bcc6d2",
+                    "surface-variant": "#dae2fd",
+                    "primary": "#00450d",
+                    "outline": "#717a6d",
+                    "primary-fixed": "#acf4a4",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#1b5e20",
+                    "inverse-primary": "#91d78a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "gutter": "24px",
+                    "column_count": "12",
+                    "margin": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-check {
+            border-left: 4px solid #1B5E20;
+            background-color: #f8fafc;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+        input:checked + .checkbox-custom {
+            background-color: #1B5E20;
+            border-color: #1B5E20;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- Top AppBar - Following JSON Structure -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-container-low text-primary dark:text-primary-fixed shadow-sm border-b border-outline-variant dark:border-outline flex items-center justify-between px-md h-16">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="dns">dns</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">IT Server Hub</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-high rounded-full transition-colors" data-icon="history">history</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a professional IT field technician wearing a dark green branded polo shirt, smiling confidently at the camera in a modern data center background. The lighting is soft and professional, capturing high detail and a clean corporate aesthetic with blue and green server rack LEDs blurred in the distance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASLkSgXeWgwQGohe5DlFBAeNpekEND8ytX8SiUuwQ9Tm-W9eOgHjwmJZlNkk4GjbT-BIGYpajWyvglkDSFUHOJXOHN_0u6lGI4BV2QtW2WBZwa0MLGoUZ2IhmkckzkiW2etCPLIThRJp75uEQCK_13ZMXiSsVVp3_0noTSW0jrNXYGeC6mNlzuxXZbGsZ1PmNL6KoVJwmROpeSWCRwKfH9GnyyJscfExiP9djmDNQBIqZ1VMjdSyTA6muIZFzJRpq64kawPpQF3lE7"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-20 pb-28 px-md max-w-lg mx-auto">
+<!-- Server Identity Header -->
+<div class="mb-lg bg-surface border border-outline-variant rounded p-md shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Current Target</p>
+<h2 class="font-display text-display text-on-background">SRV-PROD-01</h2>
+</div>
+<span class="bg-primary-container text-on-primary-container text-label-bold font-label-bold px-2 py-1 rounded">ONLINE</span>
+</div>
+<div class="flex items-center gap-sm text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span>Rack A-12 • Data Center East</span>
+</div>
+</div>
+<!-- Progress Indicator -->
+<div class="flex items-center justify-between mb-md px-1">
+<span class="text-label-bold font-label-bold text-primary">FIELD TECHNICIAN CHECKLIST</span>
+<span class="text-label-md font-label-md text-on-surface-variant" id="progress-text">0 of 4 Completed</span>
+</div>
+<!-- Checklist Form -->
+<form class="space-y-sm" id="server-log-form">
+<!-- Checklist Item 1 -->
+<label class="flex items-center justify-between p-md bg-surface border border-outline-variant rounded-lg transition-all active:scale-[0.98] cursor-pointer group" onclick="updateProgress()">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="visibility">visibility</span>
+<div>
+<p class="font-headline-md text-headline-md">Visual Inspection</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Check for physical damage/cables</p>
+</div>
+</div>
+<input class="checklist-input w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</label>
+<!-- Checklist Item 2 -->
+<label class="flex items-center justify-between p-md bg-surface border border-outline-variant rounded-lg transition-all active:scale-[0.98] cursor-pointer group" onclick="updateProgress()">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="power">power</span>
+<div>
+<p class="font-headline-md text-headline-md">Power Redundancy</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Confirm dual PSU connectivity</p>
+</div>
+</div>
+<input class="checklist-input w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</label>
+<!-- Checklist Item 3 -->
+<label class="flex items-center justify-between p-md bg-surface border border-outline-variant rounded-lg transition-all active:scale-[0.98] cursor-pointer group" onclick="updateProgress()">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="light_mode">light_mode</span>
+<div>
+<p class="font-headline-md text-headline-md">Indicator Lights</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">All status LEDs blinking green</p>
+</div>
+</div>
+<input class="checklist-input w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</label>
+<!-- Checklist Item 4 -->
+<label class="flex items-center justify-between p-md bg-surface border border-outline-variant rounded-lg transition-all active:scale-[0.98] cursor-pointer group" onclick="updateProgress()">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="warning">warning</span>
+<div>
+<p class="font-headline-md text-headline-md">Error Codes</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Front panel display is clear</p>
+</div>
+</div>
+<input class="checklist-input w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary-container cursor-pointer" type="checkbox"/>
+</label>
+<!-- Photo Upload Section -->
+<div class="mt-lg">
+<p class="text-label-bold font-label-bold text-on-surface-variant mb-sm uppercase tracking-wide px-1">Document Physical Issues</p>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center bg-surface hover:bg-surface-container-low transition-colors group cursor-pointer" id="photo-drop">
+<span class="material-symbols-outlined text-[48px] text-on-surface-variant group-hover:text-primary mb-sm" data-icon="add_a_photo">add_a_photo</span>
+<p class="font-headline-md text-headline-md mb-xs">Upload Photo</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center px-lg">Required if any checklist item failed inspection</p>
+<input accept="image/*" class="hidden" id="file-input" type="file"/>
+</div>
+<div class="hidden mt-md grid grid-cols-2 gap-sm" id="preview-container">
+<!-- Photo preview will appear here via JS -->
+</div>
+</div>
+<!-- Notes field -->
+<div class="mt-lg">
+<p class="text-label-bold font-label-bold text-on-surface-variant mb-sm uppercase tracking-wide px-1">Additional Observations</p>
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition-shadow font-body-md" placeholder="Enter rack conditions, temperature notes, or serial discrepancies..." rows="3"></textarea>
+</div>
+</form>
+</main>
+<!-- Bottom Action Button (Floating Style) -->
+<div class="fixed bottom-20 left-0 w-full px-md pb-md bg-gradient-to-t from-surface via-surface to-transparent pt-lg z-40">
+<button class="w-full h-14 bg-primary text-on-primary font-headline-md text-headline-md rounded-xl shadow-lg hover:bg-primary-container active:scale-[0.97] transition-all flex items-center justify-center gap-md" id="submit-btn">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+            Submit Log
+        </button>
+</div>
+<!-- Bottom Navigation Bar - Following JSON Structure -->
+<nav class="fixed bottom-0 w-full z-50 h-20 bg-surface dark:bg-surface-container-low border-t border-outline-variant dark:border-outline flex justify-around items-center pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="assignment" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-md text-label-md">Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Assets</span>
+</a>
+</nav>
+<script>
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-input');
+            const checked = Array.from(checkboxes).filter(c => c.checked).length;
+            const text = document.getElementById('progress-text');
+            text.innerText = `${checked} of ${checkboxes.length} Completed`;
+            
+            // Visual feedback on the parent container
+            checkboxes.forEach(cb => {
+                const parent = cb.closest('label');
+                if (cb.checked) {
+                    parent.classList.add('active-check');
+                    parent.classList.add('border-primary-container');
+                } else {
+                    parent.classList.remove('active-check');
+                    parent.classList.remove('border-primary-container');
+                }
+            });
+
+            // Button state
+            const btn = document.getElementById('submit-btn');
+            if (checked === checkboxes.length) {
+                btn.classList.add('animate-pulse');
+            } else {
+                btn.classList.remove('animate-pulse');
+            }
+        }
+
+        const dropZone = document.getElementById('photo-drop');
+        const fileInput = document.getElementById('file-input');
+        const previewContainer = document.getElementById('preview-container');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewContainer.classList.remove('hidden');
+                    const imgDiv = document.createElement('div');
+                    imgDiv.className = 'relative rounded-lg overflow-hidden h-32 border border-outline-variant';
+                    imgDiv.innerHTML = `
+                        <img src="${e.target.result}" class="w-full h-full object-cover">
+                        <button type="button" class="absolute top-1 right-1 bg-error text-on-error rounded-full p-1 leading-none material-symbols-outlined text-[14px]" onclick="this.parentElement.remove()">close</button>
+                    `;
+                    previewContainer.appendChild(imgDiv);
+                }
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        document.getElementById('submit-btn').addEventListener('click', () => {
+            const btn = document.getElementById('submit-btn');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span> Submitting...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span> Log Submitted';
+                btn.classList.replace('bg-primary', 'bg-primary-container');
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    btn.classList.replace('bg-primary-container', 'bg-primary');
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body></html>

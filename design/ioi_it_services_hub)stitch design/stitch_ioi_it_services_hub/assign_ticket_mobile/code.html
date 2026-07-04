@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assign Ticket - IOI IT Services Hub</title>
+<!-- Google Fonts: Inter & Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Shared Components Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "on-background": "#131b2e",
+                    "primary": "#00450d",
+                    "tertiary": "#323c45",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-surface-variant": "#41493e",
+                    "on-error-container": "#93000a",
+                    "outline": "#717a6d",
+                    "on-primary-container": "#90d689",
+                    "surface-container-high": "#e2e7ff",
+                    "surface-bright": "#faf8ff",
+                    "outline-variant": "#c0c9bb",
+                    "primary-fixed-dim": "#91d78a",
+                    "error": "#ba1a1a",
+                    "surface-container": "#eaedff",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#dae2fd",
+                    "tertiary-container": "#49535d",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#00174b",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed": "#002203",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#316bf3",
+                    "primary-container": "#1b5e20",
+                    "tertiary-fixed": "#dae3f0",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-tertiary-fixed": "#131d25",
+                    "surface-dim": "#d2d9f4",
+                    "surface": "#faf8ff",
+                    "secondary": "#0051d5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-tint": "#2a6b2c",
+                    "inverse-surface": "#283044",
+                    "inverse-primary": "#91d78a",
+                    "inverse-on-surface": "#eef0ff",
+                    "primary-fixed": "#acf4a4",
+                    "on-secondary-container": "#fefcff",
+                    "background": "#faf8ff",
+                    "on-tertiary-container": "#bcc6d2",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-surface": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "column_count": "12",
+                    "margin": "24px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "label-md": ["Inter"],
+                    "code": ["Courier Prime"]
+            },
+            "fontSize": {
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #F8FAFC; /* Level 0 Background per Style Guidance */
+        font-family: 'Inter', sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      /* Custom shadow for Level 1 surface */
+      .card-elevation {
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- Top Navigation Bar (Mobile Filtered) -->
+<header class="bg-surface-container-lowest flex justify-between items-center w-full px-lg h-16 z-50 fixed top-0 border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-transform">arrow_back</span>
+<h1 class="text-headline-lg font-headline-lg font-bold text-primary">Assign Ticket</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:scale-95 transition-transform" data-icon="help">help</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:scale-95 transition-transform" data-icon="settings">settings</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow pt-16 pb-32 px-md mt-sm max-w-md mx-auto w-full">
+<!-- Ticket Context Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md card-elevation mb-lg">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<span class="text-label-bold font-label-bold text-on-surface-variant tracking-wider uppercase">TKT-2026-06-001</span>
+<h2 class="text-headline-md font-headline-md text-on-surface mt-xs">Network Issue</h2>
+</div>
+<span class="px-sm py-1 bg-error-container text-on-error-container text-label-bold rounded-full">CRITICAL</span>
+</div>
+<div class="grid grid-cols-2 gap-sm pt-sm border-t border-outline-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="schedule">schedule</span>
+<div>
+<p class="text-[10px] text-on-surface-variant leading-none uppercase font-bold">SLA REMAINING</p>
+<p class="text-body-md font-headline-md text-error">2h 00m</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="category">category</span>
+<div>
+<p class="text-[10px] text-on-surface-variant leading-none uppercase font-bold">INFRASTRUCTURE</p>
+<p class="text-body-md font-headline-md">Main Server</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Assignment Form -->
+<section class="space-y-lg">
+<div>
+<label class="block text-label-bold font-label-bold text-on-surface-variant mb-sm">ASSIGN TO STAFF *</label>
+<div class="space-y-sm">
+<!-- Staff Option: Jane Smith -->
+<label class="flex items-center p-md bg-surface border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors active:scale-[0.98]">
+<input class="w-5 h-5 text-primary border-outline focus:ring-primary" name="staff" type="radio" value="jane"/>
+<div class="flex items-center ml-md flex-grow">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant mr-md bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female IT specialist named Jane Smith, wearing a smart casual blazer in a bright, modern office setting with soft, high-key lighting. The style is corporate and clean, with a neutral background and a focused, reliable expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdMFsb1MTIniA0MykiOLTVdTI-qb034L-XtLHUPYlCD0KdggpjzRhUvwxMzwckft4uI6JHPtQMlPZHFN2v_f5iYTGErf5XYKttHL6GkVFCdG-ua8HYUJkCFsy-12xmWE7JMMxiQvsMlaw0F3fRXb1aSq-wd5d6tcnrI6Ieg-U0Xq_hD8WEkPglXBU-ac6UqPkPVDS7gUw2ARgc5IEuNHa846pM1MC02TeiDx__xjn1NGvgCtP_wcAolglT081OLqFJaG0DhuM7bxOa"/>
+</div>
+<div class="flex-grow">
+<p class="text-body-md font-headline-md text-on-surface">Jane Smith</p>
+<p class="text-label-md text-on-surface-variant">L3 Network Engineer</p>
+</div>
+<span class="px-xs py-[2px] bg-primary-container/10 text-primary text-[10px] font-bold rounded">AVAILABLE</span>
+</div>
+</label>
+<!-- Staff Option: Bob Johnson -->
+<label class="flex items-center p-md bg-surface border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors active:scale-[0.98]">
+<input class="w-5 h-5 text-primary border-outline focus:ring-primary" name="staff" type="radio" value="bob"/>
+<div class="flex items-center ml-md flex-grow">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant mr-md bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of an experienced IT professional named Bob Johnson, featuring gray hair and a friendly but authoritative demeanor. The lighting is soft and even, typical of a high-end corporate environment. He wears a navy polo shirt, and the background is a blurred enterprise office with green plants." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAwht3C7Art9l02qUKcnXa1dlTyyfbsVOlgf3_sXiC0qZIpQG7neaqW-7hiLHZoSUHGCeRQIXeO8zAfEgAguIei5KkOBznDZ6kGewukVeMB4XnKroz_feZOtYCWsY4uzLeWk3BCQm8FoEj64FTTUPeFECMkk_xDm72FZMVLM0_hf2uFS48RsXzrnQUZifx1SqbnSkSUNPSM7y2abQv-30GHqexMomG-O3_KoqSlS6H9iflGXNzcKCC2_3rOQz53a_xARTH9eeaVPNk"/>
+</div>
+<div class="flex-grow">
+<p class="text-body-md font-headline-md text-on-surface">Bob Johnson</p>
+<p class="text-label-md text-on-surface-variant">Security Lead</p>
+</div>
+<span class="px-xs py-[2px] bg-primary-container/10 text-primary text-[10px] font-bold rounded">AVAILABLE</span>
+</div>
+</label>
+<!-- Staff Option: Alice Wong -->
+<label class="flex items-center p-md bg-surface border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors active:scale-[0.98]">
+<input class="w-5 h-5 text-primary border-outline focus:ring-primary" name="staff" type="radio" value="alice"/>
+<div class="flex items-center ml-md flex-grow">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant mr-md bg-surface-dim">
+<img class="w-full h-full object-cover" data-alt="A sharp, professional headshot of Alice Wong, a young and energetic IT consultant, in a high-tech modern office space. The image is bright with a clean white and soft blue color palette. She is smiling confidently, reflecting the reliable and precise brand identity of IOI IT Services Hub." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNYHsSb43WpdqEuEoLrEhRKe61L7LIC-4uBJiZfMPdPB8hNNPSQ52fTrmqdSraxlzK57vRS7QYMrgO4AoKptO-zYjIm8fVOe2UWsy57RtOFBIZJT8YC02V2uPRI9lE0Sjwvkw30VTcl-l_eiopuX0WaieM13s2BpPiqaXwEI21kPzcpWJnP0a9n-4PQgMvESCiPNqtbg78JEMD8nNT8Jv9Bfzo2TbwZbXMPQfaswKhsIMHKya6kGHIQSx5dItHaYz3uQq8SqOds8I4"/>
+</div>
+<div class="flex-grow">
+<p class="text-body-md font-headline-md text-on-surface">Alice Wong</p>
+<p class="text-label-md text-on-surface-variant">Cloud Architect</p>
+</div>
+<span class="px-xs py-[2px] bg-on-tertiary-container/20 text-tertiary text-[10px] font-bold rounded">IN MEETING</span>
+</div>
+</label>
+</div>
+</div>
+<div class="pb-xl">
+<label class="block text-label-bold font-label-bold text-on-surface-variant mb-sm" for="comments">COMMENTS</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg p-md text-body-md focus:ring-2 focus:ring-secondary focus:border-transparent" id="comments" placeholder="Provide instructions for the assigned staff member..." rows="4"></textarea>
+</div>
+</section>
+</main>
+<!-- Bottom Action Anchor -->
+<footer class="fixed bottom-0 left-0 right-0 p-md bg-surface-container-lowest border-t border-outline-variant flex gap-md max-w-md mx-auto w-full z-50">
+<button class="flex-1 py-xl h-12 flex items-center justify-center border border-outline text-on-surface-variant font-headline-md rounded-lg active:bg-surface-container-low transition-colors">
+            Cancel
+        </button>
+<button class="flex-1 py-xl h-12 flex items-center justify-center bg-primary text-on-primary font-headline-md rounded-lg active:scale-95 transition-all shadow-md" id="assignBtn">
+            Assign
+        </button>
+</footer>
+<!-- Bottom Nav Bar (Top Level Suppressed for Task Focus, showing placeholder logic) -->
+<!-- As per 'Semantic Shell Mandate', we suppress global nav because this is a task-focused sub-page -->
+<script>
+        document.getElementById('assignBtn').addEventListener('click', function() {
+            const selected = document.querySelector('input[name="staff"]:checked');
+            if(!selected) {
+                alert('Please select a staff member to assign.');
+                return;
+            }
+            
+            this.innerHTML = '<span class="material-symbols-outlined animate-spin" style="font-variation-settings: \'opsz\' 20">sync</span> Assigning...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                this.classList.remove('bg-primary');
+                this.classList.add('bg-secondary');
+                this.innerHTML = '<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: \'FILL\' 1">check_circle</span> Assigned';
+                
+                // Visual feedback micro-interaction
+                confetti();
+            }, 1200);
+        });
+
+        // Simple feedback effect
+        function confetti() {
+            console.log("Ticket assigned successfully!");
+        }
+
+        // Handle ripple effect on cards
+        document.querySelectorAll('label').forEach(label => {
+            label.addEventListener('click', () => {
+                document.querySelectorAll('label').forEach(l => l.classList.remove('border-primary', 'bg-surface-container-low'));
+                label.classList.add('border-primary', 'bg-surface-container-low');
+            });
+        });
+    </script>
+</body></html>

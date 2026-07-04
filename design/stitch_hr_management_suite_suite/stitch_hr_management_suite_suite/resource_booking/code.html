@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resource Booking | HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-surface": "#2e3035",
+                "secondary-fixed": "#78fc9c",
+                "primary-container": "#004f93",
+                "on-surface": "#191c20",
+                "on-primary-container": "#9ac2ff",
+                "secondary": "#006d33",
+                "outline-variant": "#c2c6d2",
+                "background": "#f9f9ff",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed-dim": "#a5c8ff",
+                "surface-variant": "#e1e2e8",
+                "surface-container": "#ededf4",
+                "inverse-primary": "#a5c8ff",
+                "tertiary-container": "#6d4600",
+                "surface-bright": "#f9f9ff",
+                "on-secondary-fixed": "#00210b",
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#633f00",
+                "on-primary-fixed": "#001c3a",
+                "primary-fixed": "#d4e3ff",
+                "on-tertiary-container": "#ffb02f",
+                "on-tertiary": "#ffffff",
+                "tertiary": "#4e3100",
+                "on-secondary-container": "#007236",
+                "on-error-container": "#93000a",
+                "secondary-container": "#75f999",
+                "on-primary": "#ffffff",
+                "on-secondary": "#ffffff",
+                "surface-tint": "#225fa4",
+                "on-tertiary-fixed": "#291800",
+                "on-surface-variant": "#424751",
+                "on-error": "#ffffff",
+                "primary": "#00386b",
+                "tertiary-fixed": "#ffddb4",
+                "surface": "#f9f9ff",
+                "on-secondary-fixed-variant": "#005225",
+                "on-background": "#191c20",
+                "surface-container-highest": "#e1e2e8",
+                "surface-container-high": "#e7e8ee",
+                "surface-container-low": "#f3f3fa",
+                "secondary-fixed-dim": "#5adf82",
+                "on-primary-fixed-variant": "#004785",
+                "error": "#ba1a1a",
+                "outline": "#727782",
+                "tertiary-fixed-dim": "#ffb952",
+                "surface-dim": "#d9dae0",
+                "inverse-on-surface": "#f0f0f7"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "md": "16px",
+                "margin-mobile": "16px",
+                "sm": "8px",
+                "margin-desktop": "48px",
+                "xl": "32px",
+                "xs": "4px",
+                "max-width": "1440px",
+                "unit": "4px",
+                "lg": "24px"
+            },
+            "fontFamily": {
+                "body-sm": ["Inter"],
+                "headline-lg-mobile": ["Work Sans"],
+                "label-sm": ["Inter"],
+                "headline-md": ["Work Sans"],
+                "body-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "headline-sm": ["Work Sans"],
+                "label-md": ["Inter"],
+                "headline-lg": ["Work Sans"],
+                "headline-xl": ["Work Sans"]
+            },
+            "fontSize": {
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            color: #191c20;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .resource-card:hover {
+            border-left-width: 4px;
+            border-left-color: #00386b;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">HR Suite</span>
+</div>
+<div class="flex items-center gap-xl">
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1" href="#">Resource Booking</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Directory</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container transition-colors rounded-full transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container transition-colors rounded-full transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container transition-colors rounded-full transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white overflow-hidden ml-sm">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate HR manager in a bright, modern office setting. The lighting is soft and professional, with a shallow depth of field highlighting the individual's friendly and trustworthy expression. The style is clean, high-resolution, and perfectly suited for a high-end corporate identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCCr1_X2MZWkI1M-VBq0zdJUbTxyylcBQ1f98Fnp9r3yiKpiy_XXZPXRSX87ZALj-3yITlbv0vQZQrLXLDYq4jxBT7acJfMlxJjvgwETYmYPLrbiZc5GOp8gp4pRlK20yvCPTP97ejQltYdMOAh-on6WzdvKivMzA23D7VwSpXRNCGSimJW3OxxlmW3kLG7NdsQZXXkJFCyk0AvKHsdQq2Dvl_JPAkPAjWUyTp-p-hob6Nn4vUm6EQEbYoykZk7t3Aes5Mr1IA7qGw"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low border-r border-surface-variant hidden lg:flex">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-headline-sm text-headline-sm text-primary">Good Morning</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md">HR Administrator</p>
+</div>
+<nav class="flex-1 px-sm space-y-xs overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="font-label-md text-label-md">Manpower Req</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary bg-white border-l-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="meeting_room">meeting_room</span>
+<span class="font-label-md text-label-md">Resource Booking</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Training</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</nav>
+<div class="px-sm pt-md border-t border-surface-variant">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 pt-24 px-gutter pb-xl min-h-screen">
+<div class="max-w-max-width mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Resource Booking</h1>
+<p class="text-on-surface-variant mt-xs">Select a meeting room or equipment and schedule your session.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-lg py-sm border border-primary text-primary rounded-lg font-label-md hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                        Filter Resources
+                    </button>
+<button class="flex items-center gap-sm px-lg py-sm bg-primary text-white rounded-lg font-label-md hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                        My Bookings
+                    </button>
+</div>
+</div>
+<!-- Content Area Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-lg items-start">
+<!-- Content Area 1: Select Resource Gallery -->
+<div class="xl:col-span-8 space-y-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md" id="resourceGallery">
+<!-- Resource Card 1 -->
+<div class="resource-card group cursor-pointer bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-transparent transition-all hover:shadow-md" onclick="selectResource(this, 'Grand Boardroom')">
+<div class="h-48 rounded-lg overflow-hidden mb-md relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A wide-angle interior photograph of a modern corporate boardroom. The room features a long, minimalist oak table, sleek black ergonomic chairs, and large floor-to-ceiling windows overlooking a cityscape. The lighting is natural and bright, with a cool corporate color palette of blues and grays. The space is pristine and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi5Z-0K5JGzagc62YHzQnGCR_vXjq4oVEqo8fNJWtm9M6ciWEiq-g13veFv21pzKcDMiHYsHEgM83FYhhO5pxVcrgINFo8rn38d6zU9Ttj6HgQAClGzKmUOKIqVTAFIdxeeEVs1H8x9P0wft1VPzYqZYI0UKBoTE35inlBrQG0qhK6sT0cyRAuiCxHfplfI38AE5OSMY2jM__HCPq34HVnmi9lN4KjNnX_HFuSWrxwoSK8JexUL4JsCws3LDPD0Tj5NBIDCzJUaT9P"/>
+<span class="absolute top-sm right-sm bg-secondary text-white px-md py-xs rounded-full font-label-sm text-label-sm">Available</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Grand Boardroom</h3>
+<div class="flex items-center gap-xs text-on-surface-variant mt-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span class="font-label-sm text-label-sm">Level 4, North Wing</span>
+</div>
+</div>
+<div class="flex items-center gap-xs bg-surface-container px-sm py-xs rounded-lg">
+<span class="material-symbols-outlined text-[18px]" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">24</span>
+</div>
+</div>
+<div class="mt-md flex flex-wrap gap-xs">
+<span class="px-sm py-1 bg-surface-container-low text-on-surface-variant rounded font-label-sm text-[10px]">VIDEO CONF</span>
+<span class="px-sm py-1 bg-surface-container-low text-on-surface-variant rounded font-label-sm text-[10px]">WHITEBOARD</span>
+<span class="px-sm py-1 bg-surface-container-low text-on-surface-variant rounded font-label-sm text-[10px]">CATERING READY</span>
+</div>
+</div>
+<!-- Resource Card 2 -->
+<div class="resource-card group cursor-pointer bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-transparent transition-all hover:shadow-md" onclick="selectResource(this, 'Creative Hub 102')">
+<div class="h-48 rounded-lg overflow-hidden mb-md relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vibrant and modern collaborative workspace designed for creative thinking. The room has modular furniture, colorful acoustic panels on the walls, and a large digital interactive whiteboard. Soft daylight fills the room, creating a warm and energetic atmosphere. The design is contemporary with high-end tech integration visible." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoohfDuWxQt-o9agCYSZ1_7XCbbCJ5HFjikFFbbATCOwIVbZCc6X0JxwXMJf34Iq6-AH1PxNAgk1GspJ0z6W7rhJ2LCElhjQ1NXVm2r3FlHnjD_vUh-qRuMZc-Pf0NKY6hogfUx2PxwMWg-NMUQPS6gbSFtF7aXRYvguln45yBFc9jWsMxUfa5dc2xTida4_2as51XtnYgF1rkZNkG19lCPGPW9ShVm6anKFqUc5pG_yu6I3O6ZrWaJRRGG7pYHxUfjmtuRzAHCt0w"/>
+<span class="absolute top-sm right-sm bg-secondary text-white px-md py-xs rounded-full font-label-sm text-label-sm">Available</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Creative Hub 102</h3>
+<div class="flex items-center gap-xs text-on-surface-variant mt-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span class="font-label-sm text-label-sm">Level 1, South Wing</span>
+</div>
+</div>
+<div class="flex items-center gap-xs bg-surface-container px-sm py-xs rounded-lg">
+<span class="material-symbols-outlined text-[18px]" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">8</span>
+</div>
+</div>
+<div class="mt-md flex flex-wrap gap-xs">
+<span class="px-sm py-1 bg-surface-container-low text-on-surface-variant rounded font-label-sm text-[10px]">SMART TV</span>
+<span class="px-sm py-1 bg-surface-container-low text-on-surface-variant rounded font-label-sm text-[10px]">REWRITABLE WALLS</span>
+</div>
+</div>
+<!-- Resource Card 3 -->
+<div class="resource-card group cursor-pointer bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-transparent transition-all hover:shadow-md" onclick="selectResource(this, 'Quiet Focus Pod A')">
+<div class="h-48 rounded-lg overflow-hidden mb-md relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sleek, soundproof focus pod in a modern open-plan office. The interior is upholstered in dark blue felt, featuring a single ergonomic stool, a small workstation, and integrated warm LED lighting. The style is minimalist and highly functional, emphasizing privacy and concentration in a corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt-6yMUz8ukNkrtChy1jEbO1qgEf3FiXm4763eAhOf0apoT_BYBEaK8Wbqn0ulaWcx69HgNL_0cIVJjee1ues4KIeQIM0WA1kfuCUCOvSFfDHE1lSvmEoWfzCC1hmybtfA9Tc13gVCsbgYs_tfCKdwXxDb-McHUk0An8KAs_TdTUgSTpwmbZuu_-zOl9C79vif-e6eJgKpZtJ-67BowQrjF94t3F6xb0JXgzT14SI7zNDd3jolcxaNt2_A7yxdwZTEGzqEXbid_VzN"/>
+<span class="absolute top-sm right-sm bg-secondary text-white px-md py-xs rounded-full font-label-sm text-label-sm">Available</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Quiet Focus Pod A</h3>
+<div class="flex items-center gap-xs text-on-surface-variant mt-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span class="font-label-sm text-label-sm">Level 2, Shared Space</span>
+</div>
+</div>
+<div class="flex items-center gap-xs bg-surface-container px-sm py-xs rounded-lg">
+<span class="material-symbols-outlined text-[18px]" data-icon="person">person</span>
+<span class="font-label-md text-label-md">1</span>
+</div>
+</div>
+<div class="mt-md flex flex-wrap gap-xs">
+<span class="px-sm py-1 bg-surface-container-low text-on-surface-variant rounded font-label-sm text-[10px]">SOUNDPROOF</span>
+<span class="px-sm py-1 bg-surface-container-low text-on-surface-variant rounded font-label-sm text-[10px]">CHARGING STATION</span>
+</div>
+</div>
+<!-- Resource Card 4 -->
+<div class="resource-card group cursor-pointer bg-white p-lg rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-transparent transition-all hover:shadow-md" onclick="selectResource(this, 'Conference Hall')">
+<div class="h-48 rounded-lg overflow-hidden mb-md relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A large, prestigious conference hall with theater-style seating for a hundred people. The front features a raised podium and a massive LED screen backdrop. Professional stage lighting is subtly visible, and the room is decorated in neutral corporate tones with high-end carpeting and wood paneling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB23khCNhDEUtZOjRBTKzLzkFbxjum0nOtJsheE0yIsbnDedR_GpLkEtetH2Yg9EM45GAQ5IqDC2GYF-C2AGRVZ86y9Z_NMr799fPCGe567apqRKuVglh1nQwlrSkYxEtBcoCzT8uWg1zPCIzgLVniYROy0uNOglkfiPLJmEsUPZVB4rw13bo99BcmlS3UoYEWrU2pXMTqr5rj5VxqAIxe010MZ_jbca6KNWJgmvey9aFBvSMtn5Zf3wz-uGX2MXIz0FTZcBPYVOr-2"/>
+<span class="absolute top-sm right-sm bg-secondary text-white px-md py-xs rounded-full font-label-sm text-label-sm">Available</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Conference Hall</h3>
+<div class="flex items-center gap-xs text-on-surface-variant mt-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span class="font-label-sm text-label-sm">Ground Floor, Plaza</span>
+</div>
+</div>
+<div class="flex items-center gap-xs bg-surface-container px-sm py-xs rounded-lg">
+<span class="material-symbols-outlined text-[18px]" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">120</span>
+</div>
+</div>
+<div class="mt-md flex flex-wrap gap-xs">
+<span class="px-sm py-1 bg-surface-container-low text-on-surface-variant rounded font-label-sm text-[10px]">STAGE</span>
+<span class="px-sm py-1 bg-surface-container-low text-on-surface-variant rounded font-label-sm text-[10px]">AUDIO SYSTEM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Area 2: Booking Details Form -->
+<div class="xl:col-span-4 sticky top-24">
+<!-- Empty State Placeholder (Visible when no selection) -->
+<div class="bg-surface-container-low border-2 border-dashed border-outline-variant p-xl rounded-xl flex flex-col items-center justify-center text-center h-[600px]" id="bookingPlaceholder">
+<span class="material-symbols-outlined text-outline text-[48px] mb-md" data-icon="touch_app">touch_app</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Select a Resource</h4>
+<p class="text-on-surface-variant mt-sm max-w-[240px]">Choose a room or item from the gallery to begin your booking process.</p>
+</div>
+<!-- Booking Form (Initially Hidden) -->
+<div class="hidden bg-white p-xl rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border border-surface-variant" id="bookingForm">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Booking Details</h2>
+<button class="text-error font-label-sm flex items-center gap-xs hover:underline" onclick="resetSelection()">
+<span class="material-symbols-outlined text-[16px]" data-icon="close">close</span>
+                                Cancel
+                            </button>
+</div>
+<div class="mb-lg p-md bg-primary-fixed rounded-lg border border-primary-container/10">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<span class="font-label-md text-primary" id="selectedResourceName">Room Name</span>
+</div>
+</div>
+<form class="space-y-md">
+<div>
+<label class="block font-label-md text-on-surface-variant mb-xs">Booked By</label>
+<input class="w-full p-md bg-surface-container-low border border-outline-variant rounded-lg text-on-surface font-body-md focus:outline-none cursor-not-allowed" readonly="" type="text" value="Alex Johnson"/>
+</div>
+<div>
+<label class="block font-label-md text-on-surface-variant mb-xs">Booking Date</label>
+<div class="relative">
+<input class="w-full p-md border border-outline-variant rounded-lg text-on-surface font-body-md focus:ring-2 focus:ring-primary focus:border-primary" type="date"/>
+<span class="absolute right-md top-1/2 -translate-y-1/2 material-symbols-outlined text-outline pointer-events-none" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-on-surface-variant mb-xs">Start Time</label>
+<select class="w-full p-md border border-outline-variant rounded-lg text-on-surface font-body-md focus:ring-2 focus:ring-primary focus:border-primary">
+<option>09:00 AM</option>
+<option>10:00 AM</option>
+<option>11:00 AM</option>
+<option>12:00 PM</option>
+<option>01:00 PM</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-on-surface-variant mb-xs">End Time</label>
+<select class="w-full p-md border border-outline-variant rounded-lg text-on-surface font-body-md focus:ring-2 focus:ring-primary focus:border-primary">
+<option>10:00 AM</option>
+<option>11:00 AM</option>
+<option>12:00 PM</option>
+<option>01:00 PM</option>
+<option>02:00 PM</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-on-surface-variant mb-xs">Purpose</label>
+<textarea class="w-full p-md border border-outline-variant rounded-lg text-on-surface font-body-md focus:ring-2 focus:ring-primary focus:border-primary resize-none" placeholder="e.g. Weekly Sync, Project Planning..." rows="3"></textarea>
+</div>
+<div class="pt-lg">
+<button class="w-full py-md bg-primary text-white font-headline-sm rounded-lg hover:opacity-90 transition-all flex items-center justify-center gap-md active:scale-95" onclick="confirmBooking()" type="button">
+                                    Confirm Booking
+                                    <span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+<p class="text-center text-on-surface-variant font-label-sm mt-md">A confirmation email will be sent to participants.</p>
+</div>
+</form>
+</div>
+<!-- Success State (Initially Hidden) -->
+<div class="hidden bg-white p-xl rounded-xl shadow-[0px_8px_24px_rgba(0,0,0,0.12)] border border-secondary text-center" id="bookingSuccess">
+<div class="w-16 h-16 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mx-auto mb-md">
+<span class="material-symbols-outlined text-[40px]" data-icon="task_alt">task_alt</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Resource Booked!</h3>
+<p class="text-on-surface-variant mt-sm">Your reservation for <span class="font-bold" id="successRoomName"></span> has been confirmed.</p>
+<button class="mt-lg w-full py-md border border-primary text-primary font-label-md rounded-lg hover:bg-surface-container transition-all" onclick="resetSelection()">
+                            Make Another Booking
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed on this specific task focus but placeholder for logic) -->
+<!-- Determined as Task-Focused, suppress global FAB -->
+<script>
+        function selectResource(element, name) {
+            // UI Visual Feedback
+            const cards = document.querySelectorAll('.resource-card');
+            cards.forEach(card => {
+                card.classList.remove('ring-2', 'ring-primary', 'bg-primary-fixed/20');
+                card.classList.add('bg-white');
+            });
+            
+            element.classList.remove('bg-white');
+            element.classList.add('ring-2', 'ring-primary', 'bg-primary-fixed/20');
+
+            // Toggle Panels
+            document.getElementById('bookingPlaceholder').classList.add('hidden');
+            document.getElementById('bookingSuccess').classList.add('hidden');
+            document.getElementById('bookingForm').classList.remove('hidden');
+            
+            // Set Data
+            document.getElementById('selectedResourceName').textContent = name;
+            document.getElementById('successRoomName').textContent = name;
+
+            // Scroll to form on mobile
+            if (window.innerWidth < 1280) {
+                document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function resetSelection() {
+            const cards = document.querySelectorAll('.resource-card');
+            cards.forEach(card => {
+                card.classList.remove('ring-2', 'ring-primary', 'bg-primary-fixed/20');
+                card.classList.add('bg-white');
+            });
+
+            document.getElementById('bookingForm').classList.add('hidden');
+            document.getElementById('bookingSuccess').classList.add('hidden');
+            document.getElementById('bookingPlaceholder').classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function confirmBooking() {
+            const form = document.getElementById('bookingForm');
+            const success = document.getElementById('bookingSuccess');
+            
+            // Artificial delay for interaction feel
+            form.style.opacity = '0.5';
+            form.style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                form.classList.add('hidden');
+                form.style.opacity = '1';
+                form.style.pointerEvents = 'auto';
+                success.classList.remove('hidden');
+                
+                // Trigger celebratory micro-interaction (subtle scale)
+                success.classList.add('animate-bounce');
+                setTimeout(() => success.classList.remove('animate-bounce'), 1000);
+            }, 800);
+        }
+    </script>
+</body></html>

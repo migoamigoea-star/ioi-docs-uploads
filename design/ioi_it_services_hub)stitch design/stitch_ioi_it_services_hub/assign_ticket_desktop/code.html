@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IOI IT Services Hub - Assign Ticket</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "on-background": "#131b2e",
+                    "primary": "#00450d",
+                    "tertiary": "#323c45",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-surface-variant": "#41493e",
+                    "on-error-container": "#93000a",
+                    "outline": "#717a6d",
+                    "on-primary-container": "#90d689",
+                    "surface-container-high": "#e2e7ff",
+                    "surface-bright": "#faf8ff",
+                    "outline-variant": "#c0c9bb",
+                    "primary-fixed-dim": "#91d78a",
+                    "error": "#ba1a1a",
+                    "surface-container": "#eaedff",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#dae2fd",
+                    "tertiary-container": "#49535d",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#00174b",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed": "#002203",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#316bf3",
+                    "primary-container": "#1b5e20",
+                    "tertiary-fixed": "#dae3f0",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-tertiary-fixed": "#131d25",
+                    "surface-dim": "#d2d9f4",
+                    "surface": "#faf8ff",
+                    "secondary": "#0051d5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-tint": "#2a6b2c",
+                    "inverse-surface": "#283044",
+                    "inverse-primary": "#91d78a",
+                    "inverse-on-surface": "#eef0ff",
+                    "primary-fixed": "#acf4a4",
+                    "on-secondary-container": "#fefcff",
+                    "background": "#faf8ff",
+                    "on-tertiary-container": "#bcc6d2",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-surface": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "column_count": "12",
+                    "margin": "24px",
+                    "base": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "label-md": ["Inter"],
+                    "code": ["Courier Prime"]
+            },
+            "fontSize": {
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            color: #131B2E;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .sidebar-item-active {
+            border-left: 4px solid #1B5E20;
+            background-color: #f2f3ff;
+            color: #00450d;
+        }
+        .custom-card {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        .status-chip-critical {
+            background-color: #ffdad6;
+            color: #93000a;
+        }
+        .status-chip-new {
+            background-color: #e2e7ff;
+            color: #003ea8;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center w-full px-lg h-16 z-50 fixed top-0">
+<div class="flex items-center gap-md">
+<span class="text-headline-lg font-headline-lg font-bold text-primary dark:text-primary-fixed">IOI IT Services Hub</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-body-md w-64 focus:ring-2 focus:ring-primary" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors cursor-pointer active:scale-95">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors cursor-pointer active:scale-95">help</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors cursor-pointer active:scale-95">settings</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional corporate headshot of a female IT manager in a business casual outfit, soft studio lighting, neutral background, high resolution, modern professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmizX5y_CetPFTY9sMFe4dEvslSkwmIG2mSfvsf42tec0rzGOLPNrFLyAhCJLoHdkAyTEdLfi3o0KAyC_duQ5lKRxvUT2NK39994Y3hszokqfv-OJAch0nLVH5NV2Kkp-YWKzRSuU-LPq5bsgttUQEctMijA04mj7g8Y3mMTxD67A2JWmGUUGEeghZkRonbfbpKHJI9gxlFh-Hw6_eWHRkrDXP_YwoXeNU0uVV4lQEDvSqb-onqUqDe-wWD3Rssk-3RJZrNXfVUpLV"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-16">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface border-r border-outline-variant dark:border-outline fixed left-0 top-16 h-[calc(100vh-64px)] w-60 flex flex-col py-md overflow-y-auto z-40">
+<div class="px-md pb-md mb-md border-b border-outline-variant">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">corporate_fare</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-primary">IT Services</div>
+<div class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Enterprise Hub</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="sidebar-item-active flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+<span class="font-label-md text-label-md">Requests</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dns</span>
+<span class="font-label-md text-label-md">Server Ops</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings_suggest</span>
+<span class="font-label-md text-label-md">SAP</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Admin</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 ml-60 p-lg overflow-y-auto">
+<div class="max-w-6xl mx-auto">
+<!-- Page Header -->
+<div class="flex items-center justify-between mb-lg">
+<div>
+<nav class="flex text-body-sm text-on-surface-variant mb-xs items-center gap-xs">
+<a class="hover:underline" href="#">Requests</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>TKT-2026-06-001</span>
+</nav>
+<h1 class="font-display text-display text-on-surface">Assign Ticket</h1>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline text-primary font-label-bold rounded-lg hover:bg-surface-container-low transition-all">
+                            Cancel
+                        </button>
+<button class="px-md py-sm bg-primary-container text-white font-label-bold rounded-lg hover:brightness-110 shadow-sm active:scale-95 transition-all">
+                            Assign Ticket
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Ticket Context -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter">
+<!-- Ticket Summary Card -->
+<div class="custom-card rounded-lg p-md">
+<div class="flex items-center justify-between mb-md pb-sm border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md">Ticket Context</h3>
+<span class="font-code text-code text-on-surface-variant">TKT-2026-06-001</span>
+</div>
+<div class="space-y-md">
+<div>
+<label class="text-label-md text-on-surface-variant block mb-xs">Subject</label>
+<p class="font-headline-md text-headline-md">Network Issue - Cannot Access Shared Drive</p>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="text-label-md text-on-surface-variant block mb-xs">Status</label>
+<span class="status-chip-new px-sm py-0.5 rounded font-label-bold text-[10px] uppercase">New</span>
+</div>
+<div>
+<label class="text-label-md text-on-surface-variant block mb-xs">Priority</label>
+<span class="status-chip-critical px-sm py-0.5 rounded font-label-bold text-[10px] uppercase inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+                                            Critical
+                                        </span>
+</div>
+</div>
+<div>
+<label class="text-label-md text-on-surface-variant block mb-xs">SLA Requirement</label>
+<div class="flex items-center gap-sm text-error font-headline-md">
+<span class="material-symbols-outlined">timer</span>
+<span>2 hrs (Due: 11:00)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Assignment Log / Timeline Preview -->
+<div class="custom-card rounded-lg p-md">
+<h3 class="font-headline-md text-headline-md mb-md">Recent Activity</h3>
+<div class="relative pl-6 space-y-lg">
+<div class="absolute left-[7px] top-2 bottom-2 w-[2px] bg-outline-variant"></div>
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-4 h-4 rounded-full bg-primary ring-4 ring-white"></div>
+<p class="text-body-sm font-bold">Ticket Created</p>
+<p class="text-[12px] text-on-surface-variant">Today at 09:00 by System Monitor</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-4 h-4 rounded-full bg-secondary ring-4 ring-white"></div>
+<p class="text-body-sm font-bold">Priority Escalated</p>
+<p class="text-[12px] text-on-surface-variant">Today at 09:05 - Automated SLA Policy</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Assignment Form -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter">
+<div class="custom-card rounded-lg flex flex-col h-full">
+<div class="p-md border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md">Assign Technician</h3>
+</div>
+<div class="p-md flex-1 space-y-lg">
+<!-- Search/Assign To -->
+<div>
+<label class="text-label-bold text-on-surface block mb-sm">Assign To *</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">person_search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-body-md transition-all" placeholder="Search staff by name or expertise..." type="text" value="Select a team member"/>
+</div>
+</div>
+<!-- Available IT Staff List -->
+<div>
+<div class="flex items-center justify-between mb-sm">
+<label class="text-label-bold text-on-surface">Available IT Staff</label>
+<span class="text-body-sm text-on-surface-variant">3 matching roles</span>
+</div>
+<div class="space-y-sm">
+<!-- Staff Item 1 -->
+<div class="p-sm flex items-center gap-md border border-outline-variant rounded-lg hover:bg-surface-container-low cursor-pointer group transition-all">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of Jane Smith, a professional woman in her 30s with glasses, friendly expression, clean corporate background, high resolution, soft focus lighting, network specialist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANW4mSbMqEmxeOEfo6WZip55fChxjV8kSxJjeYyecym3PWzu2t4ANiTplfnSD98NeQLo_txq7_oCtxGKq_0rZLJm7FBDSyFpdlKmcsTuCpbJQ5I9ppmDvvXIrKpPU8CkXwCClwioZl43LBCByWMVoVLUFrwe60M3EP1hHAxsBeCxhDkinzqjYGi7xn3uaAiK5hNK61DblIemlBzbSKPkIt4Qhxe2k8cdDOw9hAN-rHpXTWxi1GVq727qcKe1pjJXxx4KKfLeVazjdH"/>
+</div>
+<div class="flex-1">
+<div class="font-headline-md text-on-surface flex items-center justify-between">
+                                                    Jane Smith
+                                                    <span class="text-[11px] bg-green-100 text-green-800 px-1.5 py-0.5 rounded font-bold uppercase">Online</span>
+</div>
+<div class="text-body-sm text-on-surface-variant">Network Specialist</div>
+</div>
+<input class="text-primary focus:ring-primary h-4 w-4" name="staff" type="radio"/>
+</div>
+<!-- Staff Item 2 -->
+<div class="p-sm flex items-center gap-md border border-outline-variant rounded-lg hover:bg-surface-container-low cursor-pointer group transition-all">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Headshot of Bob Johnson, a mature man in his 40s, focused and professional look, office setting background, wearing a smart casual blue shirt, system administrator archetype." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB40F4pZObSwdqocMzcRaK2jJpLjQhbZzQOGD2ksCZhdF-piVZ7wQtmWWdTmvNXxJej7p1d7g1maOF_LeaE1Uuhb363IgBIrgr-Z3PYrFpfBJvMBw89eABPySmqzIufK4CV9z8Ix4J1I8CnTUr688QGKxHr_FTW9NOR9HCoFKPudPyLjzPdpgGLfHCEyiqL02e078vdR_w6QzvRuFASmL_2_E2aj--63nFEv740ryx2dDx_grwFLmkeOBrK2VVYTTCyz2kOqh3eN6fx"/>
+</div>
+<div class="flex-1">
+<div class="font-headline-md text-on-surface flex items-center justify-between">
+                                                    Bob Johnson
+                                                    <span class="text-[11px] bg-green-100 text-green-800 px-1.5 py-0.5 rounded font-bold uppercase">Online</span>
+</div>
+<div class="text-body-sm text-on-surface-variant">System Admin</div>
+</div>
+<input class="text-primary focus:ring-primary h-4 w-4" name="staff" type="radio"/>
+</div>
+<!-- Staff Item 3 -->
+<div class="p-sm flex items-center gap-md border border-outline-variant rounded-lg hover:bg-surface-container-low cursor-pointer group transition-all">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of Alice Wong, a young tech professional with a warm smile, modern office environment, high resolution photography, clean lines, helpdesk specialist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLnLuV7e4d1IQV-p0D3jIp8ABQemQkL5gLbWVjlDJPESrggXtkZWPEaEH6Nj9y6yH5mD7TDFd92TKccyk3hSmxuG8uK9npis_zf0LYHJSD3PVwdpP0p5_nyTCn49A6EIHbdA3Ts1EVhhULVn7CZhIVKghkeUohtEWDX5pCbTqnW0vF-vKhpcufVJmvaCWqBhOsauEYNDgXngGymVfcCyHmg4I_vpL0XPFNqzUcA-Ic4ysyJidNz9oEhdN9j3nzQrySBpaolhqBftJQ"/>
+</div>
+<div class="flex-1">
+<div class="font-headline-md text-on-surface flex items-center justify-between">
+                                                    Alice Wong
+                                                    <span class="text-[11px] bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded font-bold uppercase">Busy</span>
+</div>
+<div class="text-body-sm text-on-surface-variant">Helpdesk</div>
+</div>
+<input class="text-primary focus:ring-primary h-4 w-4" name="staff" type="radio"/>
+</div>
+</div>
+</div>
+<!-- Comments -->
+<div>
+<label class="text-label-bold text-on-surface block mb-sm">Assignment Notes</label>
+<textarea class="w-full p-md bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-body-md transition-all resize-none" placeholder="Add specific instructions for the technician..." rows="4"></textarea>
+</div>
+</div>
+<div class="p-md bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between rounded-b-lg">
+<p class="text-body-sm text-on-surface-variant italic max-w-xs">
+                                    Notification will be sent to the technician immediately upon assignment.
+                                </p>
+<div class="flex gap-sm">
+<button class="px-lg py-sm border border-outline text-primary font-label-bold rounded-lg hover:bg-surface-container-low transition-all">
+                                        Cancel
+                                    </button>
+<button class="px-xl py-sm bg-primary-container text-white font-label-bold rounded-lg hover:brightness-110 shadow-sm active:scale-95 transition-all">
+                                        Assign
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Suggested Actions Bento Grid -->
+<div class="mt-lg grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="custom-card p-md rounded-lg flex items-start gap-md group hover:border-primary transition-colors cursor-pointer">
+<div class="p-sm bg-surface-container-high rounded-full text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">auto_stories</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-xs">Knowledge Base</h4>
+<p class="text-body-sm text-on-surface-variant">View similar "Shared Drive" resolutions.</p>
+</div>
+</div>
+<div class="custom-card p-md rounded-lg flex items-start gap-md group hover:border-primary transition-colors cursor-pointer">
+<div class="p-sm bg-surface-container-high rounded-full text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-xs">Asset Map</h4>
+<p class="text-body-sm text-on-surface-variant">Check affected server dependencies.</p>
+</div>
+</div>
+<div class="custom-card p-md rounded-lg flex items-start gap-md group hover:border-primary transition-colors cursor-pointer">
+<div class="p-sm bg-surface-container-high rounded-full text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-xs">Contact Requestor</h4>
+<p class="text-body-sm text-on-surface-variant">Initiate a direct chat or call.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Micro-interactions for selection
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Clear previous selections
+                document.querySelectorAll('input[type="radio"]').forEach(r => {
+                    r.closest('.group').classList.remove('bg-surface-container-high', 'border-primary');
+                });
+                // Set current selection
+                if (this.checked) {
+                    this.closest('.group').classList.add('bg-surface-container-high', 'border-primary');
+                }
+            });
+        });
+
+        // Search highlight logic simulation
+        const searchInput = document.querySelector('input[type="text"][value="Select a team member"]');
+        searchInput.addEventListener('focus', function() {
+            if (this.value === "Select a team member") this.value = "";
+        });
+        searchInput.addEventListener('blur', function() {
+            if (this.value === "") this.value = "Select a team member";
+        });
+    </script>
+</body></html>

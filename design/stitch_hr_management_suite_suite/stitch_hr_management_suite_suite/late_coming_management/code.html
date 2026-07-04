@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Late Coming Management - HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3035",
+                    "secondary-fixed": "#78fc9c",
+                    "primary-container": "#004f93",
+                    "on-surface": "#191c20",
+                    "on-primary-container": "#9ac2ff",
+                    "secondary": "#006d33",
+                    "outline-variant": "#c2c6d2",
+                    "background": "#f9f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "surface-variant": "#e1e2e8",
+                    "surface-container": "#ededf4",
+                    "inverse-primary": "#a5c8ff",
+                    "tertiary-container": "#6d4600",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed": "#00210b",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "on-primary-fixed": "#001c3a",
+                    "primary-fixed": "#d4e3ff",
+                    "on-tertiary-container": "#ffb02f",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#4e3100",
+                    "on-secondary-container": "#007236",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#75f999",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#225fa4",
+                    "on-tertiary-fixed": "#291800",
+                    "on-surface-variant": "#424751",
+                    "on-error": "#ffffff",
+                    "primary": "#00386b",
+                    "tertiary-fixed": "#ffddb4",
+                    "surface": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#005225",
+                    "on-background": "#191c20",
+                    "surface-container-highest": "#e1e2e8",
+                    "surface-container-high": "#e7e8ee",
+                    "surface-container-low": "#f3f3fa",
+                    "secondary-fixed-dim": "#5adf82",
+                    "on-primary-fixed-variant": "#004785",
+                    "error": "#ba1a1a",
+                    "outline": "#727782",
+                    "tertiary-fixed-dim": "#ffb952",
+                    "surface-dim": "#d9dae0",
+                    "inverse-on-surface": "#f0f0f7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "md": "16px",
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "margin-desktop": "48px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "max-width": "1440px",
+                    "unit": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Work Sans"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Work Sans"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Work Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Work Sans"],
+                    "headline-xl": ["Work Sans"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            color: #00386b;
+            border-bottom: 2px solid #00386b;
+        }
+        .warning-strip {
+            background-color: #FFAA00;
+        }
+        body {
+            background-color: #F0F5FA;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">HR Suite</span>
+<nav class="hidden md:flex ml-xl gap-lg">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Dashboard</a>
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-body-md text-body-md" href="#">Late Coming</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Directory</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container border-none rounded-full px-lg py-xs text-body-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search records..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1.5 text-outline">search</span>
+</div>
+<div class="flex gap-sm">
+<button class="p-xs hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors rounded-full active:scale-95">
+<span class="material-symbols-outlined text-outline">notifications</span>
+</button>
+<button class="p-xs hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors rounded-full active:scale-95">
+<span class="material-symbols-outlined text-outline">help</span>
+</button>
+</div>
+<div class="h-8 w-8 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate HR administrator with a warm and professional expression, set against a blurred modern office background with soft daylighting and a high-key corporate aesthetic. The image reflects the clean, steadfast brand identity of the HR Suite platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIStSYY7PBeoXm5zC3dfmnBn3dEDCn2hbfW-t77ZQVqd5l4xs7MrudHM_RDRhrDJIYIc8vBbru4tPnljdATbCQS7FFk3jG3JWw0prV4GXt_bO7GIFo8kJ28n34iFNN1Y9ham9JpHBtkQpCsKREjhq2DlkLBa3kJNZQkCf1FdiatFPS1wtW5hwsyIGy27CyQETT0HrvRq028dQRczAqLgyiGOFdJhEGiyWGFmLMmoXiIdlwSww5iSlmszQowN2NG_lKEVBzRHeZ7O0F"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low dark:bg-inverse-surface hidden md:flex">
+<div class="px-md mb-xl">
+<h2 class="text-label-md font-label-md text-on-surface-variant opacity-70">ADMINISTRATION</h2>
+</div>
+<div class="flex flex-col flex-grow overflow-y-auto">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span> Home
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">person_add</span> Manpower Req
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">fact_check</span> Approvals
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-primary dark:text-primary-fixed-dim bg-white dark:bg-primary-container border-l-4 border-primary font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">schedule</span> Attendance
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">school</span> Training
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span> Analytics
+            </a>
+</div>
+<div class="px-md mt-auto pt-md border-t border-outline-variant">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span> Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-16 md:pl-64 min-h-screen">
+<!-- Warning Header -->
+<div class="warning-strip w-full py-md px-gutter flex items-center gap-md shadow-sm">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[28px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-tertiary-fixed leading-none">Late Coming Management</h1>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed opacity-90 mt-1">Please ensure all lateness entries are documented within 24 hours of arrival.</p>
+</div>
+</div>
+<div class="p-gutter max-w-max-width mx-auto">
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant mb-xl bg-white rounded-t-xl px-md pt-md">
+<button class="active-tab px-xl py-md font-label-md text-label-md transition-all" id="tab-report" onclick="switchTab('report')">Report Late</button>
+<button class="px-xl py-md font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" id="tab-records" onclick="switchTab('records')">My Records</button>
+<button class="px-xl py-md font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" id="tab-pending" onclick="switchTab('pending')">Pending Review</button>
+</div>
+<!-- Content Area: Report Late (Initial State) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-lg animate-in fade-in duration-300" id="content-report">
+<div class="lg:col-span-7 bg-white p-xl rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="mb-xl">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-sm">Self-Declaration Form</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Document your arrival details for record accuracy.</p>
+</div>
+<form class="space-y-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-outline">Employee Name</label>
+<input class="bg-surface-container-low border-outline-variant rounded px-md py-sm font-body-md opacity-70" disabled="" type="text" value="Jane Doe (EMP-293)"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-outline">Reporting Date</label>
+<input class="border-outline-variant rounded px-md py-sm font-body-md focus:ring-2 focus:ring-primary focus:border-primary" type="date"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-outline">Scheduled Time</label>
+<input class="border-outline-variant rounded px-md py-sm font-body-md focus:ring-2 focus:ring-primary focus:border-primary" type="time" value="09:00"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-outline">Arrival Time</label>
+<input class="border-outline-variant rounded px-md py-sm font-body-md focus:ring-2 focus:ring-primary focus:border-primary" type="time"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-outline">Reason for Lateness</label>
+<select class="border-outline-variant rounded px-md py-sm font-body-md focus:ring-2 focus:ring-primary focus:border-primary">
+<option>Traffic Congestion</option>
+<option>Public Transport Delay</option>
+<option>Medical Emergency</option>
+<option>Family Commitments</option>
+<option>Other (Please specify below)</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-sm font-label-sm text-outline">Detailed Explanation</label>
+<textarea class="border-outline-variant rounded px-md py-sm font-body-md focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Briefly describe the circumstances..." rows="4"></textarea>
+</div>
+<div class="pt-md flex justify-end gap-md">
+<button class="px-xl py-sm border border-primary text-primary font-label-md rounded hover:bg-surface-container transition-all" type="button">Cancel</button>
+<button class="px-xl py-sm bg-primary text-white font-label-md rounded hover:opacity-90 shadow-sm transition-all active:scale-95" type="submit">Submit Record</button>
+</div>
+</form>
+</div>
+<div class="lg:col-span-5 space-y-lg">
+<div class="bg-primary-container text-on-primary-container p-xl rounded-xl">
+<h4 class="font-headline-sm text-headline-sm mb-md">Policy Reminder</h4>
+<ul class="space-y-md font-body-sm opacity-90">
+<li class="flex gap-sm items-start">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+                                Grace period of 15 minutes is allowed up to 3 times per month.
+                            </li>
+<li class="flex gap-sm items-start">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+                                Frequent lateness may require a formal meeting with HR.
+                            </li>
+<li class="flex gap-sm items-start">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+                                Documentation is required for medical or transport delays exceeding 60 minutes.
+                            </li>
+</ul>
+</div>
+<div class="bg-white p-xl rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] border-l-4 border-tertiary-fixed">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-md">Monthly Stats</h4>
+<div class="grid grid-cols-2 gap-md">
+<div class="p-md bg-surface-container-low rounded-lg">
+<p class="text-label-sm text-outline mb-xs">Total Lates</p>
+<p class="text-headline-md text-headline-md font-bold text-primary">02</p>
+</div>
+<div class="p-md bg-surface-container-low rounded-lg">
+<p class="text-label-sm text-outline mb-xs">Avg. Delay</p>
+<p class="text-headline-md text-headline-md font-bold text-primary">18m</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Area: My Records (Hidden) -->
+<section class="hidden animate-in slide-in-from-bottom-4 duration-300" id="content-records">
+<div class="bg-white rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-xl py-md font-label-md text-label-md text-on-surface-variant">DATE</th>
+<th class="px-xl py-md font-label-md text-label-md text-on-surface-variant">SCHEDULED</th>
+<th class="px-xl py-md font-label-md text-label-md text-on-surface-variant">ARRIVAL</th>
+<th class="px-xl py-md font-label-md text-label-md text-on-surface-variant">LATENESS</th>
+<th class="px-xl py-md font-label-md text-label-md text-on-surface-variant">REASON</th>
+<th class="px-xl py-md font-label-md text-label-md text-on-surface-variant">STATUS</th>
+<th class="px-xl py-md font-label-md text-label-md text-on-surface-variant">ACTIONS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors group">
+<td class="px-xl py-md font-body-md">Oct 24, 2023</td>
+<td class="px-xl py-md font-body-md text-outline">09:00 AM</td>
+<td class="px-xl py-md font-body-md">09:42 AM</td>
+<td class="px-xl py-md font-body-md font-bold text-error">42 mins</td>
+<td class="px-xl py-md font-body-sm text-on-surface-variant max-w-xs truncate">Public Transport Delay (Train Fault)</td>
+<td class="px-xl py-md">
+<span class="px-sm py-xs bg-[rgba(0,166,81,0.1)] text-[#00A651] text-label-sm font-label-sm rounded uppercase">Approved</span>
+</td>
+<td class="px-xl py-md">
+<button class="text-primary hover:underline font-label-sm">View Details</button>
+</td>
+</tr>
+<tr class="bg-[#F8FAFC] border-b border-surface-container hover:bg-surface-container-low transition-colors group">
+<td class="px-xl py-md font-body-md">Oct 12, 2023</td>
+<td class="px-xl py-md font-body-md text-outline">09:00 AM</td>
+<td class="px-xl py-md font-body-md">09:15 AM</td>
+<td class="px-xl py-md font-body-md font-bold text-tertiary">15 mins</td>
+<td class="px-xl py-md font-body-sm text-on-surface-variant max-w-xs truncate">Heavy Traffic on Highway 4</td>
+<td class="px-xl py-md">
+<span class="px-sm py-xs bg-[rgba(255,170,0,0.1)] text-[#B27700] text-label-sm font-label-sm rounded uppercase">Pending</span>
+</td>
+<td class="px-xl py-md">
+<button class="text-primary hover:underline font-label-sm">View Details</button>
+</td>
+</tr>
+<tr class="border-b border-surface-container hover:bg-surface-container-low transition-colors group">
+<td class="px-xl py-md font-body-md">Sep 28, 2023</td>
+<td class="px-xl py-md font-body-md text-outline">09:00 AM</td>
+<td class="px-xl py-md font-body-md">09:55 AM</td>
+<td class="px-xl py-md font-body-md font-bold text-error">55 mins</td>
+<td class="px-xl py-md font-body-sm text-on-surface-variant max-w-xs truncate">Slept through alarm (Personal)</td>
+<td class="px-xl py-md">
+<span class="px-sm py-xs bg-[rgba(196,27,28,0.1)] text-[#C41B1C] text-label-sm font-label-sm rounded uppercase">Rejected</span>
+</td>
+<td class="px-xl py-md">
+<button class="text-primary hover:underline font-label-sm">View Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Content Area: Pending Review (Empty State Placeholder) -->
+<section class="hidden animate-in zoom-in-95 duration-300" id="content-pending">
+<div class="bg-white p-margin-desktop rounded-xl shadow-[0px_4px_12px_rgba(0,79,147,0.05)] text-center flex flex-col items-center">
+<div class="w-24 h-24 bg-surface-container-low rounded-full flex items-center justify-center mb-xl">
+<span class="material-symbols-outlined text-[48px] text-outline">mark_email_unread</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">All caught up!</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">There are no pending review requests for your records. Check back later if you've recently submitted a declaration.</p>
+<button class="mt-xl px-xl py-md bg-primary text-white rounded font-label-md hover:shadow-lg transition-all active:scale-95" onclick="switchTab('report')">Report New Lateness</button>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB (Only on Home/Dashboard, but kept for logic demonstration - usually suppressed on Details screens) -->
+<!-- Removed FAB as per suppression rules for specific task-focused screens -->
+<script>
+        function switchTab(tab) {
+            // Hide all content sections
+            document.getElementById('content-report').classList.add('hidden');
+            document.getElementById('content-records').classList.add('hidden');
+            document.getElementById('content-pending').classList.add('hidden');
+
+            // Reset tab styles
+            const tabs = ['report', 'records', 'pending'];
+            tabs.forEach(t => {
+                document.getElementById('tab-' + t).classList.remove('active-tab');
+                document.getElementById('tab-' + t).classList.add('text-on-surface-variant');
+            });
+
+            // Show target content and activate tab
+            document.getElementById('content-' + tab).classList.remove('hidden');
+            document.getElementById('tab-' + tab).classList.add('active-tab');
+            document.getElementById('tab-' + tab).classList.remove('text-on-surface-variant');
+        }
+
+        // Micro-interaction for form submission
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Submitting...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">check</span> Success';
+                btn.classList.replace('bg-primary', 'bg-secondary');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-secondary', 'bg-primary');
+                    btn.disabled = false;
+                    switchTab('records');
+                }, 1500);
+            }, 1000);
+        });
+    </script>
+</body></html>

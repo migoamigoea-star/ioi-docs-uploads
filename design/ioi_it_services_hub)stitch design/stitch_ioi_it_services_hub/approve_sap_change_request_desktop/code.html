@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Approve SAP Change Request | IOI IT Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#faf8ff",
+                    "on-secondary-fixed": "#00174b",
+                    "surface-dim": "#d2d9f4",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-variant": "#dae2fd",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#2a6b2c",
+                    "secondary-container": "#316bf3",
+                    "tertiary-container": "#49535d",
+                    "outline": "#717a6d",
+                    "on-primary-container": "#90d689",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "surface-bright": "#faf8ff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#dae3f0",
+                    "on-surface-variant": "#41493e",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e2e7ff",
+                    "inverse-surface": "#283044",
+                    "secondary": "#0051d5",
+                    "primary-fixed-dim": "#91d78a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#002203",
+                    "on-tertiary-fixed": "#131d25",
+                    "on-surface": "#131b2e",
+                    "on-background": "#131b2e",
+                    "primary": "#00450d",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#acf4a4",
+                    "outline-variant": "#c0c9bb",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-tertiary-container": "#bcc6d2",
+                    "inverse-primary": "#91d78a",
+                    "primary-container": "#1b5e20",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "surface-container-highest": "#dae2fd",
+                    "on-secondary-container": "#fefcff",
+                    "tertiary": "#323c45",
+                    "background": "#faf8ff",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed": "#dbe1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin": "24px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "md": "16px",
+                    "column_count": "12",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "display": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .glass-effect {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-60 sticky left-0 top-0 bg-surface dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline flex flex-col py-md z-40">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]">hub</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed leading-none">IOI Corp IT</h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider mt-1">Enterprise Services</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-1">
+<div class="px-md py-xs text-on-surface-variant opacity-50 font-label-bold text-label-bold uppercase">Main</div>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container dark:hover:bg-tertiary-container transition-all group" href="#">
+<span class="material-symbols-outlined mr-md group-hover:scale-110 transition-transform">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg bg-surface-container-highest dark:bg-secondary-container border-l-4 border-primary text-primary dark:text-on-secondary-container font-semibold transition-all" href="#">
+<span class="material-symbols-outlined mr-md">trolley</span>
+<span class="font-label-md text-label-md">Service Requests</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container dark:hover:bg-tertiary-container transition-all group" href="#">
+<span class="material-symbols-outlined mr-md group-hover:scale-110 transition-transform">history_edu</span>
+<span class="font-label-md text-label-md">Activity Logs</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container dark:hover:bg-tertiary-container transition-all group" href="#">
+<span class="material-symbols-outlined mr-md group-hover:scale-110 transition-transform">assessment</span>
+<span class="font-label-md text-label-md">Reporting</span>
+</a>
+</nav>
+<div class="px-sm mt-auto space-y-1">
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container dark:hover:bg-tertiary-container transition-all" href="#">
+<span class="material-symbols-outlined mr-md">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container dark:hover:bg-tertiary-container transition-all" href="#">
+<span class="material-symbols-outlined mr-md">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-surface dark:bg-surface-container-high border-b border-outline-variant dark:border-outline shadow-sm flex items-center justify-between px-lg h-16">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-sm text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex items-center bg-surface-container-low dark:bg-surface-container-highest px-md py-sm rounded-full border border-outline-variant min-w-[320px]">
+<span class="material-symbols-outlined text-on-surface-variant mr-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full outline-none" placeholder="Search requests..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="relative p-sm rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-sm rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-sm"></div>
+<div class="flex items-center gap-sm cursor-pointer group">
+<div class="text-right hidden sm:block">
+<p class="font-label-bold text-label-bold text-on-surface leading-tight">Admin User</p>
+<p class="text-[10px] text-on-surface-variant uppercase">SAP IT Manager</p>
+</div>
+<img class="w-9 h-9 rounded-full border border-outline-variant object-cover" data-alt="Professional headshot of a senior IT executive in a corporate office, clean lighting, blurred business background, high-end photography style consistent with enterprise branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuxIDoRTIPvzkIeGCWToOCd-ob2V75BEccNdSEWhYvf-fmeQEPkhw_ElmCdL8tw1zGnO0nDGiMxVRTluJu35wUceXSBffzmlHjSyqiL-BzQ6A_7qQo4eeGUutNbsGPr7Nrsob1F4S6pi6PxBZ7cHABydLLyBlQdYdvSFdyxDH5b8ZKMWC_3neacp_RUt3CCFKNdXn72hg6DU0s3y7SpYdCQ1ivXIj8oONcz6IuFUTHjtW27-MJTbglpVyIYn5QmRqAUlgalEUzxNu6"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-lg max-w-[1400px] mx-auto w-full">
+<!-- Page Title Area -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<div class="flex items-center gap-sm text-on-surface-variant mb-xs">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Back to Service Requests</span>
+</div>
+<h1 class="font-display text-display text-primary">Approve SAP Change Request</h1>
+<div class="flex flex-wrap items-center gap-sm mt-sm">
+<span class="px-sm py-1 bg-surface-container text-on-surface-variant rounded-lg font-code text-code border border-outline-variant">SCR-2026-06-002</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-md text-body-md">Component: <span class="font-semibold">Weighbridge</span></span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-md text-body-md">Type: <span class="font-semibold">Integration</span></span>
+</div>
+</div>
+<!-- Fast Actions -->
+<div class="flex gap-sm">
+<button class="px-lg py-md border border-outline-variant rounded-lg font-label-bold text-label-bold hover:bg-surface-container transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">print</span> Print
+                        </button>
+<button class="px-lg py-md border border-outline-variant rounded-lg font-label-bold text-label-bold hover:bg-surface-container transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">history</span> History
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Top Summary Cards -->
+<div class="col-span-12 md:col-span-4 bg-white border border-outline-variant p-md rounded-xl shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined text-[28px]">pending_actions</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-label-md font-medium uppercase tracking-tight">Current Status</p>
+<span class="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Pending Approval</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-white border border-outline-variant p-md rounded-xl shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 bg-rose-50 rounded-full flex items-center justify-center text-rose-600">
+<span class="material-symbols-outlined text-[28px]">priority_high</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-label-md font-medium uppercase tracking-tight">Priority Level</p>
+<span class="inline-flex items-center rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-800 uppercase">Critical / High</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-white border border-outline-variant p-md rounded-xl shadow-sm flex items-center gap-md">
+<div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-[28px]">corporate_fare</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-label-md font-medium uppercase tracking-tight">Origin Department</p>
+<span class="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800">Production</span>
+</div>
+</div>
+<!-- Main Left Column -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<!-- Description Card -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">description</span> Request Summary
+                                </h3>
+</div>
+<div class="p-lg space-y-md">
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-xs">Description</h4>
+<p class="text-body-lg font-medium text-on-surface">Integrate weighbridge system with SAP</p>
+<p class="mt-sm text-on-surface-variant leading-relaxed">
+                                        This change request involves establishing a real-time data bridge between the digital weighbridge hardware located at Site A and the SAP S/4HANA production module. The objective is to automate the recording of raw material weights during inbound logistics to minimize manual entry errors.
+                                    </p>
+</div>
+<div class="grid grid-cols-2 gap-lg pt-md border-t border-outline-variant">
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-xs">Impact Analysis</h4>
+<p class="text-on-surface flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span> Medium impact, critical for production
+                                        </p>
+</div>
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-xs">Requested By</h4>
+<p class="text-on-surface">Suresh Kumar (Site Operations)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Details Card -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">terminal</span> Technical Specification
+                                </h3>
+<span class="text-code font-code bg-surface-container px-sm py-1 rounded">JSON / REST API</span>
+</div>
+<div class="p-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div class="space-y-md">
+<div>
+<label class="font-label-bold text-label-bold text-on-surface-variant uppercase block mb-xs">API Endpoint</label>
+<div class="font-code text-code bg-surface-container-low p-sm rounded border border-outline-variant break-all">
+                                                https://sap-api.ioi-corp.com/v1/weighbridge/sync
+                                            </div>
+</div>
+<div>
+<label class="font-label-bold text-label-bold text-on-surface-variant uppercase block mb-xs">Sync Frequency</label>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant">timer</span>
+<span class="font-body-md">Real-time (Trigger based on weight stabilization)</span>
+</div>
+</div>
+</div>
+<div class="space-y-md">
+<label class="font-label-bold text-label-bold text-on-surface-variant uppercase block mb-xs">Data Mapping Scope</label>
+<ul class="space-y-xs">
+<li class="flex items-start gap-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Vehicle Plate Number → SAP_VEHICLE_ID</span>
+</li>
+<li class="flex items-start gap-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Net Weight (KG) → SAP_QTY_ACTUAL</span>
+</li>
+<li class="flex items-start gap-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span>Material Type Code → SAP_MATNR</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-lg p-md bg-surface-container-lowest border border-outline-variant rounded-lg">
+<div class="flex items-center gap-sm text-on-primary-container mb-sm font-semibold">
+<span class="material-symbols-outlined">shield</span> Security &amp; Compliance
+                                    </div>
+<p class="text-body-sm text-on-surface-variant">
+                                        Encryption: AES-256 at rest and TLS 1.3 in transit. Authentication via OAuth2.0 Client Credentials flow. IP whitelisting enforced for weighbridge hardware gateway.
+                                    </p>
+</div>
+</div>
+</section>
+<!-- Approval Comments Area -->
+<section class="bg-white border-2 border-primary/20 rounded-xl shadow-md overflow-hidden ring-4 ring-primary/5">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md flex items-center gap-sm text-primary">
+<span class="material-symbols-outlined">rate_review</span> Final Review &amp; Approval
+                                </h3>
+</div>
+<div class="p-lg">
+<label class="font-label-bold text-label-bold text-on-surface-variant uppercase block mb-sm" for="comments">Approval Comments *</label>
+<textarea class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 text-body-md p-md transition-all" id="comments" placeholder="Enter justification for approval or reasons for rejection..." rows="5"></textarea>
+<div class="mt-lg flex flex-wrap items-center justify-between gap-md">
+<div class="flex items-center gap-sm">
+<input class="rounded border-outline-variant text-primary focus:ring-primary h-5 w-5" id="esign" type="checkbox"/>
+<label class="text-body-sm text-on-surface-variant" for="esign">Confirm digital signature &amp; policy compliance</label>
+</div>
+<div class="flex gap-md w-full md:w-auto">
+<button class="flex-1 md:flex-none px-xl py-md bg-white border border-outline-variant rounded-lg font-label-bold text-label-bold hover:bg-surface-container transition-all">
+                                            Cancel
+                                        </button>
+<button class="flex-1 md:flex-none px-xl py-md bg-error text-white rounded-lg font-label-bold text-label-bold hover:brightness-110 shadow-sm transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">close</span> Reject
+                                        </button>
+<button class="flex-1 md:flex-none px-xl py-md bg-primary-container text-white rounded-lg font-label-bold text-label-bold hover:brightness-110 shadow-md shadow-primary/20 transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">check</span> Approve Request
+                                        </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (Sidebar Content) -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- Timeline Section -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md">Change Timeline</h3>
+</div>
+<div class="p-lg">
+<div class="relative pl-sm">
+<div class="absolute left-[13px] top-2 bottom-2 w-0.5 bg-outline-variant"></div>
+<div class="relative pl-xl mb-lg">
+<div class="absolute left-0 top-1 w-7 h-7 bg-primary rounded-full flex items-center justify-center border-4 border-white shadow-sm">
+<span class="material-symbols-outlined text-white text-xs">done</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold">Request Created</p>
+<p class="text-body-sm text-on-surface-variant">Jun 12, 2026 - 09:15 AM</p>
+<p class="text-[11px] text-on-surface-variant mt-xs">By: Suresh Kumar</p>
+</div>
+</div>
+<div class="relative pl-xl mb-lg">
+<div class="absolute left-0 top-1 w-7 h-7 bg-primary rounded-full flex items-center justify-center border-4 border-white shadow-sm">
+<span class="material-symbols-outlined text-white text-xs">done</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold">Technical Validation</p>
+<p class="text-body-sm text-on-surface-variant">Jun 14, 2026 - 02:30 PM</p>
+<p class="text-[11px] text-on-surface-variant mt-xs">Automated check passed</p>
+</div>
+</div>
+<div class="relative pl-xl">
+<div class="absolute left-0 top-1 w-7 h-7 bg-secondary rounded-full flex items-center justify-center border-4 border-white shadow-sm animate-pulse">
+<span class="material-symbols-outlined text-white text-xs">edit_note</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-secondary">Final Approval</p>
+<p class="text-body-sm text-on-surface-variant">Pending your review</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Attachments & Documents -->
+<section class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Supporting Docs</h3>
+<span class="bg-surface-container-high text-on-surface text-[10px] px-sm py-0.5 rounded font-bold">2 FILES</span>
+</div>
+<div class="p-lg space-y-md">
+<div class="flex items-center gap-md p-sm hover:bg-surface-container rounded-lg border border-transparent hover:border-outline-variant cursor-pointer transition-all">
+<div class="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center text-rose-600">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-bold text-label-bold truncate">Architecture_Diagram_V2.pdf</p>
+<p class="text-[11px] text-on-surface-variant">1.4 MB • PDF</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">download</span>
+</div>
+<div class="flex items-center gap-md p-sm hover:bg-surface-container rounded-lg border border-transparent hover:border-outline-variant cursor-pointer transition-all">
+<div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-bold text-label-bold truncate">SAP_Integration_Mapping.xlsx</p>
+<p class="text-[11px] text-on-surface-variant">420 KB • EXCEL</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">download</span>
+</div>
+</div>
+</section>
+<!-- Related Systems -->
+<div class="p-lg bg-surface-container dark:bg-surface-container-high rounded-xl border border-outline-variant">
+<h4 class="font-label-bold text-label-bold text-on-surface mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">link</span> Linked Components
+                            </h4>
+<div class="space-y-sm">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">SAP S/4HANA Core</span>
+<span class="text-green-600 font-bold">ACTIVE</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">IoT Gateway Site A</span>
+<span class="text-green-600 font-bold">ONLINE</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Production Database</span>
+<span class="text-green-600 font-bold">STABLE</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Meta -->
+<footer class="mt-auto px-lg py-md border-t border-outline-variant bg-white/50 text-on-surface-variant text-body-sm flex justify-between items-center">
+<div class="flex gap-lg">
+<span>© 2026 IOI Corporation Berhad</span>
+<a class="hover:text-primary transition-colors" href="#">IT Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+<div class="font-code text-[11px] opacity-60">
+                    SVR-NODE-04 // SAP-PRD-01 // RENDER_TIME: 42ms
+                </div>
+</footer>
+</main>
+</div>
+<!-- Micro-interaction JS -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const approveBtn = document.querySelector('.bg-primary-container');
+            const rejectBtn = document.querySelector('.bg-error');
+            const textarea = document.querySelector('textarea');
+            const checkbox = document.querySelector('#esign');
+
+            approveBtn.addEventListener('click', () => {
+                if (!textarea.value.trim()) {
+                    textarea.classList.add('border-error', 'ring-2', 'ring-error/20');
+                    alert('Please provide comments before approving.');
+                    return;
+                }
+                if (!checkbox.checked) {
+                    alert('Please confirm the digital signature.');
+                    return;
+                }
+                approveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Processing...';
+                setTimeout(() => {
+                    alert('SAP Change Request SCR-2026-06-002 has been successfully approved.');
+                    approveBtn.innerHTML = '<span class="material-symbols-outlined">check</span> Approved';
+                    approveBtn.classList.replace('bg-primary-container', 'bg-green-600');
+                    approveBtn.disabled = true;
+                }, 1500);
+            });
+
+            textarea.addEventListener('focus', () => {
+                textarea.classList.remove('border-error', 'ring-2', 'ring-error/20');
+            });
+        });
+    </script>
+</body></html>

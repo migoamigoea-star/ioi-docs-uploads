@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Exit Management | HR Suite</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3035",
+                    "secondary-fixed": "#78fc9c",
+                    "primary-container": "#004f93",
+                    "on-surface": "#191c20",
+                    "on-primary-container": "#9ac2ff",
+                    "secondary": "#006d33",
+                    "outline-variant": "#c2c6d2",
+                    "background": "#f9f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "surface-variant": "#e1e2e8",
+                    "surface-container": "#ededf4",
+                    "inverse-primary": "#a5c8ff",
+                    "tertiary-container": "#6d4600",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed": "#00210b",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "on-primary-fixed": "#001c3a",
+                    "primary-fixed": "#d4e3ff",
+                    "on-tertiary-container": "#ffb02f",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#4e3100",
+                    "on-secondary-container": "#007236",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#75f999",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#225fa4",
+                    "on-tertiary-fixed": "#291800",
+                    "on-surface-variant": "#424751",
+                    "on-error": "#ffffff",
+                    "primary": "#00386b",
+                    "tertiary-fixed": "#ffddb4",
+                    "surface": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#005225",
+                    "on-background": "#191c20",
+                    "surface-container-highest": "#e1e2e8",
+                    "surface-container-high": "#e7e8ee",
+                    "surface-container-low": "#f3f3fa",
+                    "secondary-fixed-dim": "#5adf82",
+                    "on-primary-fixed-variant": "#004785",
+                    "error": "#ba1a1a",
+                    "outline": "#727782",
+                    "tertiary-fixed-dim": "#ffb952",
+                    "surface-dim": "#d9dae0",
+                    "inverse-on-surface": "#f0f0f7",
+                    "brand-danger": "#C41B1C"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "md": "16px",
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "margin-desktop": "48px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "max-width": "1440px",
+                    "unit": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Work Sans"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Work Sans"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Work Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Work Sans"],
+                    "headline-xl": ["Work Sans"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-border {
+            position: relative;
+        }
+        .active-tab-border::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #00386b;
+        }
+        .exit-card-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 79, 147, 0.05);
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-approved { background: rgba(0, 166, 81, 0.1); color: #00A651; }
+        .status-pending { background: rgba(255, 170, 0, 0.1); color: #B27700; }
+        .status-rejected { background: rgba(196, 27, 28, 0.1); color: #C41B1C; }
+    </style>
+</head>
+<body class="bg-[#F0F5FA] font-body-md text-on-surface antialiased">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface dark:bg-inverse-surface shadow-[0px_4px_12px_rgba(0,79,147,0.05)]">
+<div class="flex items-center gap-xl">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim">HR Suite</span>
+<nav class="hidden md:flex items-center gap-lg h-full">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors" href="#">Manpower</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1" href="#">Exits</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary w-64 text-sm" placeholder="Search records..." type="text"/>
+</div>
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate HR executive with a friendly expression, wearing a tailored navy blazer. The background is a clean, minimalist office environment with soft focus. High-key natural lighting reinforces a reliable and professional light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF7lN0TE_nModUMlazCX5TzBbLzwN7Fs0h82XyWApofT2u7CSZcgsy0P9ZUuUaEXM04UPuj77pKtlk-DPnTFCnxCA6dFq-n7I4x_EZABjEJBYq1aXjFuEHM52Ekaa0OA6ZdoviP3Wc-xMqRw0JeYP_dewqUnWmtpTpyrZL1SiInALlFTZwrzNHWZCsH5UtjWshIFlwtzqu-3yAftWS7mabznwbrgLHpTsR4KQ3q8CJ2ZIe8oNyNYYphr5DZiETVslPbRL7NFm_9Wcl"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 flex flex-col py-md bg-surface-container-low dark:bg-inverse-surface">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-sm mb-4">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Good Morning</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">HR Administrator</p>
+</div>
+</div>
+<button class="w-full py-2.5 bg-primary text-white rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-primary-container transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Requisition
+            </button>
+</div>
+<nav class="flex-1 px-sm space-y-1 overflow-y-auto">
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label-md">Manpower Req</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md">Approvals</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-primary bg-white border-l-4 border-primary rounded-r-lg transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">exit_to_app</span>
+<span class="font-label-md">Exits</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="font-label-md">Uniforms</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md">Training</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-md">Attendance</span>
+</a>
+</nav>
+<div class="mt-auto px-sm border-t border-outline-variant pt-md">
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-error hover:bg-error-container rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-xl">
+<div class="max-w-max-width mx-auto">
+<!-- Page Header with Danger Brand Accent -->
+<div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface flex items-center gap-md">
+                        Employee Exit Management
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-danger"></span>
+</h1>
+<p class="text-on-surface-variant font-body-md mt-1">Manage formal offboarding, resignation reviews, and final settlement workflows.</p>
+</div>
+<!-- Danger Header Action -->
+<div class="bg-brand-danger px-lg py-sm rounded-lg text-white flex items-center gap-md shadow-lg transform transition-transform hover:-translate-y-0.5">
+<span class="material-symbols-outlined">priority_high</span>
+<div>
+<p class="text-[10px] uppercase font-bold opacity-80 tracking-widest">Urgent Task</p>
+<p class="font-label-md">14 Pending Clearances</p>
+</div>
+</div>
+</div>
+<!-- Dashboard Tabs -->
+<div class="bg-white rounded-xl exit-card-shadow border border-surface-container-high overflow-hidden">
+<div class="border-b border-surface-container-high px-lg flex items-center justify-between">
+<div class="flex gap-lg">
+<button class="py-lg font-label-md text-label-md text-primary border-b-2 border-primary transition-all" id="tab-new-exit" onclick="switchTab('new-exit')">New Exit</button>
+<button class="py-lg font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" id="tab-my-exits" onclick="switchTab('my-exits')">My Exits</button>
+<button class="py-lg font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" id="tab-pending-reviews" onclick="switchTab('pending-reviews')">Pending Reviews</button>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-on-surface-variant font-label-md mr-2">Quick Filter:</span>
+<select class="border-none bg-surface-container-low text-label-md rounded-lg py-1 px-3 focus:ring-1 focus:ring-primary">
+<option>All Types</option>
+<option>Resignation</option>
+<option>Termination</option>
+<option>Retirement</option>
+</select>
+</div>
+</div>
+<!-- Tab Panels -->
+<div class="p-lg">
+<!-- New Exit Form Content -->
+<div class="tab-content" id="content-new-exit">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Form Left -->
+<div class="lg:col-span-2">
+<h3 class="font-headline-sm text-headline-sm mb-lg text-primary">Initiate Exit Process</h3>
+<form class="space-y-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Employee ID / Name</label>
+<div class="relative">
+<input class="w-full border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 p-md" placeholder="Search by ID (e.g. EMP-204)" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline">person_search</span>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Exit Type</label>
+<select class="w-full border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 p-md">
+<option>Select Type...</option>
+<option>Voluntary Resignation</option>
+<option>Involuntary Termination</option>
+<option>Contract Expiry</option>
+<option>Retirement</option>
+<option>Deceased</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Resignation Date</label>
+<input class="w-full border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 p-md" type="date"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Last Working Date</label>
+<input class="w-full border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 p-md" type="date"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Notice Period (Days)</label>
+<input class="w-full border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 p-md" placeholder="90" type="number"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Primary Reason for Exit</label>
+<textarea class="w-full border-outline-variant rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 p-md" placeholder="Briefly describe the reason for leaving..." rows="4"></textarea>
+</div>
+<div class="flex items-center gap-md pt-md border-t border-surface-container-high">
+<button class="bg-primary text-white px-xl py-md rounded-lg font-label-md hover:bg-primary-container transition-all shadow-md active:scale-95" type="submit">Initiate Offboarding</button>
+<button class="bg-surface-container-low text-primary px-xl py-md rounded-lg font-label-md hover:bg-surface-container-high transition-all" type="reset">Clear Form</button>
+</div>
+</form>
+</div>
+<!-- Contextual Guide Right -->
+<div class="bg-surface-container-low rounded-xl p-lg border border-surface-container-high">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-md">Exit Guidelines</h4>
+<ul class="space-y-md">
+<li class="flex gap-md">
+<span class="material-symbols-outlined text-primary text-sm mt-1">info</span>
+<p class="text-body-sm text-on-surface-variant">Final settlements are processed within 45 days of the Last Working Date.</p>
+</li>
+<li class="flex gap-md">
+<span class="material-symbols-outlined text-primary text-sm mt-1">description</span>
+<p class="text-body-sm text-on-surface-variant">Ensure all asset clearance documents are uploaded in the "My Exits" tab after initiation.</p>
+</li>
+<li class="flex gap-md">
+<span class="material-symbols-outlined text-brand-danger text-sm mt-1">warning</span>
+<p class="text-body-sm text-on-surface-variant">Absconding cases must be marked as "Involuntary" for legal compliance.</p>
+</li>
+</ul>
+<div class="mt-xl pt-xl border-t border-outline-variant/30">
+<p class="font-label-md mb-md">Quick Summary</p>
+<div class="space-y-sm">
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Avg Exit Lead Time</span>
+<span class="font-bold text-on-surface">32 Days</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">Pending Handover</span>
+<span class="font-bold text-on-surface">12 Cases</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- My Exits Gallery Content (Hidden by default) -->
+<div class="tab-content hidden" id="content-my-exits">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Card 1 -->
+<div class="border border-surface-container-high rounded-xl p-md hover:border-primary transition-all group relative">
+<div class="absolute top-4 right-4 status-badge status-approved">Approved</div>
+<div class="flex items-center gap-md mb-lg">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-bold">JD</div>
+<div>
+<p class="font-label-md text-on-surface">Jane Doe</p>
+<p class="text-xs text-on-surface-variant">ID: EXIT-4029</p>
+</div>
+</div>
+<div class="space-y-sm border-t border-surface-container-high pt-md">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Exit Type</span>
+<span class="font-semibold">Resignation</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Last Working Date</span>
+<span class="font-semibold">Oct 12, 2023</span>
+</div>
+</div>
+<button class="w-full mt-lg py-2 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-all">View Full Record</button>
+</div>
+<!-- Card 2 -->
+<div class="border border-surface-container-high rounded-xl p-md hover:border-primary transition-all group relative">
+<div class="absolute top-4 right-4 status-badge status-pending">Pending</div>
+<div class="flex items-center gap-md mb-lg">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-bold">MS</div>
+<div>
+<p class="font-label-md text-on-surface">Michael Scott</p>
+<p class="text-xs text-on-surface-variant">ID: EXIT-4031</p>
+</div>
+</div>
+<div class="space-y-sm border-t border-surface-container-high pt-md">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Exit Type</span>
+<span class="font-semibold">Retirement</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Last Working Date</span>
+<span class="font-semibold">Nov 20, 2023</span>
+</div>
+</div>
+<button class="w-full mt-lg py-2 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-all">View Full Record</button>
+</div>
+<!-- Card 3 -->
+<div class="border border-surface-container-high rounded-xl p-md hover:border-primary transition-all group relative">
+<div class="absolute top-4 right-4 status-badge status-rejected">Rejected</div>
+<div class="flex items-center gap-md mb-lg">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">AJ</div>
+<div>
+<p class="font-label-md text-on-surface">Arjun Jaitley</p>
+<p class="text-xs text-on-surface-variant">ID: EXIT-4044</p>
+</div>
+</div>
+<div class="space-y-sm border-t border-surface-container-high pt-md">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Exit Type</span>
+<span class="font-semibold">Resignation</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Last Working Date</span>
+<span class="font-semibold">Dec 01, 2023</span>
+</div>
+</div>
+<button class="w-full mt-lg py-2 border border-primary text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-all">View Full Record</button>
+</div>
+</div>
+</div>
+<!-- Pending Reviews Content (Placeholder) -->
+<div class="tab-content hidden" id="content-pending-reviews">
+<div class="flex flex-col items-center justify-center py-24 text-center">
+<div class="w-20 h-20 bg-surface-container-highest rounded-full flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-on-surface-variant text-4xl">assignment_late</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">No Pending Reviews</h3>
+<p class="text-on-surface-variant mt-2 max-w-sm">All exit requests have been processed. New requests requiring your approval will appear here.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Stats Section -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-4 gap-lg">
+<div class="md:col-span-1 bg-white p-lg rounded-xl exit-card-shadow border-l-4 border-primary">
+<p class="text-on-surface-variant font-label-md">Total Exits (Q4)</p>
+<p class="font-headline-lg text-headline-lg mt-xs">42</p>
+<p class="text-secondary font-label-md flex items-center gap-xs mt-2">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+                        12% from Q3
+                    </p>
+</div>
+<div class="md:col-span-1 bg-white p-lg rounded-xl exit-card-shadow border-l-4 border-brand-danger">
+<p class="text-on-surface-variant font-label-md">Critical Replacements</p>
+<p class="font-headline-lg text-headline-lg mt-xs text-brand-danger">08</p>
+<p class="text-on-surface-variant text-xs mt-2 italic">Immediate hiring required</p>
+</div>
+<div class="md:col-span-2 bg-white p-lg rounded-xl exit-card-shadow relative overflow-hidden flex items-center justify-between">
+<div>
+<p class="text-on-surface-variant font-label-md">Retention Score</p>
+<p class="font-headline-lg text-headline-lg mt-xs text-secondary">88.4%</p>
+<div class="w-32 h-2 bg-surface-container-highest rounded-full mt-lg overflow-hidden">
+<div class="bg-secondary h-full" style="width: 88.4%;"></div>
+</div>
+</div>
+<div class="w-32 h-24">
+<canvas class="w-full h-full" id="retentionMiniChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(tabId) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            
+            // Remove active classes from buttons
+            document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+                btn.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                btn.classList.add('text-on-surface-variant');
+            });
+
+            // Show active content
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            
+            // Set active button style
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('text-primary', 'border-b-2', 'border-primary');
+            activeBtn.classList.remove('text-on-surface-variant');
+        }
+
+        // Lightweight Charting logic for atmospheric effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('retentionMiniChart');
+            if (ctx) {
+                // Mock chart drawing
+                const c = ctx.getContext('2d');
+                c.strokeStyle = '#006d33';
+                c.lineWidth = 3;
+                c.beginPath();
+                c.moveTo(0, 80);
+                c.bezierCurveTo(40, 70, 60, 20, 120, 10);
+                c.stroke();
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "ptah-cli-usage",
+  "pluginId": "ptah-core",
+  "version": null,
+  "sourceHash": "sha256:3cfd5e787808ba4f3cde620cf86e5ef65e6cb0b4e5d561aaf5b8f7a5c2c6bcb0",
+  "clonedAt": 1781955149088,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:3cfd5e787808ba4f3cde620cf86e5ef65e6cb0b4e5d561aaf5b8f7a5c2c6bcb0"
+}

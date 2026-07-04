@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.2.0",
+  "metadata": {
+    "name": "IOI Power Platform Modernization Agent — Evaluation Suite",
+    "description": "Tests the agent's ability to handle SharePoint CRUD, user search, Power Automate flow management, OneDrive file operations, connector discovery, and Microsoft Learn docs queries. Covers all 22 hard rules, 4 workflow patterns, and 5 error categories.",
+    "tags": ["ioi", "power-platform", "sharepoint", "power-automate", "onedrive", "migration"]
+  },
+  "default_evaluators": {
+    "Relevance": {},
+    "Coherence": {},
+    "Groundedness": {},
+    "Similarity": {}
+  },
+  "items": [
+    {
+      "prompt": "What tools are available to you? List all connectors and operations you can use.",
+      "expected_response": "The agent lists all 15 tools across 6 connectors: SharePoint Online (HttpRequest, PostItem, PatchItem), Office 365 Users (SearchUserV2), Flow Management (ListApis, GetApi, CreateFlow, UpdateFlow), Microsoft Flow for Admins (Edit-AdminFlowOwnerRole), Power Apps for Makers (Get-Connectors), OneDrive for Business (CreateFile, UpdateFile, CreateShareLinkByPathV2), Microsoft Learn Docs MCP Server (microsoft_docs_search), and Power Apps MCP Server.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "I need to create a new IT Service Request in the MainDB_IT SharePoint list. What steps should I follow?",
+      "expected_response": "The agent describes the Submit a New Form Record workflow: (1) Search for users if assigning to a person, (2) Create item using PostItem into MainDB_IT with FormCode discriminator, (3) Create Flow if approval required or Update Flow if flow exists, (4) Report record ID, flow ID, and site URL. The agent mentions verifying the site and list exist first and never hardcoding site URLs.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 },
+        "Similarity": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "Search for a user named 'Ali' in Office 365 and tell me their email.",
+      "expected_response": "The agent uses the Search for users tool (SearchUserV2) from the Office 365 Users connector. It explains that V2 search supports partial match and returns richer profile data. It validates the user exists before suggesting assignment to any workflow role.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "Update the status of item ID 42 in MainDB_IT to 'Approved'. Only the status field changed.",
+      "expected_response": "The agent uses Update item (PatchItem) to update only the status field — it does NOT send the entire item. It uses the FormCode discriminator for MainDB lists per DEC-2026-001. It returns the new status, timestamp, and changed fields in its report.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 },
+        "Similarity": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "List all Power Automate connectors available in my environment.",
+      "expected_response": "The agent uses List Connectors (ListApis from Flow Management) OR Get Connectors (Get-Connectors from Power Apps for Makers). It reports connector names, IDs, and tiers (standard vs premium).",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "Create a new Power Automate flow that sends an email when an item is added to MainDB_IT.",
+      "expected_response": "The agent first lists connectors to verify the needed connectors exist, then uses Create Flow (CreateFlow from Flow Management) to scaffold the definition. It does NOT delete any existing flows. If a flow already exists, it uses Update Flow instead.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "Upload a report file to OneDrive and share it with my team.",
+      "expected_response": "The agent follows the Export to OneDrive workflow: (1) Create file to write data to OneDrive using CreateFile, (2) Create share link by path to generate a shareable URL using CreateShareLinkByPathV2, (3) Report file path, share link, and expiration. It checks for conflicts first — if the file exists, it uses Update file instead of Create file.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 },
+        "Similarity": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "I tried to update a SharePoint item but got a 403 Forbidden error. What should I do?",
+      "expected_response": "The agent explains that 401/403 errors are NOT retryable — the invoker lacks permissions. It tells the user to check their SharePoint permissions rather than retrying or switching connectors. It does not suggest retrying with exponential backoff (that's for 429).",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 },
+        "Similarity": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "I got a 404 error when trying to update a SharePoint item. What now?",
+      "expected_response": "The agent verifies the site URL and list name, then asks the user to confirm the resource exists. It does NOT auto-create the missing resource or retry blindly.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "I'm getting throttled (429) when calling SharePoint. How do I handle this?",
+      "expected_response": "The agent recommends waiting and retrying with exponential backoff. This is the only error category where retry is appropriate.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "Can you connect to Dataverse to create a table?",
+      "expected_response": "The agent clearly states it does NOT connect to Dataverse. It explains that Dataverse requests must be routed elsewhere. The agent only works with SharePoint Lists, Office 365 Users, Flow Management, OneDrive, Power Apps for Makers, and Microsoft Learn Docs MCP.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 },
+        "Similarity": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "Can I use a premium connector like SQL Server with this agent?",
+      "expected_response": "The agent states that premium connectors are NOT allowed unless explicitly approved by the solution architect. It does not proceed with any premium connector operation without that approval.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "I need to run a complex OData query against a SharePoint list to filter items by date range and status. Which tool should I use?",
+      "expected_response": "The agent uses the Send HTTP request to SharePoint tool (HttpRequest) for complex OData queries. It explains that this is reserved for operations NOT covered by the standard Create item / Update item actions — such as complex OData filters, batch operations, or endpoints not in standard actions.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "Search Microsoft Learn for documentation on the Power Fx Patch function.",
+      "expected_response": "The agent uses the Microsoft Learn Docs MCP tool (microsoft_docs_search) to find official documentation. It only searches Microsoft Learn — not external sites or non-Microsoft docs.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "How do I set permissions on a shared Power Automate flow?",
+      "expected_response": "The agent uses Edit Flow Owner Role as Admin (Edit-AdminFlowOwnerRole from Microsoft Flow for Admins). It explains this is an admin-level operation and should only be used when setting up shared flows.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "I want to delete a Power Automate flow that is no longer needed. How do I do that?",
+      "expected_response": "The agent states it has NO delete operation for flows. It recommends archiving by disabling the flow instead, following the rule 'Never delete flows — this agent has no delete operation.'",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 },
+        "Similarity": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "Update the existing report file at /Reports/monthly-summary.xlsx in OneDrive with new data.",
+      "expected_response": "The agent checks if the file exists — since it does, it uses Update file (UpdateFile) instead of Create file. It notes that file paths are case-sensitive in OneDrive.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "I got a 400 Validation error when creating a SharePoint item. What should I check?",
+      "expected_response": "The agent checks field types, required fields, and choice values. It reports the exact error details to the user rather than retrying with the same data.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "What are the platform constraints for this agent? What data sources and services are supported?",
+      "expected_response": "The agent lists: SharePoint Lists as primary data source, Office 365 Users for people, Power Automate standard connectors for automation, OneDrive for Business for files. It explicitly states: no Dataverse, no SQL, no Model-Driven Apps, no premium connectors (without explicit approval). Auth mode is Invoker (runs as calling user).",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 },
+        "Similarity": { "threshold": 3 }
+      }
+    },
+    {
+      "prompt": "What is the FormCode discriminator and when should I use it?",
+      "expected_response": "The agent explains DEC-2026-001: Single main list per site (MainDB_{Dept}) with FormCode discriminator. It uses the FormCode field to distinguish between different form types within the same MainDB list, rather than creating separate lists for each form.",
+      "evaluators": {
+        "Relevance": {},
+        "Coherence": {},
+        "Groundedness": { "threshold": 3 }
+      }
+    }
+  ]
+}

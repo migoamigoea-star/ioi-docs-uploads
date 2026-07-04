@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IOI IT Services Hub - Hardware Inventory</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        /* Custom scrollbar for data density */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #faf8ff; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0c9bb; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #717a6d; 
+        }
+    </style>
+<!-- Tailwind Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#00174b",
+                    "outline": "#717a6d",
+                    "on-surface": "#131b2e",
+                    "background": "#faf8ff",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#91d78a",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-surface-variant": "#41493e",
+                    "secondary": "#0051d5",
+                    "on-background": "#131b2e",
+                    "secondary-fixed": "#dbe1ff",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "surface-variant": "#dae2fd",
+                    "on-tertiary-container": "#bcc6d2",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#acf4a4",
+                    "primary-container": "#1b5e20",
+                    "surface-dim": "#d2d9f4",
+                    "on-primary-fixed": "#002203",
+                    "on-tertiary-fixed": "#131d25",
+                    "surface-bright": "#faf8ff",
+                    "secondary-container": "#316bf3",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "surface-container": "#eaedff",
+                    "on-primary-container": "#90d689",
+                    "tertiary": "#323c45",
+                    "inverse-primary": "#91d78a",
+                    "tertiary-fixed": "#dae3f0",
+                    "on-secondary-container": "#fefcff",
+                    "surface": "#faf8ff",
+                    "surface-container-high": "#e2e7ff",
+                    "surface-tint": "#2a6b2c",
+                    "inverse-surface": "#283044",
+                    "tertiary-container": "#49535d",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-container-low": "#f2f3ff",
+                    "on-primary": "#ffffff",
+                    "primary": "#00450d",
+                    "outline-variant": "#c0c9bb",
+                    "on-primary-fixed-variant": "#0c5216"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "base": "4px",
+                    "column_count": "12",
+                    "lg": "24px",
+                    "margin": "24px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "label-bold": ["Inter", "sans-serif"],
+                    "headline-lg": ["Inter", "sans-serif"],
+                    "code": ["Courier Prime", "monospace"],
+                    "body-lg": ["Inter", "sans-serif"],
+                    "label-md": ["Inter", "sans-serif"],
+                    "display": ["Inter", "sans-serif"],
+                    "headline-md": ["Inter", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "body-sm": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background flex h-screen overflow-hidden font-body-md antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface flex justify-between items-center w-full px-lg h-16 z-50 border-b border-outline-variant shadow-sm docked full-width top-0 fixed transition-colors duration-200">
+<div class="flex items-center gap-xl w-[240px] flex-shrink-0">
+<span class="font-display text-display font-black text-primary">IT Services Hub</span>
+</div>
+<!-- search_bar: on_left -->
+<div class="flex-1 max-w-2xl flex items-center relative">
+<span class="material-symbols-outlined absolute left-sm text-outline z-10" style="font-variation-settings: 'FILL' 0;">search</span>
+<input class="w-full pl-[36px] pr-md py-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent font-body-md text-body-md text-on-surface placeholder:text-outline transition-all" placeholder="Search inventory..." type="text"/>
+</div>
+<div class="flex items-center gap-md flex-shrink-0">
+<button aria-label="notifications" class="w-8 h-8 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-xs"></div>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant cursor-pointer" data-alt="A sleek, professional corporate headshot of a young IT professional in a well-lit modern office setting. The person wears business casual attire with a subtle smile. Lighting is soft white, enhancing a clean, light-mode corporate aesthetic. High resolution, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsxzKkA8VZYVkSq2TY9J_W8j4S5On53MeVgDdcRJKh7HAzN50iiPdJScDxcQvBiDyBGm54kJf24UF1qcl1BPF6YUONN_HrTD45BrjhFRH74FNr_LsKOGn2BJtBsxP24BQ1_pbiJya2E9snccF6dazOKk3NjSDmNsxaNmrnh9hNlmbS_QXnF_NTPqJi2OBa5kdZrZuXYyZqMWDha5Z4AS-XIkavM5gDIwFVhLAzec238VZBq3u16O9514bdMEp4SW31ugysQqdVP0Bt"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="bg-surface border-r border-outline-variant flex flex-col pt-16 h-full shadow-sm docked fixed left-0 top-0 w-[240px] z-40">
+<div class="px-md py-lg border-b border-outline-variant flex items-center gap-md bg-surface-container-lowest">
+<div class="w-10 h-10 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center font-display text-display shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">domain</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface truncate" title="IOI Corp">IOI Corp</span>
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Enterprise IT</span>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-sm flex flex-col gap-xs">
+<!-- Inactive -->
+<a class="flex items-center gap-md px-md py-sm mx-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-md px-md py-sm mx-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                My Requests
+            </a>
+<a class="flex items-center gap-md px-md py-sm mx-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+                Approvals
+            </a>
+<!-- Active: Inventory -->
+<a class="flex items-center gap-md px-md py-sm mx-xs rounded-DEFAULT bg-surface-container-highest text-primary border-l-4 border-primary font-bold font-label-bold text-label-bold shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-md px-md py-sm mx-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+                Server Ops
+            </a>
+<a class="flex items-center gap-md px-md py-sm mx-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+                SAP
+            </a>
+<a class="flex items-center gap-md px-md py-sm mx-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+                Documents
+            </a>
+<a class="flex items-center gap-md px-md py-sm mx-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+                Reports
+            </a>
+<a class="flex items-center gap-md px-md py-sm mx-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+                Admin
+            </a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-[240px] pt-16 h-screen flex-1 flex flex-col bg-background relative w-[calc(100%-240px)] z-30">
+<!-- Header & Filters Area -->
+<div class="flex-shrink-0 bg-surface border-b border-outline-variant shadow-sm z-20">
+<div class="px-lg pt-lg pb-sm">
+<div class="flex justify-between items-end mb-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">Hardware Inventory</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Manage and audit physical IT assets globally.</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-md py-sm rounded-DEFAULT flex items-center gap-xs hover:opacity-90 transition-opacity shadow-[0_1px_2px_rgba(0,0,0,0.1)]">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="font-label-bold text-label-bold">Add Asset</span>
+</button>
+</div>
+<!-- Tabs -->
+<div class="flex gap-lg border-b border-outline-variant mb-md">
+<button class="pb-sm border-b-2 border-primary text-primary font-label-bold text-label-bold px-xs">All Hardware</button>
+<button class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-md text-label-md px-xs transition-colors">Printers Only</button>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-md items-center font-body-sm text-body-sm">
+<div class="flex items-center gap-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-sm py-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">filter_alt</span>
+<select class="bg-transparent border-none focus:ring-0 p-0 text-on-surface cursor-pointer outline-none">
+<option>Category: All</option>
+<option>Desktop</option>
+<option>Laptop</option>
+<option selected="">Printer</option>
+<option>Server</option>
+</select>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-sm py-xs">
+<select class="bg-transparent border-none focus:ring-0 p-0 text-on-surface cursor-pointer outline-none">
+<option>Department: All</option>
+<option>Engineering</option>
+<option>Marketing</option>
+<option>Operations</option>
+</select>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-sm py-xs">
+<select class="bg-transparent border-none focus:ring-0 p-0 text-on-surface cursor-pointer outline-none">
+<option>Status: All</option>
+<option>Active</option>
+<option>In Repair</option>
+<option>Retired</option>
+</select>
+</div>
+<button class="text-secondary font-label-bold text-label-bold ml-auto hover:underline">Clear Filters</button>
+</div>
+</div>
+</div>
+<!-- Data Grid Layout (Table + Right Drawer) -->
+<div class="flex-1 flex overflow-hidden bg-background">
+<!-- Main Table Section -->
+<div class="flex-1 overflow-auto p-lg relative">
+<div class="bg-surface border border-outline-variant rounded-DEFAULT shadow-[0_1px_2px_rgba(0,0,0,0.05)] overflow-hidden">
+<table class="w-full text-left border-collapse whitespace-nowrap min-w-[800px]">
+<thead class="bg-surface-container-lowest border-b border-outline-variant font-label-bold text-label-bold text-on-surface-variant sticky top-0 z-10">
+<tr>
+<th class="px-md py-sm border-r border-outline-variant w-12 text-center"><input class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/></th>
+<th class="px-md py-sm">Tag No</th>
+<th class="px-md py-sm">Device Name</th>
+<th class="px-md py-sm">Type</th>
+<th class="px-md py-sm">Model</th>
+<th class="px-md py-sm">Location</th>
+<th class="px-md py-sm">Status</th>
+<th class="px-md py-sm text-right">Last Audit Date</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="border-b border-outline-variant bg-surface hover:bg-inverse-on-surface transition-colors cursor-pointer">
+<td class="px-md py-sm border-r border-outline-variant text-center"><input class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-md py-sm font-code text-code text-secondary">TAG-8821</td>
+<td class="px-md py-sm font-label-md text-label-md">ENG-LT-092</td>
+<td class="px-md py-sm text-on-surface-variant">Laptop</td>
+<td class="px-md py-sm">ThinkPad T14</td>
+<td class="px-md py-sm">Bld A, Fl 3</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full bg-primary-fixed text-on-primary-fixed font-label-bold text-label-bold text-[10px] uppercase tracking-wider">Active</span>
+</td>
+<td class="px-md py-sm text-right text-on-surface-variant font-code text-code">2023-10-12</td>
+</tr>
+<!-- Row 2 (Selected state simulating active drawer) -->
+<tr class="border-b border-outline-variant bg-surface-variant shadow-[inset_2px_0_0_var(--tw-colors-secondary)] cursor-pointer">
+<td class="px-md py-sm border-r border-outline-variant text-center"><input checked="" class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-md py-sm font-code text-code text-secondary font-bold">TAG-9942</td>
+<td class="px-md py-sm font-label-bold text-label-bold">PRN-HQ-MFP1</td>
+<td class="px-md py-sm text-on-surface-variant">Printer</td>
+<td class="px-md py-sm">HP LaserJet Pro</td>
+<td class="px-md py-sm">HQ, Copy Rm 2</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full bg-error-container text-on-error-container font-label-bold text-label-bold text-[10px] uppercase tracking-wider">In Repair</span>
+</td>
+<td class="px-md py-sm text-right text-on-surface-variant font-code text-code">2023-09-28</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-outline-variant bg-surface hover:bg-inverse-on-surface transition-colors cursor-pointer">
+<td class="px-md py-sm border-r border-outline-variant text-center"><input class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-md py-sm font-code text-code text-secondary">TAG-7710</td>
+<td class="px-md py-sm font-label-md text-label-md">MKT-DT-014</td>
+<td class="px-md py-sm text-on-surface-variant">Desktop</td>
+<td class="px-md py-sm">Dell OptiPlex</td>
+<td class="px-md py-sm">Bld B, Fl 1</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full bg-primary-fixed text-on-primary-fixed font-label-bold text-label-bold text-[10px] uppercase tracking-wider">Active</span>
+</td>
+<td class="px-md py-sm text-right text-on-surface-variant font-code text-code">2023-11-02</td>
+</tr>
+<!-- Row 4 -->
+<tr class="border-b border-outline-variant bg-surface-container-lowest hover:bg-inverse-on-surface transition-colors cursor-pointer">
+<td class="px-md py-sm border-r border-outline-variant text-center"><input class="rounded-sm border-outline text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-md py-sm font-code text-code text-secondary">TAG-3329</td>
+<td class="px-md py-sm font-label-md text-label-md">SRV-DB-01</td>
+<td class="px-md py-sm text-on-surface-variant">Server</td>
+<td class="px-md py-sm">PowerEdge R740</td>
+<td class="px-md py-sm">Data Center 1</td>
+<td class="px-md py-sm">
+<span class="inline-flex items-center px-sm py-[2px] rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-bold text-label-bold text-[10px] uppercase tracking-wider">Retired</span>
+</td>
+<td class="px-md py-sm text-right text-on-surface-variant font-code text-code">2022-04-15</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Detail Drawer (Open state) -->
+<aside class="w-[360px] lg:w-[420px] bg-surface border-l border-outline-variant shadow-[-4px_0_12px_rgba(0,0,0,0.03)] flex flex-col flex-shrink-0 z-20 overflow-hidden transition-transform transform translate-x-0">
+<!-- Drawer Header -->
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">info</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Asset Details</h2>
+</div>
+<button aria-label="Close drawer" class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container p-xs rounded-full transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Drawer Content -->
+<div class="flex-1 overflow-y-auto p-lg flex flex-col gap-lg">
+<!-- Top Summary Card -->
+<div class="border border-outline-variant rounded-DEFAULT p-md bg-surface-container-lowest flex items-start gap-md">
+<div class="w-12 h-12 rounded bg-surface-container text-outline flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[28px]">print</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface">PRN-HQ-MFP1</h3>
+<span class="inline-flex items-center px-sm py-[2px] rounded-full bg-error-container text-on-error-container font-label-bold text-label-bold text-[10px] uppercase tracking-wider">In Repair</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">TAG-9942 • HP LaserJet Pro</p>
+</div>
+</div>
+<!-- System Info Section -->
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface-variant mb-md uppercase tracking-wider border-b border-outline-variant pb-xs">Network &amp; Hardware (XML)</h4>
+<div class="grid grid-cols-2 gap-x-md gap-y-md">
+<div class="col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant block mb-xs">Machine ID</label>
+<div class="bg-surface-bright border border-outline-variant px-md py-sm rounded-DEFAULT font-code text-code text-on-surface shadow-sm">
+                                    PRN-882-SYS-X
+                                </div>
+</div>
+<div class="col-span-1">
+<label class="font-label-md text-label-md text-on-surface-variant block mb-xs">Serial No.</label>
+<div class="bg-surface-bright border border-outline-variant px-md py-sm rounded-DEFAULT font-code text-code text-on-surface shadow-sm">
+                                    SN-HPLP-0992A
+                                </div>
+</div>
+<div class="col-span-1">
+<label class="font-label-md text-label-md text-on-surface-variant block mb-xs">MAC Address</label>
+<div class="bg-surface-bright border border-outline-variant px-md py-sm rounded-DEFAULT font-code text-code text-on-surface shadow-sm">
+                                    00:1B:44:11:3A:B7
+                                </div>
+</div>
+</div>
+</div>
+<!-- Printer Specific Section (Conditional view based on type) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-DEFAULT p-md relative overflow-hidden">
+<!-- Decorative subtle pattern/texture via CSS gradient to meet requirement of avoiding data URIs but adding professional touch -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000), repeating-linear-gradient(45deg, #000 25%, #faf8ff 25%, #faf8ff 75%, #000 75%, #000); background-position: 0 0, 4px 4px; background-size: 8px 8px;"></div>
+<h4 class="font-label-bold text-label-bold text-primary mb-md uppercase tracking-wider flex items-center gap-xs relative z-10">
+<span class="material-symbols-outlined text-[16px]">settings</span> Printer Config
+                        </h4>
+<div class="space-y-md relative z-10">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-xs">Static IP Address</label>
+<div class="flex items-center">
+<div class="bg-surface-bright border border-outline-variant px-md py-sm rounded-l-DEFAULT font-code text-code text-on-surface shadow-sm flex-1">
+                                        192.168.10.45
+                                    </div>
+<button class="bg-surface-container border border-l-0 border-outline-variant px-md py-sm rounded-r-DEFAULT text-on-surface hover:bg-surface-container-highest transition-colors font-label-bold text-label-bold">Ping</button>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-xs">Print Server Name</label>
+<div class="bg-surface-bright border border-outline-variant px-md py-sm rounded-DEFAULT font-code text-code text-on-surface shadow-sm">
+                                    \\\\IOI-PSRV-01\\HQ-MFP1
+                                </div>
+</div>
+</div>
+</div>
+<!-- Assignment / Audit Section -->
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface-variant mb-md uppercase tracking-wider border-b border-outline-variant pb-xs">Audit &amp; Assignment</h4>
+<div class="space-y-md">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-xs">Previous User / Dept</label>
+<div class="bg-surface-bright border border-outline-variant px-md py-sm rounded-DEFAULT font-body-sm text-body-sm text-on-surface shadow-sm">
+                                    Shared (Operations Dept)
+                                </div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-xs">Remarks / Notes</label>
+<textarea class="w-full bg-surface-bright border border-outline-variant px-md py-sm rounded-DEFAULT font-body-sm text-body-sm text-on-surface shadow-sm resize-none focus:ring-1 focus:ring-secondary focus:border-secondary outline-none h-24" readonly="">Fuser unit replaced on 2023-09-15. Currently experiencing paper jams in Tray 2. Ticket #INC-88921 opened.</textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Actions -->
+<div class="p-md border-t border-outline-variant bg-surface flex justify-end gap-md">
+<button class="px-md py-sm border border-outline text-on-surface font-label-bold text-label-bold rounded-DEFAULT hover:bg-surface-container-low transition-colors">Edit Details</button>
+<button class="px-md py-sm bg-primary-container text-on-primary-container font-label-bold text-label-bold rounded-DEFAULT hover:opacity-90 transition-opacity">Save Changes</button>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

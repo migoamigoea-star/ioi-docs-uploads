@@ -1,0 +1,12 @@
+{
+  "kind": "skill",
+  "slug": "nestjs-backend-patterns",
+  "pluginId": "ptah-nx-saas",
+  "version": null,
+  "sourceHash": "sha256:f4e1ef01b5abf11aa71bf67e6578c040af202c2644e0955a912ee70335c07656",
+  "clonedAt": 1781957698945,
+  "diverged": false,
+  "lastEnhancedAt": null,
+  "historyDir": ".history",
+  "currentContentHash": "sha256:f4e1ef01b5abf11aa71bf67e6578c040af202c2644e0955a912ee70335c07656"
+}

@@ -1,0 +1,442 @@
+{
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "metadata": {
+        "flowName": "IOI - IT Attachment File Operations (Download/View/Update)",
+        "flowDescription": "HTTP-triggered companion to IT Attachment Management. Provides download, view metadata, and update operations for files in the IT File Gallery. Called from Power Apps Canvas app or external systems.",
+        "flowOwner": "IT Department",
+        "category": "Attachment Management",
+        "connectors": ["sharepointonline", "office365"],
+        "pairWith": "it-attachment-management-flow.json"
+    },
+    "parameters": {
+        "$connections": {
+            "value": {
+                "sharepointonline": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "sharepointonline",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "office365": {
+                    "connectionId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "office365",
+                    "id": "/subscriptions/.../providers/Microsoft.PowerApps/apis/shared_office365"
+                }
+            }
+        }
+    },
+    "triggers": {
+        "HTTP_Request_Attachment_Operations": {
+            "type": "Request",
+            "kind": "Http",
+            "inputs": {
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "operation": {
+                            "type": "string",
+                            "description": "Operation type: download, view, update, delete, list",
+                            "enum": ["download", "view", "update", "delete", "list"]
+                        },
+                        "filePath": {
+                            "type": "string",
+                            "description": "Full path to file in IT File Gallery, e.g. /IT/ITSSR/42/document.pdf"
+                        },
+                        "itemId": {
+                            "type": "integer",
+                            "description": "MainDB_IT item ID to list all attachments for"
+                        },
+                        "formCode": {
+                            "type": "string",
+                            "description": "Form code for folder resolution"
+                        },
+                        "newFileName": {
+                            "type": "string",
+                            "description": "New file name for rename/update operations"
+                        },
+                        "fileContent": {
+                            "type": "string",
+                            "description": "Base64-encoded file content for update operations"
+                        }
+                    },
+                    "required": ["operation"]
+                }
+            }
+        }
+    },
+    "actions": {
+        "Initialize_Operation_Variables": {
+            "type": "InitializeVariable",
+            "inputs": {
+                "variables": [
+                    {
+                        "name": "SiteUrl",
+                        "type": "string",
+                        "value": "https://ioioi.sharepoint.com/sites/ioi-portal-it"
+                    },
+                    {
+                        "name": "GalleryLibrary",
+                        "type": "string",
+                        "value": "IT File Gallery"
+                    },
+                    {
+                        "name": "Operation",
+                        "type": "string",
+                        "value": "@triggerBody()?['operation']"
+                    },
+                    {
+                        "name": "FilePath",
+                        "type": "string",
+                        "value": "@coalesce(triggerBody()?['filePath'], '')"
+                    },
+                    {
+                        "name": "ItemId",
+                        "type": "integer",
+                        "value": "@int(coalesce(triggerBody()?['itemId'], 0))"
+                    },
+                    {
+                        "name": "FormCode",
+                        "type": "string",
+                        "value": "@coalesce(triggerBody()?['formCode'], '')"
+                    },
+                    {
+                        "name": "ResponseBody",
+                        "type": "object",
+                        "value": {}
+                    },
+                    {
+                        "name": "ResponseStatusCode",
+                        "type": "integer",
+                        "value": 200
+                    }
+                ]
+            },
+            "runAfter": {}
+        },
+        "Switch_On_Operation": {
+            "type": "Switch",
+            "expression": "@variables('Operation')",
+            "cases": {
+                "download": {
+                    "case": "download",
+                    "actions": {
+                        "Get_File_Content_For_Download": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "method": "get",
+                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/files/@{encodeURIComponent(concat(variables('GalleryLibrary'), variables('FilePath')))}/content"
+                            },
+                            "retryPolicy": {
+                                "type": "fixed",
+                                "count": 2,
+                                "interval": "PT10S"
+                            },
+                            "runAfter": {}
+                        },
+                        "Build_Download_Response": {
+                            "type": "Response",
+                            "kind": "Http",
+                            "inputs": {
+                                "statusCode": 200,
+                                "headers": {
+                                    "Content-Type": "@{coalesce(body('Get_File_Content_For_Download')?['$content-type'], 'application/octet-stream')}",
+                                    "Content-Disposition": "@{concat('attachment; filename=\"', last(split(variables('FilePath'), '/')), '\"')}",
+                                    "X-File-Path": "@variables('FilePath')",
+                                    "X-Operation": "download"
+                                },
+                                "body": "@body('Get_File_Content_For_Download')"
+                            },
+                            "runAfter": {
+                                "Get_File_Content_For_Download": [
+                                    "Succeeded"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "view": {
+                    "case": "view",
+                    "actions": {
+                        "Get_File_Metadata": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "method": "get",
+                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/files/@{encodeURIComponent(concat(variables('GalleryLibrary'), variables('FilePath')))}"
+                            },
+                            "retryPolicy": {
+                                "type": "fixed",
+                                "count": 2,
+                                "interval": "PT10S"
+                            },
+                            "runAfter": {}
+                        },
+                        "Build_View_Response": {
+                            "type": "Response",
+                            "kind": "Http",
+                            "inputs": {
+                                "statusCode": 200,
+                                "headers": {
+                                    "Content-Type": "application/json",
+                                    "X-Operation": "view"
+                                },
+                                "body": {
+                                    "fileName": "@{body('Get_File_Metadata')?['Name']}",
+                                    "filePath": "@{variables('FilePath')}",
+                                    "size": "@{body('Get_File_Metadata')?['Size']}",
+                                    "lastModified": "@{body('Get_File_Metadata')?['LastModified']}",
+                                    "created": "@{body('Get_File_Metadata')?['Created']}",
+                                    "serverRelativeUrl": "@{body('Get_File_Metadata')?['ServerRelativeUrl']}",
+                                    "sourceItemID": "@{body('Get_File_Metadata')?['SourceItemID']}",
+                                    "formCode": "@{body('Get_File_Metadata')?['FormCode']}",
+                                    "fileStatus": "@{body('Get_File_Metadata')?['FileStatus']}",
+                                    "webUrl": "@{concat(variables('SiteUrl'), '/', variables('GalleryLibrary'), variables('FilePath'))}"
+                                }
+                            },
+                            "runAfter": {
+                                "Get_File_Metadata": [
+                                    "Succeeded"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "update": {
+                    "case": "update",
+                    "actions": {
+                        "Validate_Update_Input": {
+                            "type": "If",
+                            "expression": "@or(not(empty(triggerBody()?['fileContent'])), not(empty(triggerBody()?['newFileName'])))",
+                            "actions": {
+                                "Update_File_Content": {
+                                    "type": "ApiConnection",
+                                    "inputs": {
+                                        "host": {
+                                            "connectionName": "sharepointonline"
+                                        },
+                                        "method": "put",
+                                        "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/files/@{encodeURIComponent(concat(variables('GalleryLibrary'), variables('FilePath')))}/content",
+                                        "body": "@{triggerBody()?['fileContent']}",
+                                        "headers": {
+                                            "Content-Type": "application/octet-stream"
+                                        }
+                                    },
+                                    "runAfter": {},
+                                    "runtimeConfiguration": {
+                                        "staticResult": {
+                                            "staticResultName": "SkipUpdate"
+                                        }
+                                    }
+                                },
+                                "Rename_File_If_Needed": {
+                                    "type": "ApiConnection",
+                                    "inputs": {
+                                        "host": {
+                                            "connectionName": "sharepointonline"
+                                        },
+                                        "method": "patch",
+                                        "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/files/@{encodeURIComponent(concat(variables('GalleryLibrary'), variables('FilePath')))}",
+                                        "body": {
+                                            "Name": "@triggerBody()?['newFileName']"
+                                        }
+                                    },
+                                    "runAfter": {
+                                        "Update_File_Content": [
+                                            "Succeeded",
+                                            "Skipped"
+                                        ]
+                                    }
+                                },
+                                "Build_Update_Success_Response": {
+                                    "type": "Response",
+                                    "kind": "Http",
+                                    "inputs": {
+                                        "statusCode": 200,
+                                        "headers": {
+                                            "Content-Type": "application/json",
+                                            "X-Operation": "update"
+                                        },
+                                        "body": {
+                                            "success": true,
+                                            "message": "File updated successfully",
+                                            "filePath": "@variables('FilePath')",
+                                            "newFileName": "@coalesce(triggerBody()?['newFileName'], last(split(variables('FilePath'), '/')))",
+                                            "updatedAt": "@{utcNow()}"
+                                        }
+                                    },
+                                    "runAfter": {
+                                        "Rename_File_If_Needed": [
+                                            "Succeeded"
+                                        ]
+                                    }
+                                }
+                            },
+                            "elseActions": {
+                                "Build_Update_No_Change_Response": {
+                                    "type": "Response",
+                                    "kind": "Http",
+                                    "inputs": {
+                                        "statusCode": 400,
+                                        "headers": {
+                                            "Content-Type": "application/json",
+                                            "X-Operation": "update"
+                                        },
+                                        "body": {
+                                            "success": false,
+                                            "message": "No fileContent or newFileName provided for update operation"
+                                        }
+                                    },
+                                    "runAfter": {}
+                                }
+                            },
+                            "runAfter": {}
+                        }
+                    }
+                },
+                "delete": {
+                    "case": "delete",
+                    "actions": {
+                        "Delete_File_From_Gallery": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "method": "delete",
+                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/files/@{encodeURIComponent(concat(variables('GalleryLibrary'), variables('FilePath')))}"
+                            },
+                            "runAfter": {}
+                        },
+                        "Log_Deletion_Audit": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "method": "post",
+                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/tables/@{encodeURIComponent('FlowErrorLog')}/items",
+                                "body": {
+                                    "Title": "File Deleted from IT File Gallery",
+                                    "FlowName": "@workflow().name",
+                                    "FilePath": "@variables('FilePath')",
+                                    "Operation": "delete",
+                                    "Timestamp": "@utcNow()"
+                                }
+                            },
+                            "runAfter": {
+                                "Delete_File_From_Gallery": [
+                                    "Succeeded"
+                                ]
+                            }
+                        },
+                        "Build_Delete_Response": {
+                            "type": "Response",
+                            "kind": "Http",
+                            "inputs": {
+                                "statusCode": 200,
+                                "headers": {
+                                    "Content-Type": "application/json",
+                                    "X-Operation": "delete"
+                                },
+                                "body": {
+                                    "success": true,
+                                    "message": "File deleted successfully",
+                                    "filePath": "@variables('FilePath')",
+                                    "deletedAt": "@{utcNow()}"
+                                }
+                            },
+                            "runAfter": {
+                                "Log_Deletion_Audit": [
+                                    "Succeeded"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "list": {
+                    "case": "list",
+                    "actions": {
+                        "Build_Folder_Path": {
+                            "type": "Compose",
+                            "inputs": "@concat(variables('GalleryLibrary'), '/IT/', variables('FormCode'), '/', string(variables('ItemId')))",
+                            "runAfter": {}
+                        },
+                        "List_Files_In_Folder": {
+                            "type": "ApiConnection",
+                            "inputs": {
+                                "host": {
+                                    "connectionName": "sharepointonline"
+                                },
+                                "method": "get",
+                                "path": "/datasets/@{encodeURIComponent(variables('SiteUrl'))}/folders/@{encodeURIComponent(outputs('Build_Folder_Path'))}/files"
+                            },
+                            "retryPolicy": {
+                                "type": "fixed",
+                                "count": 2,
+                                "interval": "PT10S"
+                            },
+                            "runAfter": {
+                                "Build_Folder_Path": [
+                                    "Succeeded"
+                                ]
+                            }
+                        },
+                        "Build_List_Response": {
+                            "type": "Response",
+                            "kind": "Http",
+                            "inputs": {
+                                "statusCode": 200,
+                                "headers": {
+                                    "Content-Type": "application/json",
+                                    "X-Operation": "list"
+                                },
+                                "body": {
+                                    "itemId": "@variables('ItemId')",
+                                    "formCode": "@variables('FormCode')",
+                                    "folderPath": "@{outputs('Build_Folder_Path')}",
+                                    "fileCount": "@{length(body('List_Files_In_Folder')?['value'])}",
+                                    "files": "@{body('List_Files_In_Folder')?['value']}"
+                                }
+                            },
+                            "runAfter": {
+                                "List_Files_In_Folder": [
+                                    "Succeeded"
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "default": {
+                "actions": {
+                    "Build_Invalid_Operation_Response": {
+                        "type": "Response",
+                        "kind": "Http",
+                        "inputs": {
+                            "statusCode": 400,
+                            "headers": {
+                                "Content-Type": "application/json"
+                            },
+                            "body": {
+                                "success": false,
+                                "message": "@{concat('Invalid operation: ', variables('Operation'), '. Valid operations: download, view, update, delete, list')}",
+                                "validOperations": ["download", "view", "update", "delete", "list"]
+                            }
+                        },
+                        "runAfter": {}
+                    }
+                }
+            },
+            "runAfter": {
+                "Initialize_Operation_Variables": [
+                    "Succeeded"
+                ]
+            }
+        }
+    }
+}

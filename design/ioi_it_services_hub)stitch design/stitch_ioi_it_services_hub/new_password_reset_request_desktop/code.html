@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ServerCheck Enterprise - Reset Password Request</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#283044",
+                    "primary-container": "#1b5e20",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#faf8ff",
+                    "secondary-container": "#316bf3",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "error": "#ba1a1a",
+                    "tertiary": "#323c45",
+                    "on-primary-container": "#90d689",
+                    "tertiary-fixed-dim": "#bdc8d3",
+                    "on-tertiary-container": "#bcc6d2",
+                    "inverse-primary": "#91d78a",
+                    "surface-tint": "#2a6b2c",
+                    "surface": "#faf8ff",
+                    "on-primary-fixed": "#002203",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#0051d5",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "outline": "#717a6d",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "primary": "#00450d",
+                    "primary-fixed": "#acf4a4",
+                    "on-tertiary-fixed-variant": "#3e4852",
+                    "on-secondary-fixed": "#00174b",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#49535d",
+                    "tertiary-fixed": "#dae3f0",
+                    "surface-dim": "#d2d9f4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#fefcff",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-container-high": "#e2e7ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "background": "#faf8ff",
+                    "primary-fixed-dim": "#91d78a",
+                    "outline-variant": "#c0c9bb",
+                    "on-background": "#131b2e",
+                    "on-surface": "#131b2e",
+                    "surface-variant": "#dae2fd",
+                    "on-tertiary-fixed": "#131d25",
+                    "on-surface-variant": "#41493e",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-container-highest": "#dae2fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "column_count": "12",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "margin": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display": ["Inter"],
+                    "code": ["Courier Prime"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "display": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+        .bento-card {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1b5e20;
+            box-shadow: 0 0 0 2px rgba(27, 94, 32, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Sidebar Navigation -->
+<nav class="fixed left-0 top-0 h-full w-[240px] bg-surface dark:bg-inverse-surface border-r border-outline-variant flex flex-col py-lg z-50">
+<div class="px-md mb-xl">
+<span class="font-display text-display font-bold text-primary">IT Hub</span>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Enterprise Operations</p>
+</div>
+<div class="flex-1 flex flex-col gap-xs overflow-y-auto custom-scrollbar">
+<!-- Active Tab: Dashboard (as common parent for hub activity) -->
+<a class="flex items-center gap-md px-md py-sm border-l-4 border-primary bg-surface-container-high text-primary active:scale-95 duration-100 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">event_repeat</span>
+<span class="font-label-md text-label-md">Daily Checks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_view_week</span>
+<span class="font-label-md text-label-md">Weekly Checks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Monthly Checks</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</div>
+<div class="px-md mt-auto pt-lg border-t border-outline-variant flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Top App Bar -->
+<header class="flex justify-between items-center w-full h-16 px-gutter ml-[240px] max-w-[calc(100%-240px)] bg-surface border-b border-outline-variant shadow-sm fixed top-0 z-40">
+<div class="flex items-center gap-md">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">ServerCheck Enterprise</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-full py-1.5 pl-10 pr-4 text-body-sm w-64 focus:w-80 transition-all" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">history</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-fixed flex items-center justify-center border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional corporate headshot of an IT Administrator in a bright modern office setting, wearing professional attire, soft high-key studio lighting, minimalist corporate background with clean white and green tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1f0vtu9yJNAjXkMLqCmTSOeCvkUTjwVRkc8z4gnleE6tkLH51UseFUrulUgY8QgZV8_oN1ezvdOVVnD-ZgPiYzVILdiBpgzWF_mdEhOIFIEDUpM3PmTCDW6xbF_ddCeDZAlqqiNghkP4U0vWPx6H7tJH6X4oPcBRknGqWimGHoL4nRLmFT6KyZINlbxy-h6GrGKE6nJwaE-IZWsZSncdb6ui754wAfBv2R8VhNLuGzEhxFPigs2ZA6_WBTAyOOjfKz5oJifI-Ur24"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[240px] mt-16 p-lg min-h-[calc(100vh-64px)] flex flex-col items-center justify-start bg-background">
+<!-- Breadcrumbs -->
+<div class="w-full max-w-4xl mb-lg">
+<nav class="flex text-label-md text-on-surface-variant gap-sm items-center">
+<a class="hover:text-primary" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Service Hub</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">New Password Reset</span>
+</nav>
+</div>
+<!-- Form Container: Bento-style layout -->
+<div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Header Section -->
+<div class="md:col-span-12">
+<h1 class="font-display text-display text-on-surface font-bold">New Reset Password Request</h1>
+<p class="font-body-md text-on-surface-variant mt-1">Submit a secure request for account recovery or access restoration.</p>
+</div>
+<!-- Left Column: Form Fields -->
+<div class="md:col-span-8 bento-card rounded-lg p-lg">
+<form class="flex flex-col gap-lg" id="resetRequestForm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Request Type -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Request Type *</label>
+<select class="border border-outline-variant bg-surface rounded-lg px-md py-sm text-body-md appearance-none cursor-pointer">
+<option value="password_reset">Password Reset</option>
+<option value="id_unlock">ID Unlock</option>
+</select>
+</div>
+<!-- User ID -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface">User ID *</label>
+<input class="border border-outline-variant bg-surface rounded-lg px-md py-sm text-body-md" placeholder="e.g. EMP_4829" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Full Name -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Full Name *</label>
+<input class="border border-outline-variant bg-surface rounded-lg px-md py-sm text-body-md" placeholder="Legal full name" required="" type="text"/>
+</div>
+<!-- Department -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Department *</label>
+<select class="border border-outline-variant bg-surface rounded-lg px-md py-sm text-body-md appearance-none cursor-pointer">
+<option value="">Select Department</option>
+<option value="it">Information Technology</option>
+<option value="hr">Human Resources</option>
+<option value="finance">Finance &amp; Accounting</option>
+<option value="ops">Operations</option>
+<option value="mkt">Marketing</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Contact Number -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Contact Number *</label>
+<input class="border border-outline-variant bg-surface rounded-lg px-md py-sm text-body-md" placeholder="+1 (555) 000-0000" required="" type="tel"/>
+</div>
+<!-- Verification Method -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Verification Method *</label>
+<select class="border border-outline-variant bg-surface rounded-lg px-md py-sm text-body-md appearance-none cursor-pointer">
+<option value="employee_id">Employee ID Scan</option>
+<option value="manager">Manager Approval</option>
+<option value="mfa">MFA Push Notification</option>
+<option value="security_questions">Security Questions</option>
+</select>
+</div>
+</div>
+<!-- Reason for Request -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Reason for Request *</label>
+<textarea class="border border-outline-variant bg-surface rounded-lg px-md py-sm text-body-md resize-none" placeholder="Brief description of why reset is required..." required="" rows="3"></textarea>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-md pt-md border-t border-outline-variant mt-md">
+<button class="px-xl py-sm font-label-bold text-label-bold text-primary hover:bg-surface-container transition-all rounded-lg border border-primary" type="button">
+                            Cancel
+                        </button>
+<button class="px-xl py-sm font-label-bold text-label-bold bg-primary-container text-on-primary hover:opacity-90 active:scale-95 duration-100 transition-all rounded-lg flex items-center gap-sm" type="submit">
+                            Submit Request
+                            <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Right Column: Sidebar Info Cards -->
+<div class="md:col-span-4 flex flex-col gap-lg">
+<!-- Identity Verification Highlight -->
+<div class="bento-card rounded-lg overflow-hidden flex flex-col border-l-4 border-l-primary">
+<div class="p-md bg-surface-container-low border-b border-outline-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Identity Verification</h2>
+</div>
+<div class="p-md flex flex-col gap-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            All requests undergo multi-factor validation. Your department manager will be notified of this request.
+                        </p>
+<div class="bg-primary-fixed/20 p-sm rounded border border-primary-fixed-dim">
+<div class="flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">info</span>
+<span class="font-label-bold text-label-bold text-primary">Security Note</span>
+</div>
+<p class="font-body-sm text-body-sm text-primary-container leading-tight">
+                                IT Admins will never ask for your current password via phone or email.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Guidance Card -->
+<div class="bento-card rounded-lg p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Quick Guide</h3>
+<ul class="flex flex-col gap-md">
+<li class="flex gap-sm">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-surface-container text-label-bold text-primary flex-shrink-0">1</span>
+<p class="font-body-sm text-body-sm">Complete all mandatory fields marked with an asterisk (*).</p>
+</li>
+<li class="flex gap-sm">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-surface-container text-label-bold text-primary flex-shrink-0">2</span>
+<p class="font-body-sm text-body-sm">Select the most secure verification method available to you.</p>
+</li>
+<li class="flex gap-sm">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-surface-container text-label-bold text-primary flex-shrink-0">3</span>
+<p class="font-body-sm text-body-sm">A temporary code will be sent to your registered contact number.</p>
+</li>
+</ul>
+</div>
+<!-- Recent Activity/Context -->
+<div class="bento-card rounded-lg p-md">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Requests</h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_horiz</span>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center justify-between p-sm rounded bg-surface-container-lowest">
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold">ID Unlock</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wider">Yesterday</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-800 text-[10px] font-bold">COMPLETED</span>
+</div>
+<div class="flex items-center justify-between p-sm rounded bg-surface-container-lowest">
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold">VPN Reset</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-wider">3 days ago</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-800 text-[10px] font-bold">COMPLETED</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- System Status Footer (Minimal) -->
+<footer class="w-full max-w-4xl mt-xl pt-lg border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<div class="h-2 w-2 rounded-full bg-green-500"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">Auth Systems Operational</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">ServerCheck Enterprise © 2024</p>
+</footer>
+</main>
+<script>
+        // Micro-interactions for form inputs
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+
+        // Form submission handling
+        document.getElementById('resetRequestForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('Request successfully submitted. Your IT administrator has been notified.');
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+                e.target.reset();
+            }, 1500);
+        });
+    </script>
+</body></html>

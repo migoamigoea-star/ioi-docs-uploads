@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manpower Requisitions - HR Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#ededf4",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "on-tertiary-container": "#ffb02f",
+                    "tertiary": "#4e3100",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffddb4",
+                    "on-secondary-container": "#007236",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c2c6d2",
+                    "surface-container-high": "#e7e8ee",
+                    "error": "#ba1a1a",
+                    "on-surface": "#191c20",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#424751",
+                    "on-secondary-fixed": "#00210b",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "on-background": "#191c20",
+                    "surface-container-low": "#f3f3fa",
+                    "on-secondary-fixed-variant": "#005225",
+                    "error-container": "#ffdad6",
+                    "surface": "#f9f9ff",
+                    "on-primary-fixed-variant": "#004785",
+                    "on-primary-fixed": "#001c3a",
+                    "inverse-on-surface": "#f0f0f7",
+                    "surface-dim": "#d9dae0",
+                    "surface-container-highest": "#e1e2e8",
+                    "tertiary-fixed-dim": "#ffb952",
+                    "secondary-fixed": "#78fc9c",
+                    "surface-variant": "#e1e2e8",
+                    "background": "#f9f9ff",
+                    "tertiary-container": "#6d4600",
+                    "secondary-container": "#75f999",
+                    "primary-container": "#004f93",
+                    "on-primary-container": "#9ac2ff",
+                    "inverse-primary": "#a5c8ff",
+                    "secondary-fixed-dim": "#5adf82",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2e3035",
+                    "secondary": "#006d33",
+                    "surface-bright": "#f9f9ff",
+                    "primary-fixed": "#d4e3ff",
+                    "primary": "#00386b",
+                    "surface-tint": "#225fa4",
+                    "on-tertiary-fixed": "#291800",
+                    "outline": "#727782"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "margin-desktop": "48px",
+                    "sm": "8px",
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "max-width": "1440px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Work Sans"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Work Sans"],
+                    "headline-xl": ["Work Sans"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Work Sans"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Work Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #F0F5FA; }
+        .card-elevation { box-shadow: 0px 4px 12px rgba(0, 79, 147, 0.05); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .row-hover-border:hover { border-left: 2px solid #00386b; }
+        .status-badge-approved { background: rgba(0, 166, 81, 0.1); color: #00A651; }
+        .status-badge-pending { background: rgba(255, 170, 0, 0.1); color: #B27700; }
+        .status-badge-rejected { background: rgba(196, 27, 28, 0.1); color: #C41B1C; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim shadow-sm docked full-width top-0 sticky z-50 h-16">
+<div class="flex justify-between items-center w-full px-lg max-w-max-width mx-auto h-full">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">HR Suite</span>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<nav class="flex gap-lg h-full items-center">
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-sm py-xs text-label-md font-label-md" href="#">Home</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary px-sm py-xs text-label-md font-label-md" href="#">Manpower Req</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors px-sm py-xs text-label-md font-label-md" href="#">Approvals</a>
+</nav>
+<div class="flex items-center gap-md border-l border-outline-variant pl-lg">
+<button class="material-symbols-outlined text-primary p-xs hover:bg-surface-container-low rounded-full">notifications</button>
+<button class="material-symbols-outlined text-primary p-xs hover:bg-surface-container-low rounded-full">help</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional business headshot of a middle-aged HR executive with a warm, confident smile. He is wearing a tailored navy blue suit and a crisp white shirt, set against a blurred corporate office background with soft daylight. The aesthetic is clean, high-contrast, and authoritative, matching a corporate HR platform environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClLwpO8dxhoxK8vH3TkcHwr9L3JphFakHVoj_V00F35mV2BWu5c8u-cGENhXcTTxBwwLQIsaSvwl4fzZ-jfM0DqFiKC18rx2epOY8mf14r0hxpOYN2HaztRjH4tHid2LT3LzfPVUY_EYrFCFqOvfP8mgY7yKhUxe938L6s2dOZ3ZFaMf8_XH0dtRJTAOO8KRgOolcEdOK0TqUl8RUs8whurbAJ6-2ZGTmnNxqgpBZaGGM3wXyipPgL5bwKiRe6uZ0EqE2Xkp_svOhM"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen max-w-max-width mx-auto">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-lg border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-surface-container docked left-0 w-64 hidden lg:flex">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">corporate_fare</span>
+<h2 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed-dim">HR Management</h2>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant opacity-70">Enterprise Edition</p>
+</div>
+<nav class="flex-1 px-sm space-y-xs">
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">home</span> Home
+                </a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-l-4 border-primary bg-surface-container-high dark:bg-surface-container-highest flex items-center gap-md px-md py-sm transition-all scale-[0.99] text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_add</span> Manpower Req
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">fact_check</span> Approvals
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">exit_to_app</span> Exits
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">checkroom</span> Uniforms
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">model_training</span> Training
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">calendar_today</span> Attendance
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">meeting_room</span> Resource Booking
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span> Analytics
+                </a>
+</nav>
+<div class="px-sm pt-lg border-t border-outline-variant mt-auto space-y-xs">
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+<a class="text-on-surface-variant dark:text-surface-variant flex items-center gap-md px-md py-sm hover:bg-surface-container transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined text-error">logout</span> Logout
+                </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 p-lg">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-xl gap-md">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-primary">Manpower Requisitions</h1>
+<p class="text-body-md text-on-surface-variant">Manage and track personnel requests across departments.</p>
+</div>
+<button class="flex items-center gap-sm bg-primary text-on-primary px-lg py-md rounded-lg shadow-md hover:bg-primary-container hover:text-on-primary-container transition-all transform active:scale-95">
+<span class="material-symbols-outlined">add</span>
+<span class="font-label-md">New Requisition</span>
+</button>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-xl">
+<div class="bg-surface card-elevation p-lg rounded-lg border-l-4 border-primary">
+<p class="text-label-sm text-on-surface-variant font-medium">Total Requests</p>
+<h3 class="text-headline-lg font-headline-lg text-primary">124</h3>
+</div>
+<div class="bg-surface card-elevation p-lg rounded-lg border-l-4 border-[#B27700]">
+<p class="text-label-sm text-on-surface-variant font-medium">Pending Review</p>
+<h3 class="text-headline-lg font-headline-lg text-[#B27700]">18</h3>
+</div>
+<div class="bg-surface card-elevation p-lg rounded-lg border-l-4 border-[#00A651]">
+<p class="text-label-sm text-on-surface-variant font-medium">Approved this Month</p>
+<h3 class="text-headline-lg font-headline-lg text-[#00A651]">42</h3>
+</div>
+<div class="bg-surface card-elevation p-lg rounded-lg border-l-4 border-error">
+<p class="text-label-sm text-on-surface-variant font-medium">Rejected</p>
+<h3 class="text-headline-lg font-headline-lg text-error">7</h3>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="bg-surface card-elevation rounded-lg p-md mb-lg flex flex-wrap gap-md items-center border border-outline-variant/30">
+<div class="flex items-center gap-sm px-sm text-on-surface-variant">
+<span class="material-symbols-outlined">filter_list</span>
+<span class="text-label-md">Filters</span>
+</div>
+<div class="flex-1 flex flex-wrap gap-md">
+<select class="bg-surface-container-low border border-outline-variant text-body-sm rounded-lg px-md py-sm focus:ring-2 focus:ring-primary outline-none min-w-[160px]">
+<option>All Departments</option>
+<option>Engineering</option>
+<option>Marketing</option>
+<option>Human Resources</option>
+<option>Operations</option>
+<option>Sales</option>
+</select>
+<select class="bg-surface-container-low border border-outline-variant text-body-sm rounded-lg px-md py-sm focus:ring-2 focus:ring-primary outline-none min-w-[160px]">
+<option>All Statuses</option>
+<option>Pending</option>
+<option>Approved</option>
+<option>Rejected</option>
+</select>
+<div class="relative flex-1 min-w-[200px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant text-body-sm rounded-lg pl-10 pr-md py-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Search by ID or Position..." type="text"/>
+</div>
+</div>
+<button class="text-primary hover:bg-primary-container/10 px-md py-sm rounded-lg transition-colors font-label-md">Clear All</button>
+</div>
+<!-- Requisition Table -->
+<div class="bg-surface card-elevation rounded-lg overflow-hidden border border-outline-variant/30">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/50">
+<th class="px-lg py-md text-label-md text-on-surface-variant uppercase tracking-wider">Requisition ID</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant uppercase tracking-wider">Position Title</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant uppercase tracking-wider">Department</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant uppercase tracking-wider">Requestor</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant uppercase tracking-wider">Date</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-lg py-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- Row 1 -->
+<tr class="row-hover-border hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-lg text-body-md font-semibold text-primary">REQ-2023-084</td>
+<td class="px-lg py-lg">
+<div class="flex flex-col">
+<span class="text-body-md font-medium">Senior Software Engineer</span>
+<span class="text-label-sm text-on-surface-variant">Full-time • Remote</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Engineering</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] flex items-center justify-center font-bold">JD</div>
+<span class="text-body-sm">Jane Doe</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Oct 24, 2023</td>
+<td class="px-lg py-lg">
+<span class="status-badge-pending px-md py-xs rounded-full text-label-sm font-semibold">Pending</span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="row-hover-border bg-[#F8FAFC] hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-lg text-body-md font-semibold text-primary">REQ-2023-081</td>
+<td class="px-lg py-lg">
+<div class="flex flex-col">
+<span class="text-body-md font-medium">Creative Director</span>
+<span class="text-label-sm text-on-surface-variant">Contract • Hybrid</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Marketing</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed text-[10px] flex items-center justify-center font-bold">MS</div>
+<span class="text-body-sm">Mark Smith</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Oct 20, 2023</td>
+<td class="px-lg py-lg">
+<span class="status-badge-approved px-md py-xs rounded-full text-label-sm font-semibold">Approved</span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="row-hover-border hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-lg text-body-md font-semibold text-primary">REQ-2023-079</td>
+<td class="px-lg py-lg">
+<div class="flex flex-col">
+<span class="text-body-md font-medium">Operations Manager</span>
+<span class="text-label-sm text-on-surface-variant">Full-time • On-site</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Operations</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] flex items-center justify-center font-bold">AL</div>
+<span class="text-body-sm">Angela Lee</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Oct 18, 2023</td>
+<td class="px-lg py-lg">
+<span class="status-badge-rejected px-md py-xs rounded-full text-label-sm font-semibold">Rejected</span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="row-hover-border bg-[#F8FAFC] hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-lg text-body-md font-semibold text-primary">REQ-2023-075</td>
+<td class="px-lg py-lg">
+<div class="flex flex-col">
+<span class="text-body-md font-medium">HR Specialist</span>
+<span class="text-label-sm text-on-surface-variant">Full-time • Hybrid</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Human Resources</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed text-[10px] flex items-center justify-center font-bold">RK</div>
+<span class="text-body-sm">Robert Kim</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Oct 15, 2023</td>
+<td class="px-lg py-lg">
+<span class="status-badge-approved px-md py-xs rounded-full text-label-sm font-semibold">Approved</span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="row-hover-border hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-lg text-body-md font-semibold text-primary">REQ-2023-072</td>
+<td class="px-lg py-lg">
+<div class="flex flex-col">
+<span class="text-body-md font-medium">Data Analyst</span>
+<span class="text-label-sm text-on-surface-variant">Full-time • Remote</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Engineering</td>
+<td class="px-lg py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container text-[10px] flex items-center justify-center font-bold">TC</div>
+<span class="text-body-sm">Tom Cook</span>
+</div>
+</td>
+<td class="px-lg py-lg text-body-sm">Oct 12, 2023</td>
+<td class="px-lg py-lg">
+<span class="status-badge-pending px-md py-xs rounded-full text-label-sm font-semibold">Pending</span>
+</td>
+<td class="px-lg py-lg text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-lg py-md bg-surface-container-low flex items-center justify-between border-t border-outline-variant/30">
+<p class="text-label-sm text-on-surface-variant">Showing 1 to 5 of 124 results</p>
+<div class="flex gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-md">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-bold text-label-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-md">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface shadow-[0_-2px_10px_rgba(0,0,0,0.05)] h-16 flex items-center justify-around z-50 border-t border-outline-variant/20 px-sm">
+<button class="flex flex-col items-center gap-xs text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_add</span>
+<span class="text-[10px] font-bold">Manpower</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="text-[10px] font-bold">Approvals</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</nav>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.add('opacity-80');
+                setTimeout(() => row.classList.remove('opacity-80'), 150);
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary');
+        });
+    </script>
+</body></html>

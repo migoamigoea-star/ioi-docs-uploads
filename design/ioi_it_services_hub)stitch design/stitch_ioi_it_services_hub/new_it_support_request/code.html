@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>New IT Support Request - IT Services Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#49535d",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#00174b",
+                        "surface-container": "#eaedff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "primary-container": "#1b5e20",
+                        "tertiary-fixed": "#dae3f0",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "on-tertiary-fixed": "#131d25",
+                        "surface-dim": "#d2d9f4",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed": "#002203",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#316bf3",
+                        "surface-tint": "#2a6b2c",
+                        "inverse-surface": "#283044",
+                        "inverse-primary": "#91d78a",
+                        "inverse-on-surface": "#eef0ff",
+                        "primary-fixed": "#acf4a4",
+                        "surface": "#faf8ff",
+                        "secondary": "#0051d5",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-surface": "#131b2e",
+                        "on-secondary-container": "#fefcff",
+                        "background": "#faf8ff",
+                        "on-tertiary-container": "#bcc6d2",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "on-background": "#131b2e",
+                        "surface-container-highest": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "primary": "#00450d",
+                        "tertiary": "#323c45",
+                        "on-primary-fixed-variant": "#0c5216",
+                        "on-error-container": "#93000a",
+                        "outline": "#717a6d",
+                        "on-primary-container": "#90d689",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-surface-variant": "#41493e",
+                        "surface-bright": "#faf8ff",
+                        "outline-variant": "#c0c9bb",
+                        "primary-fixed-dim": "#91d78a",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e2e7ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "margin": "24px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "column_count": "12"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "label-md": ["Inter"],
+                        "code": ["Courier Prime"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "code": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #131b2e; }
+        .form-input { 
+            width: 100%; border: 1px solid #CBD5E1; border-radius: 0.125rem; padding: 8px 12px; font-size: 14px; 
+            background-color: #ffffff; color: #131b2e; transition: all 0.2s;
+        }
+        .form-input:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2); }
+        .form-input[readonly] { background-color: #F1F5F9; color: #64748B; cursor: not-allowed; border-color: #E2E8F0; }
+        .form-label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 500; color: #334155; }
+        .mandatory::after { content: " *"; color: #ba1a1a; }
+        .card-shadow { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden bg-[#F8FAFC]">
+<!-- SideNavBar (Shared Component JSON Blueprint + Active Logic: Request Modules) -->
+<nav class="hidden md:flex flex-col h-full py-md bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed font-body-md text-body-md w-60 h-screen fixed left-0 top-0 border-r border-outline-variant dark:border-outline flat no shadows z-40 transition-all duration-150 ease-in-out">
+<div class="px-md mb-lg flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+<span class="material-symbols-outlined" style="font-size: 20px;">domain</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">IT Services Hub</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise IT Ops</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-sm space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Operations Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container-high text-primary border-l-4 border-primary font-semibold transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_add</span>
+                Request Modules
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings_applications</span>
+                SAP Cockpit
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Inventory Management
+            </a>
+</div>
+<div class="mt-auto px-sm pb-sm space-y-1 border-t border-outline-variant dark:border-outline pt-sm">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                User Guide
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+                Support
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-60 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar (Shared Component JSON Blueprint) -->
+<header class="flex justify-between items-center px-lg w-full sticky top-0 z-50 bg-surface-container-lowest dark:bg-surface-container-low text-primary dark:text-primary-fixed font-headline-md text-headline-md w-full h-16 border-b border-outline-variant dark:border-outline shadow-sm transition-colors duration-200">
+<div class="flex items-center gap-4">
+<!-- Search Bar (on_left) -->
+<div class="relative hidden sm:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-1.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary focus:outline-none placeholder-on-surface-variant" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container dark:hover:bg-tertiary-container transition-colors duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container dark:hover:bg-tertiary-container transition-colors duration-200">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container dark:hover:bg-tertiary-container transition-colors duration-200 mr-2">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer ml-2">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A small, professional headshot photo of a business person against a neutral light grey background, representing a user profile avatar in an enterprise software application. The lighting is soft and even, typical of corporate portraiture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxKUK4ybNwQ3IfQmPbB8hldxptLtawemmw1mWxwXX5aNCbnmcqrrvRjdOUnAHvxaJ3eqDNyExT1ytVTb89MlCp_r7KVeoKSePoWYhiV9D5WL9O5fheAotPwYBmng4HWN3HumVeXeLTCeglEh8NY4VBriamIe78wsYT5WoOGhHKebeRjFdMlKkSV-BMw8faz4HTRJFDYTG00nC6i8KFnFtO93jbSotmUIoWa_WuYlJ44NiUG2fFu9h4Ph4CmZRcWxwA5td5uU-LGJK8"/>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 overflow-y-auto p-lg">
+<!-- Page Header -->
+<div class="mb-lg flex justify-between items-end">
+<div>
+<nav aria-label="Breadcrumb" class="flex text-sm text-on-surface-variant mb-2 font-body-sm text-body-sm">
+<ol class="flex items-center space-x-1">
+<li><a class="hover:text-primary transition-colors" href="#">Request Modules</a></li>
+<li class="flex items-center space-x-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">IT Support</a>
+</li>
+<li class="flex items-center space-x-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+<span class="text-on-surface font-medium">New Request</span>
+</li>
+</ol>
+</nav>
+<h2 class="font-display text-display text-on-surface">New IT Support Request</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-[#2563EB] text-[#2563EB] rounded font-label-md text-label-md hover:bg-blue-50 transition-colors">
+                        Save Draft
+                    </button>
+<button class="px-4 py-2 bg-[#1B5E20] text-white rounded font-label-md text-label-md hover:bg-[#0c5216] transition-colors shadow-sm">
+                        Submit Request
+                    </button>
+</div>
+</div>
+<!-- Form Container -->
+<div class="bg-white rounded-lg border border-[#CBD5E1] card-shadow p-6 max-w-5xl mx-auto">
+<!-- Timeline / Stepper (Simplified M365 Style) -->
+<div class="mb-8 border-b border-[#CBD5E1] pb-6">
+<div class="flex items-center justify-between w-full max-w-2xl mx-auto relative">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-[#CBD5E1] z-0"></div>
+<div class="relative z-10 flex flex-col items-center gap-2 bg-white px-2">
+<div class="w-8 h-8 rounded-full bg-[#1B5E20] text-white flex items-center justify-center font-bold text-sm">
+<span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Basic Info</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 bg-white px-2">
+<div class="w-8 h-8 rounded-full border-2 border-[#2563EB] bg-white text-[#2563EB] flex items-center justify-center font-bold text-sm">
+                                2
+                            </div>
+<span class="font-label-md text-label-md text-[#2563EB] font-bold">Request Details</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 bg-white px-2">
+<div class="w-8 h-8 rounded-full border-2 border-[#CBD5E1] bg-white text-[#64748B] flex items-center justify-center font-bold text-sm">
+                                3
+                            </div>
+<span class="font-label-md text-label-md text-[#64748B]">Attachments</span>
+</div>
+</div>
+</div>
+<!-- Form Grid -->
+<div class="grid grid-cols-12 gap-x-6 gap-y-6">
+<!-- Section Title -->
+<div class="col-span-12 mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-2">IT Support & Service Request</h3>
+</div>
+<!-- Row 1 -->
+<div class="col-span-12 md:col-span-6">
+<label class="form-label">Case No.</label>
+<input class="form-input" readonly="" type="text" value="REQ-20231024-001"/>
+</div>
+<div class="col-span-12 md:col-span-6">
+<label class="form-label mandatory">Created Date</label>
+<div class="relative">
+<input class="form-input" type="date" value="2023-10-24"/>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="col-span-12 md:col-span-6">
+<label class="form-label mandatory">Company</label>
+<select class="form-input">
+<option value="">Select Company...</option>
+<option value="1">IOI Corporation Berhad</option>
+<option value="2">IOI Properties Group</option>
+<option value="3">IOI Oleochemical</option>
+</select>
+</div>
+<div class="col-span-12 md:col-span-6">
+<label class="form-label mandatory">Department</label>
+<select class="form-input">
+<option value="">Select Department...</option>
+<option value="1">Human Resources</option>
+<option value="2">Finance & Accounting</option>
+<option value="3">Information Technology</option>
+<option value="4">Operations</option>
+</select>
+</div>
+<!-- Row 3 (People Pickers simulated) -->
+<div class="col-span-12 md:col-span-6">
+<label class="form-label mandatory">Reported By</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 18px;">person</span>
+<input class="form-input pl-9" placeholder="Search user..." type="text" value="Jane Doe (jane.doe@ioigroup.com)"/>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6">
+<label class="form-label mandatory">Requestor</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 18px;">person</span>
+<input class="form-input pl-9" placeholder="Search user..." type="text" value="Jane Doe (jane.doe@ioigroup.com)"/>
+<p class="text-[11px] text-on-surface-variant mt-1">Leave as yourself if requesting for own needs.</p>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="col-span-12 md:col-span-6">
+<label class="form-label">Extension No.</label>
+<input class="form-input" placeholder="e.g. 1234" type="text"/>
+</div>
+<div class="col-span-12 md:col-span-6">
+<label class="form-label mandatory">Request Type</label>
+<select class="form-input">
+<option value="">Select Type...</option>
+<option value="software">Software Installation / Issue</option>
+<option value="hardware">Hardware Request / Issue</option>
+<option value="network">Network / Connectivity</option>
+<option value="access">System Access</option>
+</select>
+</div>
+<!-- Row 5 (Conditionals) -->
+<div class="col-span-12 md:col-span-6">
+<label class="form-label">Hardware (if applicable)</label>
+<select class="form-input">
+<option value="">Select Hardware...</option>
+<option value="laptop">Laptop</option>
+<option value="desktop">Desktop PC</option>
+<option value="monitor">Monitor</option>
+<option value="accessories">Peripherals (Mouse/Keyboard)</option>
+</select>
+</div>
+<div class="col-span-12 md:col-span-6">
+<label class="form-label">Application (if applicable)</label>
+<select class="form-input">
+<option value="">Select Application...</option>
+<option value="sap">SAP ERP</option>
+<option value="m365">Microsoft 365</option>
+<option value="vpn">Cisco AnyConnect VPN</option>
+<option value="other">Other (specify in remarks)</option>
+</select>
+</div>
+<!-- Row 6 -->
+<div class="col-span-12 md:col-span-6">
+<label class="form-label mandatory">Send To</label>
+<select class="form-input">
+<option value="it_team">IT Support Team (Level 1)</option>
+<option value="isg">Information Security Group (ISG)</option>
+<option value="infra">Infrastructure Team</option>
+</select>
+</div>
+<div class="col-span-12 md:col-span-6">
+<label class="form-label">CC</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 18px;">group</span>
+<input class="form-input pl-9" placeholder="Search users to CC..." type="text"/>
+</div>
+<!-- Simulated selected pills -->
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-container-high text-xs text-on-surface border border-outline-variant">
+                                John Smith
+                                <span class="material-symbols-outlined ml-1 cursor-pointer text-on-surface-variant hover:text-error" style="font-size: 14px;">close</span>
+</span>
+</div>
+</div>
+<!-- Row 7 -->
+<div class="col-span-12">
+<label class="form-label mandatory">IT Remarks / Description</label>
+<textarea class="form-input h-32 resize-y" placeholder="Please provide detailed information about your request or issue..."></textarea>
+</div>
+</div>
+</div>
+<!-- Bottom padding for scroll clearance -->
+<div class="h-12 w-full"></div>
+</main>
+</div>
+</body></html>

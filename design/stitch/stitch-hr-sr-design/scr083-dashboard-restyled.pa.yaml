@@ -1,0 +1,1536 @@
+- con083_screenRoot:
+    Control: GroupContainer@1.5.0
+    Variant: AutoLayout
+    Properties:
+      Width: =Parent.Width
+      Height: =Parent.Height
+      LayoutDirection: =LayoutDirection.Horizontal
+      LayoutAlignItems: =LayoutAlignItems.Stretch
+      LayoutJustifyContent: =LayoutJustifyContent.Start
+      LayoutGap: =0
+      LayoutWrap: =false
+      LayoutMinWidth: =0
+      LayoutMinHeight: =0
+      Fill: =RGBA(248,249,251,1)
+      DropShadow: =DropShadow.None
+    Children:
+      - con083_sidebar:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            AlignInContainer: =AlignInContainer.Stretch
+            FillPortions: =0
+            Width: =240
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutJustifyContent: =LayoutJustifyContent.Start
+            LayoutGap: =0
+            LayoutWrap: =false
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            Fill: =RGBA(255,255,255,1)
+            BorderColor: =RGBA(226,232,240,1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+          Children:
+            - con083_sidebarBrand:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =56
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =12
+                  LayoutWrap: =false
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Fill: =RGBA(0,0,0,0)
+                  DropShadow: =DropShadow.None
+                Children:
+                  - con083_sidebarBrandIcon:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Width: =32
+                        Height: =32
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Fill: =RGBA(0,69,13,1)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        BorderColor: =RGBA(0,0,0,0)
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - lbl083_sidebarBrandInitial:
+                            Control: Label@2.5.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: ="HR"
+                              Color: =RGBA(255,255,255,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =12
+                              FontWeight: =FontWeight.Semibold
+                              Align: =Align.Center
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                  - lbl083_sidebarBrandText:
+                      Control: ModernText@1.0.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =1
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Text: ="HR Operations"
+                        Color: =RGBA(15,23,42,1)
+                        Font: =Font.'Segoe UI'
+                        Size: =13
+                        FontWeight: =FontWeight.Semibold
+                        Align: =Align.Left
+                        VerticalAlign: =VerticalAlign.Middle
+                        Wrap: =false
+            - gal083_sidebarNav:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =1
+                  Items: =col083Nav
+                  TemplateSize: =44
+                  TemplatePadding: =2
+                  ShowScrollbar: =false
+                  DelayItemLoading: =false
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  Fill: =RGBA(0,0,0,0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  BorderColor: =RGBA(0,0,0,0)
+                Children:
+                  - con083_navRow:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.TemplateWidth
+                        Height: =Parent.TemplateHeight
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =10
+                        LayoutWrap: =false
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        Fill: =If(gblReplicaSelectedTab = ThisItem.NavID, RGBA(0,69,13,0.1), RGBA(0,0,0,0))
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        BorderColor: =RGBA(0,0,0,0)
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - img083_navIcon:
+                            Control: Image@2.2.3
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
+                              Width: =16
+                              Height: =16
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              BorderColor: =RGBA(0,0,0,0)
+                              Image: |-
+                                ="data:image/svg+xml;utf8, " & EncodeUrl(
+                                    "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='" &
+                                    If(ThisItem.NavID = gblReplicaSelectedTab, "rgba(0,69,13,1)", "rgba(100,116,139,1)") &
+                                    "' viewBox='0 0 16 16'><path d='" &
+                                    Switch(
+                                        ThisItem.NavID,
+                                        "dashboard", "M6 1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm9 0a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM6 9a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm9 0a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z",
+                                        "requests", "M4.98 4a.5.5 0 0 0-.39.188L1.54 8H6a.5.5 0 0 1 .5.5 1.5 1.5 0 1 0 3 0A.5.5 0 0 1 10 8h4.46l-3.05-3.812A.5.5 0 0 0 11.02 4zm-1.17-.437A1.5 1.5 0 0 1 4.98 3h6.04a1.5 1.5 0 0 1 1.17.563l3.7 4.625a.5.5 0 0 1 .106.374l-.39 3.124A1.5 1.5 0 0 1 14.117 13H1.883a1.5 1.5 0 0 1-1.489-1.314l-.39-3.124a.5.5 0 0 1 .106-.374z",
+                                        "approvals", "M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z",
+                                        "documents", "M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 0.293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1z",
+                                        "help", "M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z",
+                                        "M0 0h16v16H0z"
+                                    ) &
+                                    "'/></svg>"
+                                )
+                        - lbl083_navLabel:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: =ThisItem.NavLabel
+                              Color: =If(gblReplicaSelectedTab = ThisItem.NavID, RGBA(0,69,13,1), RGBA(100,116,139,1))
+                              Font: =Font.'Segoe UI'
+                              Size: =11
+                              FontWeight: =If(gblReplicaSelectedTab = ThisItem.NavID, FontWeight.Semibold, FontWeight.Normal)
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - btn083_navOverlay:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              Width: =Parent.Width
+                              Height: =Parent.Height
+                              X: =0
+                              Y: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: =""
+                              OnSelect: =Set(gblReplicaSelectedTab, ThisItem.NavID)
+                              Fill: =RGBA(0,0,0,0)
+                              Color: =RGBA(0,0,0,0)
+                              BorderColor: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              HoverFill: =RGBA(0,69,13,0.06)
+                              HoverColor: =RGBA(0,0,0,0)
+                              HoverBorderColor: =RGBA(0,0,0,0)
+                              PressedFill: =RGBA(0,69,13,0.12)
+                              PressedColor: =RGBA(0,0,0,0)
+                              PressedBorderColor: =RGBA(0,0,0,0)
+                              DisabledFill: =RGBA(0,0,0,0)
+                              DisabledBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderColor: =ColorFade(RGBA(0,69,13,1), 75%)
+                              FocusedBorderThickness: =2
+                              FontWeight: =FontWeight.Normal
+                              RadiusTopLeft: =999
+                              RadiusTopRight: =999
+                              RadiusBottomLeft: =999
+                              RadiusBottomRight: =999
+            - lbl083_sidebarVersion:
+                Control: ModernText@1.0.0
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =40
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  PaddingTop: =12
+                  PaddingBottom: =12
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Text: ="HR Portal v1.0"
+                  Color: =RGBA(100,116,139,1)
+                  Font: =Font.'Segoe UI'
+                  Size: =10
+                  FontWeight: =FontWeight.Normal
+                  Align: =Align.Left
+                  VerticalAlign: =VerticalAlign.Middle
+                  Wrap: =false
+      - con083_mainContent:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            AlignInContainer: =AlignInContainer.Stretch
+            FillPortions: =1
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutJustifyContent: =LayoutJustifyContent.Start
+            LayoutGap: =12
+            LayoutWrap: =false
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            PaddingTop: =12
+            PaddingBottom: =12
+            PaddingLeft: =16
+            PaddingRight: =16
+            Fill: =RGBA(248,249,251,1)
+            DropShadow: =DropShadow.None
+          Children:
+            - con083_topBar:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =72
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutGap: =12
+                  LayoutWrap: =false
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Fill: =RGBA(0,0,0,0)
+                  DropShadow: =DropShadow.None
+                Children:
+                  - con083_titleStack:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutGap: =4
+                        LayoutWrap: =false
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Fill: =RGBA(0,0,0,0)
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - lbl083_pageTitle:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              AutoHeight: =true
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: ="HR Dashboard"
+                              Color: =RGBA(15,23,42,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =22
+                              FontWeight: =FontWeight.Semibold
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - lbl083_pageSubtitle:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              AutoHeight: =true
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: |-
+                                ="HR / Dashboard"
+                              Color: =RGBA(100,116,139,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =11
+                              FontWeight: =FontWeight.Normal
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                  - btn083_primaryAction:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Width: =160
+                        Height: =40
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Text: ="New Request"
+                        OnSelect: =Set(gblReplicaSelectedTab, "new")
+                        Fill: =RGBA(0,69,13,1)
+                        Color: =RGBA(255,255,255,1)
+                        BorderColor: =RGBA(0,69,13,1)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        HoverFill: =RGBA(0,55,10,1)
+                        HoverColor: =RGBA(255,255,255,1)
+                        HoverBorderColor: =RGBA(0,55,10,1)
+                        PressedFill: =RGBA(0,41,8,1)
+                        PressedColor: =RGBA(255,255,255,1)
+                        PressedBorderColor: =RGBA(0,41,8,1)
+                        DisabledFill: =RGBA(241,245,249,1)
+                        DisabledColor: =RGBA(148,163,184,1)
+                        DisabledBorderColor: =RGBA(226,232,240,1)
+                        FocusedBorderColor: =RGBA(0,69,13,1)
+                        FocusedBorderThickness: =2
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        Font: =Font.'Segoe UI'
+                        Size: =11
+                        FontWeight: =FontWeight.Semibold
+                        Align: =Align.Center
+                        VerticalAlign: =VerticalAlign.Middle
+            - gal083_kpiRow:
+                Control: Gallery@2.15.0
+                Variant: Horizontal
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =110
+                  Items: =col083Metrics
+                  TemplateSize: =(Parent.Width - 30) / 4
+                  TemplatePadding: =10
+                  ShowScrollbar: =false
+                  DelayItemLoading: =false
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  Fill: =RGBA(0,0,0,0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  BorderColor: =RGBA(0,0,0,0)
+                Children:
+                  - con083_kpiCard:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.TemplateWidth
+                        Height: =Parent.TemplateHeight
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =6
+                        LayoutWrap: =false
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =12
+                        PaddingBottom: =0
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        Fill: =RGBA(255,255,255,1)
+                        BorderColor: =RGBA(226,232,240,1)
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =1
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - con083_kpiIconChip:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              FillPortions: =0
+                              Width: =32
+                              Height: =32
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Fill: |-
+                                =Switch(ThisItem.ThemeColor,
+                                    "Brand", RGBA(0,69,13,0.12),
+                                    "Warning", RGBA(217,119,6,0.12),
+                                    "Success", RGBA(22,163,74,0.12),
+                                    "Neutral", RGBA(148,163,184,0.12),
+                                    RGBA(148,163,184,0.12))
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              BorderColor: =RGBA(0,0,0,0)
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              DropShadow: =DropShadow.None
+                            Children:
+                              - img083_kpiIcon:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Width: =18
+                                    Height: =18
+                                    X: =(Parent.Width-18)/2
+                                    Y: =(Parent.Height-18)/2
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =0
+                                    BorderColor: =RGBA(0,0,0,0)
+                                    Image: |-
+                                      ="data:image/svg+xml;utf8, " & EncodeUrl(
+                                          "<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='" &
+                                          Switch(
+                                              ThisItem.ThemeColor,
+                                              "Brand", "rgba(0,69,13,1)",
+                                              "Warning", "rgba(217,119,6,1)",
+                                              "Success", "rgba(22,163,74,1)",
+                                              "rgba(148,163,184,1)"
+                                          ) &
+                                          "' viewBox='0 0 16 16'><path d='" &
+                                          Switch(
+                                              ThisItem.ThemeColor,
+                                              "Brand", "M0 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3H0zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8H5zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h-4z",
+                                              "Warning", "M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 0-1H8z M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16z",
+                                              "Success", "M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z",
+                                              "M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 0.293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1z"
+                                          ) &
+                                          "'/></svg>"
+                                      )
+                        - lbl083_kpiValue:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              AutoHeight: =true
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: =ThisItem.MetricValue
+                              Color: =RGBA(15,23,42,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =24
+                              FontWeight: =FontWeight.Bold
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - lbl083_kpiLabel:
+                            Control: ModernText@1.0.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              AutoHeight: =true
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: =ThisItem.MetricLabel
+                              Color: =RGBA(100,116,139,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =12
+                              FontWeight: =FontWeight.Normal
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - con083_kpiAccent:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Width: =Parent.Width
+                              Height: =4
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Fill: |-
+                                =Switch(ThisItem.ThemeColor,
+                                    "Brand", RGBA(0,69,13,1),
+                                    "Warning", RGBA(217,119,6,1),
+                                    "Success", RGBA(22,163,74,1),
+                                    "Neutral", RGBA(148,163,184,1),
+                                    RGBA(148,163,184,1))
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              BorderColor: =RGBA(0,0,0,0)
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              DropShadow: =DropShadow.None
+            - con083_filterBar:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =60
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =12
+                  LayoutWrap: =false
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  PaddingTop: =12
+                  PaddingBottom: =12
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Fill: =RGBA(255,255,255,1)
+                  BorderColor: =RGBA(226,232,240,1)
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  DropShadow: =DropShadow.None
+                Children:
+                  - con083_txtSearchFrame:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =3
+                        Height: =36
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =6
+                        LayoutWrap: =false
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =2
+                        PaddingBottom: =2
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        Fill: =RGBA(255,255,255,1)
+                        BorderColor: =RGBA(226,232,240,1)
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =1
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - img083_txtSearchIcon:
+                            Control: Image@2.2.3
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
+                              Width: =14
+                              Height: =14
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              BorderColor: =RGBA(0,0,0,0)
+                              Image: |-
+                                ="data:image/svg+xml;utf8, " & EncodeUrl(
+                                    "<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'><path fill='rgba(100,116,139,1)' d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1M12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/></svg>"
+                                )
+                        - txt083_search:
+                            Control: Classic/TextInput@2.3.2
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Mode: =TextMode.SingleLine
+                              HintText: ="Search by title, requestor..."
+                              Fill: =RGBA(0,0,0,0)
+                              Color: =RGBA(15,23,42,1)
+                              BorderColor: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              HoverFill: =RGBA(0,0,0,0)
+                              HoverColor: =RGBA(15,23,42,1)
+                              HoverBorderColor: =RGBA(0,0,0,0)
+                              PressedFill: =RGBA(0,0,0,0)
+                              PressedColor: =RGBA(15,23,42,1)
+                              PressedBorderColor: =RGBA(0,0,0,0)
+                              DisabledFill: =RGBA(241,245,249,1)
+                              DisabledColor: =RGBA(148,163,184,1)
+                              DisabledBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderColor: =RGBA(0,69,13,1)
+                              FocusedBorderThickness: =2
+                              Font: =Font.'Segoe UI'
+                              Size: =11
+                              FontWeight: =FontWeight.Normal
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                  - con083_ddStatusFrame:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =1
+                        Height: =36
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutGap: =0
+                        LayoutWrap: =false
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =2
+                        PaddingBottom: =2
+                        PaddingLeft: =2
+                        PaddingRight: =2
+                        Fill: =RGBA(255,255,255,1)
+                        BorderColor: =RGBA(226,232,240,1)
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =1
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - dd083_statusFilter:
+                            Control: Classic/DropDown@2.3.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Items: |-
+                                =["All", "Draft", "Submitted", "Pending Approval", "Approved", "Rejected"]
+                              Default: ="All"
+                              Fill: =RGBA(0,0,0,0)
+                              Color: =RGBA(15,23,42,1)
+                              BorderColor: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              HoverFill: =RGBA(0,69,13,0.06)
+                              HoverColor: =RGBA(15,23,42,1)
+                              HoverBorderColor: =RGBA(0,0,0,0)
+                              PressedFill: =RGBA(0,69,13,0.1)
+                              PressedColor: =RGBA(15,23,42,1)
+                              PressedBorderColor: =RGBA(0,0,0,0)
+                              DisabledFill: =RGBA(241,245,249,1)
+                              DisabledColor: =RGBA(148,163,184,1)
+                              DisabledBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderColor: =RGBA(0,69,13,1)
+                              FocusedBorderThickness: =0
+                              ChevronFill: =RGBA(100,116,139,1)
+                              ChevronHoverFill: =RGBA(100,116,139,1)
+                              ChevronBackground: =RGBA(0,0,0,0)
+                              ChevronHoverBackground: =RGBA(0,69,13,0.06)
+                              SelectionColor: =RGBA(0,69,13,1)
+                              SelectionFill: =RGBA(0,69,13,0.08)
+                              Font: =Font.'Segoe UI'
+                              Size: =11
+                              FontWeight: =FontWeight.Normal
+                  - con083_ddDeptFrame:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =1
+                        Height: =36
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutGap: =0
+                        LayoutWrap: =false
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =2
+                        PaddingBottom: =2
+                        PaddingLeft: =2
+                        PaddingRight: =2
+                        Fill: =RGBA(255,255,255,1)
+                        BorderColor: =RGBA(226,232,240,1)
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =1
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - dd083_deptFilter:
+                            Control: Classic/DropDown@2.3.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Items: |-
+                                =["All", "Prai", "Penang", "Johor", "KL"]
+                              Default: ="All"
+                              Fill: =RGBA(0,0,0,0)
+                              Color: =RGBA(15,23,42,1)
+                              BorderColor: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                              HoverFill: =RGBA(0,69,13,0.06)
+                              HoverColor: =RGBA(15,23,42,1)
+                              HoverBorderColor: =RGBA(0,0,0,0)
+                              PressedFill: =RGBA(0,69,13,0.1)
+                              PressedColor: =RGBA(15,23,42,1)
+                              PressedBorderColor: =RGBA(0,0,0,0)
+                              DisabledFill: =RGBA(241,245,249,1)
+                              DisabledColor: =RGBA(148,163,184,1)
+                              DisabledBorderColor: =RGBA(0,0,0,0)
+                              FocusedBorderColor: =RGBA(0,69,13,1)
+                              FocusedBorderThickness: =0
+                              ChevronFill: =RGBA(100,116,139,1)
+                              ChevronHoverFill: =RGBA(100,116,139,1)
+                              ChevronBackground: =RGBA(0,0,0,0)
+                              ChevronHoverBackground: =RGBA(0,69,13,0.06)
+                              SelectionColor: =RGBA(0,69,13,1)
+                              SelectionFill: =RGBA(0,69,13,0.08)
+                              Font: =Font.'Segoe UI'
+                              Size: =11
+                              FontWeight: =FontWeight.Normal
+                  - btn083_refresh:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Width: =36
+                        Height: =36
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Text: =""
+                        OnSelect: =Refresh(MainDB_HR); Notify("Refreshed.", NotificationType.Information)
+                        Fill: =RGBA(255,255,255,1)
+                        Color: =RGBA(100,116,139,1)
+                        BorderColor: =RGBA(226,232,240,1)
+                        BorderStyle: =BorderStyle.Solid
+                        BorderThickness: =1
+                        HoverFill: =RGBA(0,69,13,0.06)
+                        HoverColor: =RGBA(0,69,13,1)
+                        HoverBorderColor: =RGBA(0,69,13,1)
+                        PressedFill: =RGBA(0,69,13,0.12)
+                        PressedColor: =RGBA(0,69,13,1)
+                        PressedBorderColor: =RGBA(0,69,13,1)
+                        DisabledFill: =RGBA(241,245,249,1)
+                        DisabledColor: =RGBA(148,163,184,1)
+                        DisabledBorderColor: =RGBA(226,232,240,1)
+                        FocusedBorderColor: =RGBA(0,69,13,1)
+                        FocusedBorderThickness: =2
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        Font: =Font.'Segoe UI'
+                        Size: =11
+                        FontWeight: =FontWeight.Normal
+                        Align: =Align.Center
+                        VerticalAlign: =VerticalAlign.Middle
+            - con083_tableCard:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =con083_tableHeader.Height + gal083_dataRows.Height + con083_paginationFooter.Height
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =0
+                  LayoutWrap: =false
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  Fill: =RGBA(255,255,255,1)
+                  BorderColor: =RGBA(226,232,240,1)
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  DropShadow: =DropShadow.None
+                Children:
+                  - con083_tableHeader:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                        Height: =40
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =12
+                        LayoutWrap: =false
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        Fill: =RGBA(241,245,249,1)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        BorderColor: =RGBA(0,0,0,0)
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - lbl083_colReqNo:
+                            Control: Label@2.5.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              AutoHeight: =false
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: ="REQUEST NO"
+                              Color: =RGBA(100,116,139,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =10
+                              FontWeight: =FontWeight.Semibold
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - lbl083_colTitle:
+                            Control: Label@2.5.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =2
+                              AutoHeight: =false
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: ="TITLE & DEPARTMENT"
+                              Color: =RGBA(100,116,139,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =10
+                              FontWeight: =FontWeight.Semibold
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - lbl083_colType:
+                            Control: Label@2.5.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              AutoHeight: =false
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: ="TYPE"
+                              Color: =RGBA(100,116,139,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =10
+                              FontWeight: =FontWeight.Semibold
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - lbl083_colStatus:
+                            Control: Label@2.5.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              AutoHeight: =false
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: ="STATUS"
+                              Color: =RGBA(100,116,139,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =10
+                              FontWeight: =FontWeight.Semibold
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - lbl083_colRequestor:
+                            Control: Label@2.5.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              AutoHeight: =false
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: ="REQUESTOR"
+                              Color: =RGBA(100,116,139,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =10
+                              FontWeight: =FontWeight.Semibold
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - lbl083_colDate:
+                            Control: Label@2.5.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              AutoHeight: =false
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: ="DATE"
+                              Color: =RGBA(100,116,139,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =10
+                              FontWeight: =FontWeight.Semibold
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                  - gal083_dataRows:
+                      Control: Gallery@2.15.0
+                      Variant: Vertical
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                        Height: =Self.AllItemsCount * Self.TemplateHeight
+                        Items: |-
+                          =Filter(col083Rows,
+                            (varscreStatusFilter = "All" || Status = varscreStatusFilter) &&
+                            (varscreDeptFilter = "All" || Department = varscreDeptFilter) &&
+                            (IsBlank(varscreSearchText) || Find(varscreSearchText, Title, 0) > 0 || Find(varscreSearchText, Owner, 0) > 0 || Find(varscreSearchText, RecordNo, 0) > 0)
+                            )
+                        TemplateSize: =52
+                        TemplatePadding: =0
+                        ShowScrollbar: =true
+                        DelayItemLoading: =false
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Fill: =RGBA(255,255,255,1)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        BorderColor: =RGBA(0,0,0,0)
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                      Children:
+                        - con083_dataRow:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              Width: =Parent.TemplateWidth
+                              Height: =Parent.TemplateHeight
+                              X: =0
+                              Y: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Fill: =RGBA(255,255,255,1)
+                              BorderColor: =RGBA(226,232,240,1)
+                              BorderStyle: =BorderStyle.Solid
+                              BorderThickness: =1
+                              DropShadow: =DropShadow.None
+                            Children:
+                              - con083_dataRowContent:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Width: =Parent.Width
+                                    Height: =Parent.Height
+                                    X: =0
+                                    Y: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Fill: =RGBA(0,0,0,0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =0
+                                    BorderColor: =RGBA(0,0,0,0)
+                                    DropShadow: =DropShadow.None
+                                  Children:
+                                    - lbl083_rowReqNo:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Width: =(Parent.Width-32) * (1/7)
+                                          Height: =Parent.Height
+                                          X: =16
+                                          Y: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Text: =ThisItem.RecordNo
+                                          Color: =RGBA(15,23,42,1)
+                                          Font: =Font.'Segoe UI'
+                                          Size: =12
+                                          FontWeight: =FontWeight.Normal
+                                          Align: =Align.Left
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          Wrap: =false
+                                    - con083_rowTitleDept:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Width: =(Parent.Width-32) * (2/7)
+                                          Height: =Parent.Height
+                                          X: =16 + ((Parent.Width-32) * (1/7)) + 12
+                                          Y: =0
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutGap: =2
+                                          LayoutWrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                        Children:
+                                          - lbl083_rowTitle:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                FillPortions: =0
+                                                AutoHeight: =true
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Text: =ThisItem.Title
+                                                Color: =RGBA(15,23,42,1)
+                                                Font: =Font.'Segoe UI'
+                                                Size: =12
+                                                FontWeight: =FontWeight.Normal
+                                                Align: =Align.Left
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                Wrap: =false
+                                          - lbl083_rowDept:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                FillPortions: =0
+                                                AutoHeight: =true
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Text: =ThisItem.Department
+                                                Color: =RGBA(100,116,139,1)
+                                                Font: =Font.'Segoe UI'
+                                                Size: =11
+                                                FontWeight: =FontWeight.Normal
+                                                Align: =Align.Left
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                Wrap: =false
+                                    - lbl083_rowType:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Width: =(Parent.Width-32) * (1/7)
+                                          Height: =Parent.Height
+                                          X: =16 + ((Parent.Width-32) * (1/7)) + 12 + ((Parent.Width-32) * (2/7)) + 12
+                                          Y: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Text: ="HR Dashboard"
+                                          Color: =RGBA(15,23,42,1)
+                                          Font: =Font.'Segoe UI'
+                                          Size: =11
+                                          FontWeight: =FontWeight.Normal
+                                          Align: =Align.Left
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          Wrap: =false
+                                    - con083_statusBadge:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Width: =100
+                                          Height: =24
+                                          X: =16 + ((Parent.Width-32) * (1/7)) + 12 + ((Parent.Width-32) * (2/7)) + 12 + ((Parent.Width-32) * (1/7)) + 12
+                                          Y: =(Parent.Height - 24)/2
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutGap: =6
+                                          LayoutWrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          PaddingTop: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =8
+                                          PaddingRight: =8
+                                          Fill: |-
+                                            =Switch(ThisItem.Status,
+                                              "Approved", RGBA(220,252,231,1),
+                                              "Draft", RGBA(243,244,246,1),
+                                              "Rejected", RGBA(254,226,226,1),
+                                              "Submitted", RGBA(219,234,254,1),
+                                              "Pending Approval", RGBA(254,243,199,1),
+                                              RGBA(243,244,246,1))
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =0
+                                          BorderColor: =RGBA(0,0,0,0)
+                                          RadiusTopLeft: =999
+                                          RadiusTopRight: =999
+                                          RadiusBottomLeft: =999
+                                          RadiusBottomRight: =999
+                                          DropShadow: =DropShadow.None
+                                        Children:
+                                          - con083_statusDot:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: ManualLayout
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
+                                                Width: =6
+                                                Height: =6
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Fill: |-
+                                                  =Switch(ThisItem.Status,
+                                                    "Approved", RGBA(22,163,74,1),
+                                                    "Draft", RGBA(107,114,128,1),
+                                                    "Rejected", RGBA(220,38,38,1),
+                                                    "Submitted", RGBA(37,99,235,1),
+                                                    "Pending Approval", RGBA(217,119,6,1),
+                                                    RGBA(107,114,128,1))
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =0
+                                                BorderColor: =RGBA(0,0,0,0)
+                                                RadiusTopLeft: =999
+                                                RadiusTopRight: =999
+                                                RadiusBottomLeft: =999
+                                                RadiusBottomRight: =999
+                                                DropShadow: =DropShadow.None
+                                          - lbl083_statusText:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                FillPortions: =1
+                                                AutoHeight: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Text: =ThisItem.Status
+                                                Color: |-
+                                                  =Switch(ThisItem.Status,
+                                                    "Approved", RGBA(22,101,52,1),
+                                                    "Draft", RGBA(55,65,81,1),
+                                                    "Rejected", RGBA(153,27,27,1),
+                                                    "Submitted", RGBA(30,64,175,1),
+                                                    "Pending Approval", RGBA(146,64,14,1),
+                                                    RGBA(55,65,81,1))
+                                                Font: =Font.'Segoe UI'
+                                                Size: =11
+                                                FontWeight: =FontWeight.Semibold
+                                                Align: =Align.Left
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                Wrap: =false
+                                    - con083_rowRequestor:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Width: =(Parent.Width-32) * (1/7) + 20
+                                          Height: =Parent.Height
+                                          X: =16 + ((Parent.Width-32) * (1/7)) + 12 + ((Parent.Width-32) * (2/7)) + 12 + ((Parent.Width-32) * (1/7)) + 12 + 100 + 12
+                                          Y: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutJustifyContent: =LayoutJustifyContent.Start
+                                          LayoutGap: =8
+                                          LayoutWrap: =false
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Fill: =RGBA(0,0,0,0)
+                                          DropShadow: =DropShadow.None
+                                        Children:
+                                          - con083_avatarCircle:
+                                              Control: GroupContainer@1.5.0
+                                              Variant: ManualLayout
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Center
+                                                FillPortions: =0
+                                                Width: =28
+                                                Height: =28
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Fill: =RGBA(0,69,13,0.12)
+                                                Color: =RGBA(0,69,13,1)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =0
+                                                BorderColor: =RGBA(0,0,0,0)
+                                                RadiusTopLeft: =999
+                                                RadiusTopRight: =999
+                                                RadiusBottomLeft: =999
+                                                RadiusBottomRight: =999
+                                                DropShadow: =DropShadow.None
+                                              Children:
+                                                - lbl083_avatarInitial:
+                                                    Control: Label@2.5.1
+                                                    Properties:
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      FillPortions: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutMinHeight: =0
+                                                      Text: =First(Split(ThisItem.Owner, " ")).Result
+                                                      Color: =RGBA(0,69,13,1)
+                                                      Font: =Font.'Segoe UI'
+                                                      Size: =10
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Align: =Align.Center
+                                                      VerticalAlign: =VerticalAlign.Middle
+                                                      Wrap: =false
+                                          - lbl083_rowOwner:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                FillPortions: =1
+                                                AutoHeight: =false
+                                                LayoutMinWidth: =0
+                                                LayoutMinHeight: =0
+                                                Text: =ThisItem.Owner
+                                                Color: =RGBA(15,23,42,1)
+                                                Font: =Font.'Segoe UI'
+                                                Size: =11
+                                                FontWeight: =FontWeight.Normal
+                                                Align: =Align.Left
+                                                VerticalAlign: =VerticalAlign.Middle
+                                                Wrap: =false
+                                    - lbl083_rowDate:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Width: =(Parent.Width-32) * (1/7)
+                                          Height: =Parent.Height
+                                          X: =16 + ((Parent.Width-32) * (1/7)) + 12 + ((Parent.Width-32) * (2/7)) + 12 + ((Parent.Width-32) * (1/7)) + 12 + 100 + 12 + ((Parent.Width-32) * (1/7) + 20) + 12
+                                          Y: =0
+                                          LayoutMinWidth: =0
+                                          LayoutMinHeight: =0
+                                          Text: |-
+                                            =Text(ThisItem.CreatedOn, "dd/mm/yyyy")
+                                          Color: =RGBA(100,116,139,1)
+                                          Font: =Font.'Segoe UI'
+                                          Size: =11
+                                          FontWeight: =FontWeight.Normal
+                                          Align: =Align.Left
+                                          VerticalAlign: =VerticalAlign.Middle
+                                          Wrap: =false
+                              - btn083_rowOverlay:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Width: =Parent.Width
+                                    Height: =Parent.Height
+                                    X: =0
+                                    Y: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Text: =""
+                                    OnSelect: =Set(gblReplicaSelectedRecord, ThisItem)
+                                    Fill: =RGBA(0,0,0,0)
+                                    Color: =RGBA(0,0,0,0)
+                                    BorderColor: =RGBA(0,0,0,0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =0
+                                    HoverFill: =RGBA(0,0,0,0.02)
+                                    HoverColor: =RGBA(0,0,0,0)
+                                    HoverBorderColor: =RGBA(0,0,0,0)
+                                    PressedFill: =RGBA(0,0,0,0.04)
+                                    PressedColor: =RGBA(0,0,0,0)
+                                    PressedBorderColor: =RGBA(0,0,0,0)
+                                    DisabledFill: =RGBA(0,0,0,0)
+                                    DisabledBorderColor: =RGBA(0,0,0,0)
+                                    FocusedBorderColor: =ColorFade(RGBA(0,69,13,1), 75%)
+                                    FocusedBorderThickness: =2
+                                    FontWeight: =FontWeight.Normal
+                  - con083_paginationFooter:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                        Height: =44
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        LayoutGap: =12
+                        LayoutWrap: =false
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        Fill: =RGBA(255,255,255,1)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        BorderColor: =RGBA(0,0,0,0)
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        DropShadow: =DropShadow.None
+                      Children:
+                        - lbl083_paginationInfo:
+                            Control: Label@2.5.1
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =1
+                              AutoHeight: =false
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Text: |-
+                                ="Showing " & Text(CountRows(gal083_dataRows.AllItems)) & " of " & Text(CountRows(col083Rows)) & " entries"
+                              Color: =RGBA(100,116,139,1)
+                              Font: =Font.'Segoe UI'
+                              Size: =11
+                              FontWeight: =FontWeight.Normal
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - con083_paginationControls:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              FillPortions: =0
+                              Width: =160
+                              Height: =Parent.Height
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutGap: =8
+                              LayoutWrap: =false
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                              Fill: =RGBA(0,0,0,0)
+                              DropShadow: =DropShadow.None
+                            Children:
+                              - btn083_prevPage:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
+                                    Width: =32
+                                    Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Text: =""
+                                    Fill: =RGBA(255,255,255,1)
+                                    Color: =RGBA(100,116,139,1)
+                                    BorderColor: =RGBA(226,232,240,1)
+                                    BorderStyle: =BorderStyle.Solid
+                                    BorderThickness: =1
+                                    HoverFill: =RGBA(0,69,13,0.06)
+                                    HoverColor: =RGBA(0,69,13,1)
+                                    HoverBorderColor: =RGBA(0,69,13,1)
+                                    PressedFill: =RGBA(0,69,13,0.12)
+                                    PressedColor: =RGBA(0,69,13,1)
+                                    PressedBorderColor: =RGBA(0,69,13,1)
+                                    DisabledFill: =RGBA(241,245,249,1)
+                                    DisabledColor: =RGBA(148,163,184,1)
+                                    DisabledBorderColor: =RGBA(226,232,240,1)
+                                    FocusedBorderColor: =RGBA(0,69,13,1)
+                                    FocusedBorderThickness: =2
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                                    Font: =Font.'Segoe UI'
+                                    Size: =11
+                                    FontWeight: =FontWeight.Normal
+                                    Align: =Align.Center
+                                    VerticalAlign: =VerticalAlign.Middle
+                              - lbl083_pageIndicator:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    FillPortions: =0
+                                    AutoHeight: =false
+                                    Width: =60
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Text: ="1"
+                                    Color: =RGBA(15,23,42,1)
+                                    Font: =Font.'Segoe UI'
+                                    Size: =11
+                                    FontWeight: =FontWeight.Normal
+                                    Align: =Align.Center
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Wrap: =false
+                              - btn083_nextPage:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =0
+                                    Width: =32
+                                    Height: =32
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =0
+                                    Text: =""
+                                    Fill: =RGBA(255,255,255,1)
+                                    Color: =RGBA(100,116,139,1)
+                                    BorderColor: =RGBA(226,232,240,1)
+                                    BorderStyle: =BorderStyle.Solid
+                                    BorderThickness: =1
+                                    HoverFill: =RGBA(0,69,13,0.06)
+                                    HoverColor: =RGBA(0,69,13,1)
+                                    HoverBorderColor: =RGBA(0,69,13,1)
+                                    PressedFill: =RGBA(0,69,13,0.12)
+                                    PressedColor: =RGBA(0,69,13,1)
+                                    PressedBorderColor: =RGBA(0,69,13,1)
+                                    DisabledFill: =RGBA(241,245,249,1)
+                                    DisabledColor: =RGBA(148,163,184,1)
+                                    DisabledBorderColor: =RGBA(226,232,240,1)
+                                    FocusedBorderColor: =RGBA(0,69,13,1)
+                                    FocusedBorderThickness: =2
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                                    Font: =Font.'Segoe UI'
+                                    Size: =11
+                                    FontWeight: =FontWeight.Normal
+                                    Align: =Align.Center
+                                    VerticalAlign: =VerticalAlign.Middle
+            - con083_emptyState:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =240
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutGap: =12
+                  LayoutWrap: =false
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Visible: =CountRows(gal083_dataRows.AllItems) = 0
+                  Fill: =RGBA(0,0,0,0)
+                  DropShadow: =DropShadow.None
+                Children:
+                  - lbl083_emptyTitle:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                        AutoHeight: =true
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Text: ="No records found"
+                        Color: =RGBA(15,23,42,1)
+                        Font: =Font.'Segoe UI'
+                        Size: =14
+                        FontWeight: =FontWeight.Semibold
+                        Align: =Align.Center
+                        VerticalAlign: =VerticalAlign.Middle
+                        Wrap: =true
+                  - lbl083_emptyText:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                        AutoHeight: =true
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Text: ="Navigate to a form to get started."
+                        Color: =RGBA(100,116,139,1)
+                        Font: =Font.'Segoe UI'
+                        Size: =11
+                        FontWeight: =FontWeight.Normal
+                        Align: =Align.Center
+                        VerticalAlign: =VerticalAlign.Middle
+                        Wrap: =true
+                  - btn083_emptyCTA:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Width: =160
+                        Height: =40
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Text: ="New Request"
+                        OnSelect: =Set(gblReplicaSelectedTab, "new")
+                        Fill: =RGBA(0,69,13,1)
+                        Color: =RGBA(255,255,255,1)
+                        BorderColor: =RGBA(0,69,13,1)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        HoverFill: =RGBA(0,55,10,1)
+                        HoverColor: =RGBA(255,255,255,1)
+                        HoverBorderColor: =RGBA(0,55,10,1)
+                        PressedFill: =RGBA(0,41,8,1)
+                        PressedColor: =RGBA(255,255,255,1)
+                        PressedBorderColor: =RGBA(0,41,8,1)
+                        DisabledFill: =RGBA(241,245,249,1)
+                        DisabledColor: =RGBA(148,163,184,1)
+                        DisabledBorderColor: =RGBA(226,232,240,1)
+                        FocusedBorderColor: =RGBA(0,69,13,1)
+                        FocusedBorderThickness: =2
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        Font: =Font.'Segoe UI'
+                        Size: =11
+                        FontWeight: =FontWeight.Semibold
+                        Align: =Align.Center
+                        VerticalAlign: =VerticalAlign.Middle

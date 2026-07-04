@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IT Operations Center - IOI Corp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#00174b",
+                        "outline": "#717a6d",
+                        "on-surface": "#131b2e",
+                        "background": "#faf8ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#91d78a",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "on-surface-variant": "#41493e",
+                        "secondary": "#0051d5",
+                        "on-background": "#131b2e",
+                        "secondary-fixed": "#dbe1ff",
+                        "tertiary-fixed-dim": "#bdc8d3",
+                        "surface-variant": "#dae2fd",
+                        "on-tertiary-container": "#bcc6d2",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#acf4a4",
+                        "primary-container": "#1b5e20",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary-fixed": "#002203",
+                        "on-tertiary-fixed": "#131d25",
+                        "surface-bright": "#faf8ff",
+                        "secondary-container": "#316bf3",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-tertiary-fixed-variant": "#3e4852",
+                        "surface-container": "#eaedff",
+                        "on-primary-container": "#90d689",
+                        "tertiary": "#323c45",
+                        "inverse-primary": "#91d78a",
+                        "tertiary-fixed": "#dae3f0",
+                        "on-secondary-container": "#fefcff",
+                        "surface": "#faf8ff",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-tint": "#2a6b2c",
+                        "inverse-surface": "#283044",
+                        "tertiary-container": "#49535d",
+                        "surface-container-highest": "#dae2fd",
+                        "surface-container-low": "#f2f3ff",
+                        "on-primary": "#ffffff",
+                        "primary": "#00450d",
+                        "outline-variant": "#c0c9bb",
+                        "on-primary-fixed-variant": "#0c5216"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "4px",
+                        "column_count": "12",
+                        "lg": "24px",
+                        "margin": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "code": ["Courier Prime"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "code": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col pt-16 h-full shadow-sm bg-surface fixed left-0 top-0 h-full w-[240px] border-r border-outline-variant z-40">
+<div class="px-md pb-lg flex items-center space-x-md">
+<img class="w-10 h-10 rounded-DEFAULT object-cover" data-alt="A clean, minimalist corporate logo for an enterprise IT department featuring geometric shapes in shades of deep blue and crisp green on a solid white background. The design is simple, flat, and professional, suitable for a modern tech dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCspqffz-NmR0Td1sEMPfnFQ1g6XGV4Dh7gX44pGdI-w98OjAVQXKcWJWKVRQb5SFEqg2hL1w3cgnW4XP55DgN1PaillxnftsbTxcEmR4diZMRDAW61Yd8-sr4C3EwowOEL15cm_v0HSbgvUe7pE3omvCj2MiUORy8lIdrRQFB1QI9uOOYZybtawBsc4WqScsP1Ge1vQQxntAP45H4QUNV1xbD2J4HDPHtGLCLEXfs7xlHbUVU2KboqpcqnVqeOo8_iBmcHJHe6KU1"/>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface">IOI Corp</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Enterprise IT</p>
+</div>
+</div>
+<ul class="flex-1 overflow-y-auto w-full py-md">
+<li class="w-full">
+<a class="flex items-center px-lg py-3 bg-surface-container-highest text-primary border-l-4 border-primary font-bold hover:bg-surface-container transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mr-4" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center px-lg py-3 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mr-4">description</span>
+<span class="font-label-md text-label-md">My Requests</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center px-lg py-3 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mr-4">fact_check</span>
+<span class="font-label-md text-label-md">Approvals</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center px-lg py-3 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mr-4">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center px-lg py-3 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mr-4">settings_input_component</span>
+<span class="font-label-md text-label-md">Server Ops</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center px-lg py-3 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mr-4">account_tree</span>
+<span class="font-label-md text-label-md">SAP</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center px-lg py-3 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mr-4">folder</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center px-lg py-3 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mr-4">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</li>
+<li class="w-full">
+<a class="flex items-center px-lg py-3 text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined mr-4">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Admin</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[240px] flex flex-col min-h-screen">
+<!-- TopNavBar (Web) -->
+<header class="hidden md:flex justify-between items-center w-full px-lg h-16 z-50 bg-surface border-b border-outline-variant shadow-sm docked full-width top-0 sticky">
+<div class="flex items-center">
+<span class="font-display text-display font-black text-primary mr-lg">IT Services Hub</span>
+</div>
+<!-- Search Bar on_left implicitly handled by layout -->
+<div class="flex-1 max-w-md mx-lg hidden lg:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:ring-2 focus:ring-secondary focus:border-secondary font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant transition-colors duration-200" placeholder="Search requests, users, or assets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-md">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, circular avatar image of a professional male IT specialist in a neat button-down shirt, smiling warmly against a clean, light grey studio background. High quality, well-lit portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcPTCf7YGB2j2dzKweh_YtO8TBEQeYzlThL8-Hwy7kQ2hdIXFVP4W4jP8ETQcfSvZd923CfbucjL1LgCa0_lvoFyqoa1P8S60-c8_R0zoSYTV-MnTxOuKm4qDwUDiwNVzoXFcntWJWVYcDQpq6uu8nxWglxmuL0rqJZiyzrt7iDIKssppjfm2L80SJbqgRaD51oe3mNfBebWrJ67P_oCbGE4L1gZgI-Vfpifb6fOfOCq_cy_AzS4qw9N2lKS7R67Iu0p9YFCbRPfHE"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<div class="p-gutter flex-1 overflow-y-auto bg-background">
+<div class="mb-lg">
+<h2 class="font-display text-display text-on-surface mb-sm">IT Operations Center</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Overview of system health, active requests, and critical tasks.</p>
+</div>
+<!-- 1. KPI Cards Grid -->
+<section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mb-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col items-start hover:shadow-md transition-shadow">
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-sm">Open Requests</span>
+<span class="font-display text-display text-secondary font-bold">24</span>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col items-start hover:shadow-md transition-shadow">
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-sm">Pending Approval</span>
+<span class="font-display text-display text-secondary font-bold">8</span>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col items-start border-l-4 border-error hover:shadow-md transition-shadow">
+<span class="font-label-bold text-label-bold text-error uppercase mb-sm flex items-center"><span class="material-symbols-outlined text-[16px] mr-1">warning</span> SLA Risk</span>
+<span class="font-display text-display text-error font-bold">3</span>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col items-start border-l-4 border-primary-container hover:shadow-md transition-shadow">
+<span class="font-label-bold text-label-bold text-primary-container uppercase mb-sm">Completed</span>
+<span class="font-display text-display text-primary-container font-bold">142</span>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col items-start border-l-4 border-error hover:shadow-md transition-shadow">
+<span class="font-label-bold text-label-bold text-error uppercase mb-sm">Inventory Alerts</span>
+<span class="font-display text-display text-error font-bold">5</span>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm flex flex-col items-start hover:shadow-md transition-shadow">
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-sm">SAP Pending</span>
+<span class="font-display text-display text-on-surface font-bold">12</span>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg mb-lg">
+<!-- 2. My Action Required Table (Spans 8 cols on desktop) -->
+<div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm flex flex-col overflow-hidden">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-headline-md text-headline-md text-on-surface">My Action Required</h3>
+<button class="font-label-bold text-label-bold text-secondary hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant">
+<th class="p-md font-label-bold text-label-bold text-on-surface-variant uppercase">Request No</th>
+<th class="p-md font-label-bold text-label-bold text-on-surface-variant uppercase">Module</th>
+<th class="p-md font-label-bold text-label-bold text-on-surface-variant uppercase">Requester</th>
+<th class="p-md font-label-bold text-label-bold text-on-surface-variant uppercase">Status</th>
+<th class="p-md font-label-bold text-label-bold text-on-surface-variant uppercase">Age</th>
+<th class="p-md font-label-bold text-label-bold text-on-surface-variant uppercase">Next Approver</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<tr class="border-b border-outline-variant hover:bg-inverse-on-surface transition-colors cursor-pointer bg-surface-bright">
+<td class="p-md font-code text-code text-secondary">REQ-2023-001</td>
+<td class="p-md text-on-surface">VPN Access</td>
+<td class="p-md">
+<div class="font-medium text-on-surface">Alice Chen</div>
+<div class="text-on-surface-variant text-[11px]">HQ - Dept A</div>
+</td>
+<td class="p-md"><span class="inline-flex items-center px-2 py-1 rounded-DEFAULT bg-surface-variant text-on-secondary-fixed-variant font-label-bold text-[10px] uppercase">Pending</span></td>
+<td class="p-md text-error font-medium">2h</td>
+<td class="p-md">HOD / Bob Smith</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-inverse-on-surface transition-colors cursor-pointer bg-surface-container-lowest">
+<td class="p-md font-code text-code text-secondary">REQ-2023-002</td>
+<td class="p-md text-on-surface">Hardware Request</td>
+<td class="p-md">
+<div class="font-medium text-on-surface">David Lee</div>
+<div class="text-on-surface-variant text-[11px]">Site B</div>
+</td>
+<td class="p-md"><span class="inline-flex items-center px-2 py-1 rounded-DEFAULT bg-surface-variant text-on-secondary-fixed-variant font-label-bold text-[10px] uppercase">Pending</span></td>
+<td class="p-md text-on-surface-variant">4h</td>
+<td class="p-md">IT Mgr / Jane Doe</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-inverse-on-surface transition-colors cursor-pointer bg-surface-bright">
+<td class="p-md font-code text-code text-secondary">REQ-2023-003</td>
+<td class="p-md text-on-surface">SAP Role Change</td>
+<td class="p-md">
+<div class="font-medium text-on-surface">Sarah Connor</div>
+<div class="text-on-surface-variant text-[11px]">Finance</div>
+</td>
+<td class="p-md"><span class="inline-flex items-center px-2 py-1 rounded-DEFAULT bg-error-container text-on-error-container font-label-bold text-[10px] uppercase">Urgent</span></td>
+<td class="p-md text-error font-medium">1d</td>
+<td class="p-md">SAP Admin</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- 3. IT Service Modules Grid (Spans 4 cols on desktop) -->
+<div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm flex flex-col p-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md pb-sm border-b border-outline-variant">IT Service Modules</h3>
+<div class="grid grid-cols-3 gap-sm">
+<!-- Module 1 -->
+<a class="flex flex-col items-center justify-center p-sm border border-outline-variant rounded-DEFAULT bg-surface-bright hover:bg-inverse-on-surface hover:border-secondary transition-all text-center group" href="#">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:scale-110 transition-transform">vpn_key</span>
+<span class="font-label-bold text-[10px] leading-tight text-on-surface">External Access</span>
+</a>
+<!-- Module 2 -->
+<a class="flex flex-col items-center justify-center p-sm border border-outline-variant rounded-DEFAULT bg-surface-bright hover:bg-inverse-on-surface hover:border-secondary transition-all text-center group" href="#">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:scale-110 transition-transform">support_agent</span>
+<span class="font-label-bold text-[10px] leading-tight text-on-surface">IT Support</span>
+</a>
+<!-- Module 3 -->
+<a class="flex flex-col items-center justify-center p-sm border border-outline-variant rounded-DEFAULT bg-surface-bright hover:bg-inverse-on-surface hover:border-secondary transition-all text-center group" href="#">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:scale-110 transition-transform">computer</span>
+<span class="font-label-bold text-[10px] leading-tight text-on-surface">Hardware</span>
+</a>
+<!-- Module 4 -->
+<a class="flex flex-col items-center justify-center p-sm border border-outline-variant rounded-DEFAULT bg-surface-bright hover:bg-inverse-on-surface hover:border-secondary transition-all text-center group" href="#">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:scale-110 transition-transform">contact_mail</span>
+<span class="font-label-bold text-[10px] leading-tight text-on-surface">Notes ID</span>
+</a>
+<!-- Module 5 -->
+<a class="flex flex-col items-center justify-center p-sm border border-outline-variant rounded-DEFAULT bg-surface-bright hover:bg-inverse-on-surface hover:border-secondary transition-all text-center group" href="#">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:scale-110 transition-transform">password</span>
+<span class="font-label-bold text-[10px] leading-tight text-on-surface">Pwd Reset</span>
+</a>
+<!-- Module 6 -->
+<a class="flex flex-col items-center justify-center p-sm border border-outline-variant rounded-DEFAULT bg-surface-bright hover:bg-inverse-on-surface hover:border-secondary transition-all text-center group" href="#">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:scale-110 transition-transform">history</span>
+<span class="font-label-bold text-[10px] leading-tight text-on-surface">Activity Log</span>
+</a>
+<!-- Module 7 -->
+<a class="flex flex-col items-center justify-center p-sm border border-outline-variant rounded-DEFAULT bg-surface-bright hover:bg-inverse-on-surface hover:border-secondary transition-all text-center group" href="#">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:scale-110 transition-transform">checklist</span>
+<span class="font-label-bold text-[10px] leading-tight text-on-surface">Server Checklist</span>
+</a>
+<!-- Module 8 -->
+<a class="flex flex-col items-center justify-center p-sm border border-outline-variant rounded-DEFAULT bg-surface-bright hover:bg-inverse-on-surface hover:border-secondary transition-all text-center group" href="#">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:scale-110 transition-transform">account_tree</span>
+<span class="font-label-bold text-[10px] leading-tight text-on-surface">SAP Modules</span>
+</a>
+<!-- Module 9 -->
+<a class="flex flex-col items-center justify-center p-sm border border-outline-variant rounded-DEFAULT bg-surface-bright hover:bg-inverse-on-surface hover:border-secondary transition-all text-center group" href="#">
+<span class="material-symbols-outlined text-secondary mb-1 group-hover:scale-110 transition-transform">policy</span>
+<span class="font-label-bold text-[10px] leading-tight text-on-surface">IT Policy</span>
+</a>
+</div>
+</div>
+</div>
+<!-- 4. Operational Health Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Left: Daily Server Checklist -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md pb-sm border-b border-outline-variant flex items-center">
+<span class="material-symbols-outlined mr-2 text-primary-container">dns</span> Daily Server Checklist
+                    </h3>
+<ul class="space-y-sm">
+<li class="flex justify-between items-center p-sm bg-surface-bright border border-outline-variant rounded-DEFAULT">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Core Network</span>
+<span class="inline-flex items-center px-2 py-1 rounded-DEFAULT bg-primary-fixed text-on-primary-fixed-variant font-label-bold text-[10px] uppercase"><span class="material-symbols-outlined text-[12px] mr-1">check_circle</span> OK</span>
+</li>
+<li class="flex justify-between items-center p-sm bg-surface-bright border border-outline-variant rounded-DEFAULT">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Antivirus Defs</span>
+<span class="inline-flex items-center px-2 py-1 rounded-DEFAULT bg-primary-fixed text-on-primary-fixed-variant font-label-bold text-[10px] uppercase"><span class="material-symbols-outlined text-[12px] mr-1">check_circle</span> Updated</span>
+</li>
+<li class="flex justify-between items-center p-sm bg-surface-bright border border-outline-variant rounded-DEFAULT">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Main DB Server CPU</span>
+<div class="flex items-center space-x-2 w-1/3">
+<div class="w-full bg-surface-variant rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 42%"></div>
+</div>
+<span class="font-code text-code text-on-surface-variant text-xs">42%</span>
+</div>
+</li>
+<li class="flex justify-between items-center p-sm bg-surface-bright border border-outline-variant rounded-DEFAULT">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Backup Storage</span>
+<div class="flex items-center space-x-2 w-1/3">
+<div class="w-full bg-surface-variant rounded-full h-2">
+<div class="bg-error h-2 rounded-full" style="width: 88%"></div>
+</div>
+<span class="font-code text-code text-error font-bold text-xs">88%</span>
+</div>
+</li>
+</ul>
+</div>
+<!-- Right: Recent Activity Timeline -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md pb-sm border-b border-outline-variant flex items-center">
+<span class="material-symbols-outlined mr-2 text-secondary">history</span> Recent Activity
+                    </h3>
+<div class="relative pl-4 border-l-2 border-outline-variant ml-2 space-y-md py-sm">
+<!-- Item 1 -->
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-secondary border-2 border-surface-container-lowest"></div>
+<p class="font-body-sm text-body-sm text-on-surface"><span class="font-semibold">John Doe</span> submitted VPN Request</p>
+<span class="font-label-md text-[10px] text-on-surface-variant">10 mins ago</span>
+</div>
+<!-- Item 2 -->
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-primary-container border-2 border-surface-container-lowest"></div>
+<p class="font-body-sm text-body-sm text-on-surface"><span class="font-semibold">HOD (Dept A)</span> Approved Hardware Request</p>
+<span class="font-label-md text-[10px] text-on-surface-variant">45 mins ago</span>
+</div>
+<!-- Item 3 -->
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-surface-variant border-2 border-surface-container-lowest"></div>
+<p class="font-body-sm text-body-sm text-on-surface">System automated backup completed</p>
+<span class="font-label-md text-[10px] text-on-surface-variant">2 hours ago</span>
+</div>
+<!-- Item 4 -->
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-error border-2 border-surface-container-lowest"></div>
+<p class="font-body-sm text-body-sm text-on-surface">Failed login attempt on Server 04</p>
+<span class="font-label-md text-[10px] text-on-surface-variant">3 hours ago</span>
+</div>
+<!-- Item 5 -->
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-secondary border-2 border-surface-container-lowest"></div>
+<p class="font-body-sm text-body-sm text-on-surface"><span class="font-semibold">Jane Smith</span> updated IT Policy DOC-99</p>
+<span class="font-label-md text-[10px] text-on-surface-variant">4 hours ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
